@@ -52,7 +52,10 @@
     if (!name) return { src: "", remote: "" };
     if (/^(https?:)?\/\//.test(name) || name.indexOf("/") > -1) return { src: name, remote: "" };
     var id = (D.images || {})[name];
-    return { src: "assets/img/" + name + ".jpg", remote: id ? "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=" + (w || 1200) + "&q=75" : "" };
+    /* Photos servies directement par le CDN d'Unsplash (rapide, formats modernes) ;
+       sans identifiant connu, on prend le fichier local assets/img/<nom>.jpg */
+    if (id) return { src: "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=" + (w || 1200) + "&q=75", remote: "" };
+    return { src: "assets/img/" + name + ".jpg", remote: "" };
   }
   function img(name, alt, opts) {
     opts = opts || {};
