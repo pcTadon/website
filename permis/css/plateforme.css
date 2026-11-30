@@ -254,3 +254,4 @@ main { padding-bottom: 90px; }
 .dash-grid { align-items: start; }
 .dash-col { display: grid; gap: 14px; min-width: 0; }
 .feat h3 { text-wrap: pretty; }
+.next-card { margin-bottom: 14px; }
