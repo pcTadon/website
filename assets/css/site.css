@@ -932,3 +932,6 @@ a.contact-item:hover{border-color:var(--teal);color:var(--ink)}
   .nav a.nav-cv{padding:6px 10px;margin:0 2px}
   .header-tools{gap:2px}
 }
+
+.chip-ok{background:#e7f6ee;border-color:#bfe5cf;color:#13784a}
+.led.green{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}

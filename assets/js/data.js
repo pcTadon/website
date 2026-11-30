@@ -259,11 +259,11 @@ window.SITE_DATA = {
       text: { fr: "Pour les indépendants et les PME : factures et devis avec TVA belge, communication structurée et QR code de paiement, plus un générateur de QR codes (lien, contact, Wi-Fi, virement).",
               en: "For freelancers and small businesses: invoices and quotes with Belgian VAT, structured reference and payment QR code, plus a QR code generator (link, contact, Wi-Fi, transfer)." },
       cta: { fr: "Essayer gratuitement", en: "Try it for free" } },
-    { id: "permis-2027", date: "2026-11", cat: "annonce", pinned: true, img: "drive-road", link: "le-permis-reussi.html",
-      title: { fr: "Le Permis Réussi arrive en 2027", en: "Le Permis Réussi launches in 2027" },
-      text: { fr: "Notre plateforme pour réussir la théorie du permis B en Belgique : cours illustrés, panneaux, exercices corrigés, examens blancs et perception des risques. Inscrivez-vous pour être prévenu du lancement.",
-              en: "Our platform for passing the Belgian category B driving theory test: illustrated lessons, road signs, corrected exercises, mock exams and hazard perception. Sign up to hear when it launches." },
-      cta: { fr: "Découvrir le projet", en: "Discover the project" } },
+    { id: "permis-2027", date: "2026-11", cat: "annonce", pinned: true, img: "drive-road", link: "permis/",
+      title: { fr: "Le Permis Réussi : la version démo est en ligne", en: "Le Permis Réussi: the demo is live" },
+      text: { fr: "Notre plateforme pour réussir la théorie du permis B en Belgique : cours illustrés, exercices corrigés, panneaux, examens blancs dans les conditions officielles et salon des élèves. Inscription gratuite pendant la démo ; lancement complet en 2027.",
+              en: "Our platform for passing the Belgian category B driving theory test: illustrated lessons, corrected exercises, road signs, mock exams in official conditions and a learners’ lounge. Free sign-up during the demo; full launch in 2027." },
+      cta: { fr: "Essayer la démo", en: "Try the demo" } },
     { id: "nouveau-site", date: "2026-11", cat: "nouveaute", img: "web-desk", link: "index.html",
       title: { fr: "Un nouveau site, plus complet", en: "A new, more complete website" },
       text: { fr: "Site entièrement repensé : français et anglais, assistant intégré, recherche, outils en ligne gratuits, formations à commander en ligne et annonces régulières.",
@@ -357,9 +357,9 @@ window.SITE_DATA = {
         text: { fr: "Un espace élève pour suivre vos scores et reprendre où vous en étiez.", en: "A student area to track your scores and pick up where you left off." } }
     ],
     roadmap: [
-      { status: "now", title: { fr: "Contenus des cours", en: "Lesson content" }, text: { fr: "Rédaction et illustration des chapitres", en: "Writing and illustrating the chapters" } },
-      { status: "next", title: { fr: "Banque de questions", en: "Question bank" }, text: { fr: "Exercices corrigés et examens blancs", en: "Corrected exercises and mock exams" } },
-      { status: "next", title: { fr: "Bêta-test", en: "Beta test" }, text: { fr: "Ouverture à un premier groupe d’élèves", en: "Opening to a first group of learners" } },
+      { status: "done", title: { fr: "Contenus des cours", en: "Lesson content" }, text: { fr: "34 leçons illustrées, à jour du code belge", en: "34 illustrated lessons, up to date with the Belgian code" } },
+      { status: "done", title: { fr: "Version démo en ligne", en: "Demo online" }, text: { fr: "Comptes élèves, exercices, examens blancs et salon", en: "Learner accounts, exercises, mock exams and lounge" } },
+      { status: "now", title: { fr: "Banque de questions", en: "Question bank" }, text: { fr: "De nouvelles questions corrigées chaque semaine", en: "New corrected questions every week" } },
       { status: "launch", title: { fr: "Lancement public", en: "Public launch" }, text: { fr: "2027", en: "2027" } }
     ],
     quiz: [

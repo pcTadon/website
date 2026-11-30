@@ -275,7 +275,7 @@
   };
   R.roadmap = function () {
     return ((D.permis || {}).roadmap || []).map(function (s, i) {
-      var st = s.status === "now" ? '<span class="chip chip-signal"><span class="led orange live"></span>' + esc(ui("inProgress")) + "</span>" : s.status === "launch" ? '<span class="chip chip-dark">' + esc(ui("goal")) + "</span>" : '<span class="chip">' + esc(ui("next")) + "</span>";
+      var st = s.status === "done" ? '<span class="chip chip-ok">✓ ' + esc(ui("doneStep")) + "</span>" : s.status === "now" ? '<span class="chip chip-signal"><span class="led orange live"></span>' + esc(ui("inProgress")) + "</span>" : s.status === "launch" ? '<span class="chip chip-dark">' + esc(ui("goal")) + "</span>" : '<span class="chip">' + esc(ui("next")) + "</span>";
       return '<div class="rm reveal ' + esc(s.status) + '"><div class="rm-num"><span>' + (i + 1) + "</span>" + st + "</div><h3>" + esc(t(s.title)) + "</h3><p>" + esc(t(s.text)) + "</p></div>";
     }).join("");
   };
