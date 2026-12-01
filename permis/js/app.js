@@ -1,5 +1,5 @@
 /* Le Permis Réussi – plateforme élève : comptes, cours, entraînement, panneaux,
-   examens blancs, résultats, salon et espace formateur. Données : Supabase. */
+   examens blancs, résultats, salon et gestionnaire du site. Données : Supabase. */
 (function () {
   'use strict';
   var CFG = window.PERMIS_CONFIG || {};
@@ -256,7 +256,7 @@
 
   function errText(e) {
     var m = (e && (e.message || e.error_description || e.msg)) || String(e || '');
-    if (/banned/i.test(m)) return 'Ce compte a été bloqué par le formateur. Si tu penses que c’est une erreur, écris-lui via la page contact.';
+    if (/banned/i.test(m)) return 'Ce compte a été bloqué par le gestionnaire du site. Si tu penses que c’est une erreur, écris-lui via la page contact.';
     if (/Invalid login credentials/i.test(m)) return 'E-mail ou mot de passe incorrect.';
     if (/already registered|already been registered|User already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse. Connecte-toi, ou utilise « Mot de passe oublié ».';
     if (/Email not confirmed/i.test(m)) return 'Confirme d’abord ton adresse e-mail grâce au lien reçu.';
@@ -334,7 +334,7 @@
     });
   }
 
-  /* ---------- Présence : le formateur voit qui est en ligne ----------
+  /* ---------- Présence : le gestionnaire du site voit qui est en ligne ----------
      Un signal par minute tant que la page est visible ; « absent » quand
      l'onglet est caché ou fermé. Si le compte a été bloqué ou supprimé,
      l'élève est déconnecté tout de suite. */
@@ -355,7 +355,7 @@
   window.addEventListener('pagehide', function () { if (S.user && pingTimer) pingAway(); });
   function kicked(kind) {
     stopPresence();
-    S.kick = kind === 'banned' ? 'Ton compte a été bloqué par le formateur. Si tu penses que c’est une erreur, écris-lui via la page contact.' : 'Ton compte a été supprimé. Tu peux en recréer un quand tu veux, en repartant de zéro.';
+    S.kick = kind === 'banned' ? 'Ton compte a été bloqué par le gestionnaire du site. Si tu penses que c’est une erreur, écris-lui via la page contact.' : 'Ton compte a été supprimé. Tu peux en recréer un quand tu veux, en repartant de zéro.';
     sb.auth.signOut({ scope: 'local' });
   }
 
@@ -389,13 +389,13 @@
     document.body.classList.toggle('is-member', inn);
     document.body.classList.toggle('is-guest', !inn);
     nav.innerHTML = (inn ? NAV_IN : NAV_OUT).map(function (n) { return '<a href="#' + n[0] + '" data-nav="' + n[0] + '"' + (n[2] ? ' class="' + n[2] + '"' : '') + '>' + n[1] + '</a>'; }).join('') +
-      (inn ? '<span class="nav-sep" aria-hidden="true"></span><a href="#resultats" data-nav="resultats" class="nav-mobile">Mes résultats</a><a href="#compte" data-nav="compte" class="nav-mobile">Mon compte</a>' + (S.profile && S.profile.is_admin ? '<a href="#formateur" data-nav="formateur" class="nav-mobile">Espace formateur</a>' : '') + '<button type="button" class="nav-mobile nav-out" data-logout>Se déconnecter</button>' : '<a href="#inscription" data-nav="inscription" class="nav-mobile">Créer un compte</a>');
+      (inn ? '<span class="nav-sep" aria-hidden="true"></span><a href="#resultats" data-nav="resultats" class="nav-mobile">Mes résultats</a><a href="#compte" data-nav="compte" class="nav-mobile">Mon compte</a>' + (S.profile && S.profile.is_admin ? '<a href="#gestionnaire" data-nav="gestionnaire" class="nav-mobile">Gestionnaire du site</a>' : '') + '<button type="button" class="nav-mobile nav-out" data-logout>Se déconnecter</button>' : '<a href="#inscription" data-nav="inscription" class="nav-mobile">Créer un compte</a>');
     if (inn) {
       var name = (S.profile && S.profile.display_name) || 'Mon compte';
       acct.innerHTML = '<details class="acct-menu"><summary aria-label="Mon compte"><span class="avatar" aria-hidden="true">' + esc(initials(name)) + '</span><span class="acct-name">' + esc(name) + '</span></summary><div class="acct-pop" role="menu">' +
         '<p class="acct-who"><b>' + esc(name) + '</b><span>' + esc(S.user.email || '') + '</span></p>' +
         '<a role="menuitem" href="#resultats">Mes résultats</a><a role="menuitem" href="#compte">Mon compte</a>' +
-        (S.profile && S.profile.is_admin ? '<a role="menuitem" href="#formateur">Espace formateur</a>' : '') +
+        (S.profile && S.profile.is_admin ? '<a role="menuitem" href="#gestionnaire">Gestionnaire du site</a>' : '') +
         '<button role="menuitem" type="button" data-logout>' + ICO.out + 'Se déconnecter</button></div></details>';
     } else {
       acct.innerHTML = '<a class="btn btn-yellow btn-sm" href="#inscription">Créer un compte</a>';
@@ -498,7 +498,7 @@
     return q.then(function (r) { if (r.error) return r.error; S.student = Object.assign(S.student || {}, fi, S.student && S.student.user_id ? {} : { user_id: S.user.id }); return null; }, function (e) { return e; });
   }
   function completeProfile(target) {
-    var body = '<form class="form" id="f-fiche" novalidate><p>Pour que ton formateur puisse te suivre et te contacter, complète ta fiche. Ces informations ne sont visibles que par lui.</p>' + ficheFields('cp', S.student) +
+    var body = '<form class="form" id="f-fiche" novalidate><p>Pour qu’on puisse te suivre et te contacter, complète ta fiche. Seuls toi et le gestionnaire du site voyez ces informations.</p>' + ficheFields('cp', S.student) +
       '<p class="form-msg" aria-live="polite"></p><button class="btn btn-yellow btn-block" type="submit">Enregistrer et continuer</button></form>';
     view.innerHTML = authShell('Complète ta fiche', 'Une seule fois, en quelques secondes.', body, ASIDE);
     var f = $('#f-fiche');
@@ -1129,9 +1129,9 @@
   }
 
   /* =====================================================================
-     Espace formateur (administrateur) : tous les comptes, présence en
+     Gestionnaire du site (administrateur) : tous les comptes, présence en
      direct, fiches, blocage, suppression définitive avec e-mail, journal.
-     Les actions passent par des fonctions Supabase réservées au formateur.
+     Les actions passent par des fonctions Supabase réservées au gestionnaire.
      ===================================================================== */
   var ADM = { filter: 'tous', q: '', sel: {}, rows: [], info: {}, log: [], timer: 0, skew: 0, loaded: false };
   var DAY = 86400000, IDLE_DAYS = 30;
@@ -1172,9 +1172,9 @@
   }
   function admTile(n, title, sub, cls) { return '<div class="tile' + (cls ? ' ' + cls : '') + '"><span class="tile-big">' + n + '</span><div><b>' + title + '</b><span>' + sub + '</span></div></div>'; }
 
-  function formateur() {
+  function gestionnaire() {
     if (!S.profile || !S.profile.is_admin) return notFound();
-    view.innerHTML = pageHead('Espace formateur', 'Tous les comptes, qui est en ligne, et toutes les actions sur les comptes.', 'F5') +
+    view.innerHTML = pageHead('Gestionnaire du site', 'Tous les comptes, qui est en ligne, et toutes les actions sur les comptes.', 'F5') +
       '<div class="tiles adm-tiles" id="adm-tiles"></div>' +
       '<div class="adm-bar"><label class="search adm-search"><span class="sr-only">Rechercher un compte</span><input id="adm-q" type="search" autocomplete="off" placeholder="Rechercher : nom, e-mail, téléphone, métier" value="' + esc(ADM.q) + '"></label>' +
       '<div class="adm-tools"><span class="muted small" id="adm-sync" aria-live="polite"></span><button type="button" class="btn btn-ghost btn-sm" id="adm-refresh">Actualiser</button><button type="button" class="btn btn-ghost btn-sm" id="adm-csv">Exporter (CSV)</button></div></div>' +
@@ -1262,7 +1262,7 @@
   }
   function admRow(x) {
     var touch = canTouch(x), sel = !!ADM.sel[x.user_id], idle = idleDays(x);
-    var chips = (x.is_admin ? '<span class="chip ok">Formateur</span>' : '') + (x.banned ? '<span class="chip grave">Bloqué</span>' : '') +
+    var chips = (x.is_admin ? '<span class="chip ok">Gestionnaire</span>' : '') + (x.banned ? '<span class="chip grave">Bloqué</span>' : '') +
       (!x.is_admin && !x.has_fiche ? '<span class="chip" title="Le compte existe, mais la fiche élève n’a pas encore été créée : elle le sera à sa prochaine connexion.">Sans fiche</span>' : '') +
       (!x.is_admin && x.has_fiche && (!x.gender || !x.phone) ? '<span class="chip" title="Genre ou téléphone manquant : la fiche lui sera demandée à sa prochaine visite.">Fiche incomplète</span>' : '') +
       (isIdle(x) && !x.banned ? '<span class="chip warn">Inactif ' + idle + ' j</span>' : '');
@@ -1336,7 +1336,7 @@
   function admOpen(id, note) {
     var x = admRowOf(id); if (!x) return;
     var touch = canTouch(x), wa = waNumber(x.phone);
-    var h = '<header class="adm-dlg-head"><span class="avatar adm-av' + (x.online ? ' on' : '') + '" aria-hidden="true">' + esc(initials(x.display_name)) + '<i></i></span><div><h2 id="adm-dlg-title">' + esc(x.display_name) + '</h2><p>' + seenText(x) + (x.banned ? ' <span class="chip grave">Bloqué</span>' : '') + (x.is_admin ? ' <span class="chip ok">Formateur</span>' : '') + '</p></div></header>';
+    var h = '<header class="adm-dlg-head"><span class="avatar adm-av' + (x.online ? ' on' : '') + '" aria-hidden="true">' + esc(initials(x.display_name)) + '<i></i></span><div><h2 id="adm-dlg-title">' + esc(x.display_name) + '</h2><p>' + seenText(x) + (x.banned ? ' <span class="chip grave">Bloqué</span>' : '') + (x.is_admin ? ' <span class="chip ok">Gestionnaire</span>' : '') + '</p></div></header>';
     h += '<div class="adm-contact"><a class="btn btn-ghost btn-sm" href="mailto:' + esc(x.email) + '">Écrire un e-mail</a>' +
       (x.phone ? '<a class="btn btn-ghost btn-sm" href="' + esc(telHref(x.phone)) + '">Appeler</a>' : '') +
       (wa ? '<a class="btn btn-ghost btn-sm" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '</div>';
@@ -1363,7 +1363,7 @@
         '<button type="button" class="btn btn-ghost btn-sm" data-act="' + (x.banned ? 'unban' : 'ban') + '">' + (x.banned ? 'Débloquer le compte' : 'Bloquer le compte') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm danger" data-act="del">' + ICO.trash + 'Supprimer définitivement</button></div>';
     } else {
-      h += '<p class="muted small">' + (x.user_id === S.user.id ? 'C’est ton compte : il ne peut pas être bloqué ni supprimé d’ici.' : 'Compte formateur : il ne peut pas être bloqué ni supprimé d’ici.') + '</p>';
+      h += '<p class="muted small">' + (x.user_id === S.user.id ? 'C’est ton compte : il ne peut pas être bloqué ni supprimé d’ici.' : 'Compte gestionnaire : il ne peut pas être bloqué ni supprimé d’ici.') + '</p>';
     }
     h += '<p class="form-msg' + (note ? ' ok' : '') + '" id="adm-dlg-msg" aria-live="polite">' + esc(note || '') + '</p>';
     var d = admShow(h); if (!d) return;
@@ -1381,7 +1381,7 @@
         busy(f, false);
         if (r.error) return formMsg(f, r.error.message || errText(r.error), 'err');
         Object.assign(x, { display_name: name, gender: fi.p_gender, phone: fi.p_phone, job: fi.p_job, region: fi.p_region, goal_date: fi.p_goal, has_fiche: true });
-        if (x.user_id === S.user.id) { S.profile.display_name = name; S.student = Object.assign(S.student || {}, { gender: fi.p_gender, phone: fi.p_phone, job: fi.p_job, region: fi.p_region, goal_date: fi.p_goal }); renderHeader(); setNav('formateur'); }
+        if (x.user_id === S.user.id) { S.profile.display_name = name; S.student = Object.assign(S.student || {}, { gender: fi.p_gender, phone: fi.p_phone, job: fi.p_job, region: fi.p_region, goal_date: fi.p_goal }); renderHeader(); setNav('gestionnaire'); }
         admDraw(); admOpen(x.user_id, 'Fiche enregistrée.'); admLoad();
       }, function (err) { busy(f, false); formMsg(f, errText(err), 'err'); });
     };
@@ -1473,8 +1473,8 @@
     var allIdle = list.every(function (m) { return m.idle_days >= IDLE_DAYS; });
     var hello = list.length === 1 ? 'Bonjour ' + list[0].name + ',' : 'Bonjour,';
     var why = allIdle ? 'Ton compte Le Permis Réussi n’a pas été utilisé depuis plus d’un mois. Comme prévu dans nos conditions d’utilisation, il a été supprimé définitivement, avec ta progression et tes résultats.'
-      : 'Ton compte Le Permis Réussi a été supprimé définitivement par le formateur, avec ta progression et tes résultats.';
-    return { subject: 'Ton compte Le Permis Réussi a été supprimé', body: hello + '\n\n' + why + '\n\nTu peux recréer un compte gratuitement quand tu veux, en repartant de zéro :\n' + (CFG.siteUrl || '') + '#inscription\n\nBonne route,\nLe formateur – COLIN H-TECH' };
+      : 'Ton compte Le Permis Réussi a été supprimé définitivement par le gestionnaire du site, avec ta progression et tes résultats.';
+    return { subject: 'Ton compte Le Permis Réussi a été supprimé', body: hello + '\n\n' + why + '\n\nTu peux recréer un compte gratuitement quand tu veux, en repartant de zéro :\n' + (CFG.siteUrl || '') + '#inscription\n\nBonne route,\nLe gestionnaire du site – COLIN H-TECH' };
   }
   function admMailPrep(list) {
     var t = mailText(list), enc = encodeURIComponent, addr = function (m) { return String(m.email).replace(/[^\w.!#$%&'*+\/=?^`{|}~@-]/g, ''); }, links = [];
@@ -1554,8 +1554,8 @@
     var main = esc(CFG.mainSite || '#'), contact = esc(CFG.contact || '#');
     var pages = {
       mentions: ['Mentions légales', '<h2>Éditeur</h2><p>Le Permis Réussi est un service de <a href="' + main + '">COLIN H-TECH</a> (Belgique). Contact : <a href="' + contact + '">formulaire de contact</a>.</p><h2>Hébergement</h2><p>Site : GitHub Pages (GitHub, Inc.). Comptes et données des élèves : Supabase, serveurs situés dans l’Union européenne (Irlande). E-mails du service : Brevo.</p><h2>Contenus</h2><p>Les cours et les questions sont la propriété de COLIN H-TECH ; toute reproduction sans autorisation est interdite. Les panneaux reproduisent les modèles officiels du Code de la route (fichiers du domaine public, Wikimedia Commons). Les photos proviennent de Wikimedia Commons, sous licences libres : auteurs et licences sur la page <a href="#credits">Crédits</a>. Les questions sont des questions d’entraînement originales : elles ne reproduisent pas les questions officielles de l’examen.</p>'],
-      confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève et à ton suivi par le formateur.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Fiche élève</b> : genre, numéro de téléphone, métier (facultatif), région et date d’examen visée (facultative).</li><li><b>Activité</b> : date de ta dernière visite et présence en ligne (page ouverte ou non).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le formateur.</li></ul><h2>À quoi elles servent</h2><p>Ta fiche et ton activité permettent au formateur de COLIN H-TECH de suivre ta préparation et de te contacter au sujet de ta formation (par e-mail, téléphone ou WhatsApp). Elles ne servent à rien d’autre.</p><h2>Qui y a accès</h2><p>Toi seul vois ta fiche, ta progression et tes résultats, ainsi que le formateur. Les autres élèves ne voient que ton pseudo et tes messages dans le salon. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Un compte inutilisé pendant plus d’un mois peut être supprimé définitivement, avec toutes ses données ; tu en es prévenu par e-mail et tu peux recréer un compte à tout moment. Tu peux corriger ta fiche et effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, voix, famille de panneaux). Aucun cookie publicitaire.</p>'],
-      conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Le formateur peut bloquer ou supprimer un compte en cas d’abus.</p><h2>Comptes inactifs</h2><p>Un compte qui n’est pas utilisé pendant plus d’un mois peut être supprimé définitivement, avec sa progression et ses résultats. Tu en es prévenu par e-mail, et tu peux recréer un compte gratuitement à tout moment, en repartant de zéro.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
+      confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève et à ton suivi par le gestionnaire du site.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Fiche élève</b> : genre, numéro de téléphone, métier (facultatif), région et date d’examen visée (facultative).</li><li><b>Activité</b> : date de ta dernière visite et présence en ligne (page ouverte ou non).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le gestionnaire du site.</li></ul><h2>À quoi elles servent</h2><p>Ta fiche et ton activité permettent au gestionnaire du site (COLIN H-TECH) de suivre ta préparation et de te contacter au sujet de ta formation (par e-mail, téléphone ou WhatsApp). Elles ne servent à rien d’autre.</p><h2>Qui y a accès</h2><p>Toi seul vois ta fiche, ta progression et tes résultats, ainsi que le gestionnaire du site. Les autres élèves ne voient que ton pseudo et tes messages dans le salon. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Un compte inutilisé pendant plus d’un mois peut être supprimé définitivement, avec toutes ses données ; tu en es prévenu par e-mail et tu peux recréer un compte à tout moment. Tu peux corriger ta fiche et effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, voix, famille de panneaux). Aucun cookie publicitaire.</p>'],
+      conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Le gestionnaire du site peut bloquer ou supprimer un compte en cas d’abus.</p><h2>Comptes inactifs</h2><p>Un compte qui n’est pas utilisé pendant plus d’un mois peut être supprimé définitivement, avec sa progression et ses résultats. Tu en es prévenu par e-mail, et tu peux recréer un compte gratuitement à tout moment, en repartant de zéro.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
     };
     var pg = pages[which];
     view.innerHTML = '<article class="read">' + pageHead(pg[0], 'Le Permis Réussi · ' + esc(CFG.edition || ''), 'F5') + pg[1] + '<p class="muted small">Dernière mise à jour : 1er décembre 2026.</p></article>';
@@ -1598,6 +1598,7 @@
     if (!S.ready) return;
     cleanup();
     var name = h || (S.user ? 'tableau-de-bord' : 'accueil');
+    if (name === 'formateur') { location.replace('#gestionnaire'); return; } // ancien lien
     var base = name.split('-')[0] === 'lecon' || name.indexOf('exercice-') === 0 ? name.replace(/-.*/, '') : name;
     if (S.recovery && name !== 'nouveau-mot-de-passe') { go('nouveau-mot-de-passe'); return; }
     if (!S.user && !PUBLIC[name]) { S.after = name; go('connexion'); return; }
@@ -1625,7 +1626,7 @@
     else if (name === 'resultats') resultsPage();
     else if (name === 'salon') salon();
     else if (name === 'compte') accountPage();
-    else if (name === 'formateur') formateur();
+    else if (name === 'gestionnaire') gestionnaire();
     else notFound();
     window.scrollTo(0, 0);
     try { view.focus({ preventScroll: true }); } catch (e) { }
