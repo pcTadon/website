@@ -1286,6 +1286,7 @@
     var list = admSelected(); bar.hidden = !list.length; if (!list.length) { bar.innerHTML = ''; return; }
     var banned = list.filter(function (x) { return x.banned; }).length;
     bar.innerHTML = '<b>' + plural(list.length, 'compte sélectionné', 'comptes sélectionnés') + '</b>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-bulk="mail">' + ICO.send + 'Écrire un e-mail</button>' +
       (banned < list.length ? '<button type="button" class="btn btn-ghost btn-sm" data-bulk="ban">Bloquer</button>' : '') +
       (banned ? '<button type="button" class="btn btn-ghost btn-sm" data-bulk="unban">Débloquer</button>' : '') +
       '<button type="button" class="btn btn-red btn-sm" data-bulk="del">' + ICO.trash + 'Supprimer définitivement</button>' +
@@ -1295,6 +1296,12 @@
     var b = e.target.closest('[data-bulk]'); if (!b) return;
     var act = b.getAttribute('data-bulk'), list = admSelected();
     if (act === 'clear') { ADM.sel = {}; admDraw(); return; }
+    if (act === 'mail') {
+      var addrs = list.map(function (x) { return String(x.email).replace(/[^\w.!#$%&'*+\/=?^`{|}~@-]/g, ''); });
+      if (addrs.length <= 40) { location.href = 'mailto:?bcc=' + addrs.join(','); return; }
+      copyText(addrs.join(', ')).then(function (ok) { toast(ok ? plural(addrs.length, 'adresse copiée', 'adresses copiées') + ' : colle-les en copie cachée dans ta messagerie.' : 'Copie impossible : utilise l’export CSV.', ok ? '' : 'err'); });
+      return;
+    }
     if (act === 'del') { admConfirmDelete(list); return; }
     var ban = act === 'ban', todo = list.filter(function (x) { return !!x.banned !== ban; });
     if (!todo.length) return;
