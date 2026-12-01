@@ -256,6 +256,7 @@
 
   function errText(e) {
     var m = (e && (e.message || e.error_description || e.msg)) || String(e || '');
+    if (/banned/i.test(m)) return 'Ce compte a été bloqué par le formateur. Si tu penses que c’est une erreur, écris-lui via la page contact.';
     if (/Invalid login credentials/i.test(m)) return 'E-mail ou mot de passe incorrect.';
     if (/already registered|already been registered|User already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse. Connecte-toi, ou utilise « Mot de passe oublié ».';
     if (/Email not confirmed/i.test(m)) return 'Confirme d’abord ton adresse e-mail grâce au lien reçu.';
@@ -285,7 +286,7 @@
     return flushQueue().then(function () {
       return Promise.all([
         sb.from('profiles').select('id, display_name, is_admin').eq('id', uid).maybeSingle(),
-        sb.from('permis_students').select('user_id, created_at, goal_date, region').eq('user_id', uid).maybeSingle(),
+        sb.from('permis_students').select('user_id, created_at, goal_date, region, gender, phone, job').eq('user_id', uid).maybeSingle(),
         sb.from('permis_lessons_done').select('lesson_id, done_at').eq('user_id', uid),
         sb.from('permis_results').select('id, created_at, kind, theme, score, total, errors, grave, passed, duration_s, answers').eq('user_id', uid).order('created_at', { ascending: false }).limit(300)
       ]);
@@ -297,8 +298,9 @@
       S.student = r[1].data;
       if (!S.student) {
         var pending = store('permis-reussi-inscription') || {};
-        var row = { region: REGIONS[pending.region] ? pending.region : 'wallonie', goal_date: pending.goal_date || null };
-        return sb.from('permis_students').insert(row).select('user_id, created_at, goal_date, region').maybeSingle().then(function (x) {
+        var row = { region: REGIONS[pending.region] ? pending.region : 'wallonie', goal_date: pending.goal_date || null,
+          gender: GENDERS[pending.gender || meta.gender] ? (pending.gender || meta.gender) : null, phone: pending.phone || meta.phone || null, job: pending.job || meta.job || null };
+        return sb.from('permis_students').insert(row).select('user_id, created_at, goal_date, region, gender, phone, job').maybeSingle().then(function (x) {
           S.student = x.data || Object.assign({ user_id: uid }, row);
           store('permis-reussi-inscription', null);
         });
@@ -330,6 +332,31 @@
       if (r.error) { enqueue('permis_results', row); toast('Résultat gardé sur cet appareil : il sera enregistré à ta prochaine visite.', 'warn'); return; }
       if (r.data) { local.id = r.data.id; local.created_at = r.data.created_at; }
     });
+  }
+
+  /* ---------- Présence : le formateur voit qui est en ligne ----------
+     Un signal par minute tant que la page est visible ; « absent » quand
+     l'onglet est caché ou fermé. Si le compte a été bloqué ou supprimé,
+     l'élève est déconnecté tout de suite. */
+  var pingTimer = 0;
+  function ping() {
+    if (!sb || !S.user) return;
+    sb.rpc('permis_ping', { p_away: false }).then(function (r) { if (r && !r.error && (r.data === 'banned' || r.data === 'gone')) kicked(r.data); }, function () { });
+  }
+  function pingAway() {
+    if (!S.user || !S.token || !CFG.supabase || !window.fetch) return;
+    try {
+      fetch(CFG.supabase.url + '/rest/v1/rpc/permis_ping', { method: 'POST', keepalive: true, headers: { apikey: CFG.supabase.key, Authorization: 'Bearer ' + S.token, 'Content-Type': 'application/json' }, body: '{"p_away":true}' }).catch(function () { });
+    } catch (e) { }
+  }
+  function startPresence() { clearInterval(pingTimer); pingTimer = 0; if (!S.user || !sb) return; ping(); pingTimer = setInterval(function () { if (!document.hidden) ping(); }, 60000); }
+  function stopPresence() { clearInterval(pingTimer); pingTimer = 0; }
+  document.addEventListener('visibilitychange', function () { if (!S.user || !pingTimer) return; if (document.hidden) pingAway(); else ping(); });
+  window.addEventListener('pagehide', function () { if (S.user && pingTimer) pingAway(); });
+  function kicked(kind) {
+    stopPresence();
+    S.kick = kind === 'banned' ? 'Ton compte a été bloqué par le formateur. Si tu penses que c’est une erreur, écris-lui via la page contact.' : 'Ton compte a été supprimé. Tu peux en recréer un quand tu veux, en repartant de zéro.';
+    sb.auth.signOut({ scope: 'local' });
   }
 
   /* ---------- Statistiques ---------- */
@@ -447,12 +474,48 @@
   function busy(form, on, label) { var b = $('button[type=submit]', form); if (!b) return; if (on) { b.dataset.l = b.textContent; b.textContent = label || 'Un instant…'; b.disabled = true; } else { b.textContent = b.dataset.l || b.textContent; b.disabled = false; } }
   var ASIDE = '<h2>Avec ton compte</h2><ul class="ticks"><li>' + ICO.check + 'Les ' + ((CFG.counts || {}).lessons || 34) + ' leçons du programme</li><li>' + ICO.check + 'Plus de ' + (CFG.counts && CFG.counts.questions ? Math.floor(CFG.counts.questions / 50) * 50 : 300) + ' questions corrigées</li><li>' + ICO.check + 'Des examens blancs illimités</li><li>' + ICO.check + 'Ton suivi et tes erreurs à revoir</li><li>' + ICO.check + 'Le salon des élèves et l’assistant</li></ul>';
 
+  /* ---------- Fiche élève : genre, téléphone, métier (facultatif) ---------- */
+  var GENDERS = { femme: 'Femme', homme: 'Homme', autre: 'Autre' };
+  function ficheFields(px, stu) {
+    stu = stu || {};
+    return '<fieldset class="fld fld-radios"><legend>Genre</legend><div class="radios">' + Object.keys(GENDERS).map(function (k) {
+        return '<label class="radio" for="' + px + '-g-' + k + '"><input type="radio" name="' + px + '-gender" id="' + px + '-g-' + k + '" value="' + k + '"' + (stu.gender === k ? ' checked' : '') + '> ' + GENDERS[k] + '</label>';
+      }).join('') + '</div></fieldset>' +
+      '<div class="fld-row"><label class="fld" for="' + px + '-tel"><span>Numéro de téléphone</span><input id="' + px + '-tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="22" placeholder="0470 12 34 56" value="' + esc(stu.phone || '') + '"></label>' +
+      '<label class="fld" for="' + px + '-job"><span>Métier <em>(facultatif)</em></span><input id="' + px + '-job" autocomplete="organization-title" maxlength="80" placeholder="Étudiant, infirmière…" value="' + esc(stu.job || '') + '"></label></div>';
+  }
+  function readFiche(px, f) {
+    var g = $('input[name="' + px + '-gender"]:checked'), tel = $('#' + px + '-tel').value.trim().replace(/\s+/g, ' '), job = $('#' + px + '-job').value.trim().replace(/\s+/g, ' ');
+    if (!g) { formMsg(f, 'Choisis ton genre : femme, homme ou autre.', 'err'); return null; }
+    var digits = tel.replace(/\D/g, '');
+    if (digits.length < 8 || digits.length > 15 || !/^\+?[0-9][0-9 .\/()-]{6,22}$/.test(tel)) { formMsg(f, 'Entre un numéro de téléphone valide, par exemple 0470 12 34 56.', 'err'); return null; }
+    return { gender: g.value, phone: tel, job: job ? job.slice(0, 80) : null };
+  }
+  function needsFiche() { return !!(S.user && S.student && (!S.student.gender || !S.student.phone)); }
+  function saveFiche(fi) {
+    var upd = Object.assign({ updated_at: new Date().toISOString() }, fi);
+    var q = S.student && S.student.user_id ? sb.from('permis_students').update(upd).eq('user_id', S.user.id) : sb.from('permis_students').insert(Object.assign({ region: (S.student && S.student.region) || 'wallonie' }, fi));
+    return q.then(function (r) { if (r.error) return r.error; S.student = Object.assign(S.student || {}, fi, S.student && S.student.user_id ? {} : { user_id: S.user.id }); return null; }, function (e) { return e; });
+  }
+  function completeProfile(target) {
+    var body = '<form class="form" id="f-fiche" novalidate><p>Pour que ton formateur puisse te suivre et te contacter, complète ta fiche. Ces informations ne sont visibles que par lui.</p>' + ficheFields('cp', S.student) +
+      '<p class="form-msg" aria-live="polite"></p><button class="btn btn-yellow btn-block" type="submit">Enregistrer et continuer</button></form>';
+    view.innerHTML = authShell('Complète ta fiche', 'Une seule fois, en quelques secondes.', body, ASIDE);
+    var f = $('#f-fiche');
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var fi = readFiche('cp', f); if (!fi) return;
+      busy(f, true, 'Enregistrement…');
+      saveFiche(fi).then(function (err) { busy(f, false); if (err) return formMsg(f, errText(err), 'err'); toast('Fiche enregistrée. Merci !'); go(target || 'tableau-de-bord'); });
+    };
+  }
   function signupView() {
     var minD = todayISO();
     var body = '<form class="form" id="f-signup" novalidate>' +
       '<label class="fld" for="su-name"><span>Pseudo</span><input id="su-name" name="name" autocomplete="nickname" minlength="2" maxlength="40" required placeholder="Visible dans le salon"></label>' +
       '<label class="fld" for="su-mail"><span>Adresse e-mail</span><input id="su-mail" name="email" type="email" autocomplete="email" required></label>' +
       pwField('su-pw', 'Mot de passe', 'new-password', 'Au moins 8 caractères.') +
+      ficheFields('su') +
       '<div class="fld-row"><label class="fld" for="su-region"><span>Région de l’examen</span><select id="su-region" name="region"><option value="wallonie">Wallonie</option><option value="bruxelles">Bruxelles</option><option value="flandre">Flandre</option></select></label>' +
       '<label class="fld" for="su-date"><span>Date d’examen visée <em>(facultatif)</em></span><input id="su-date" name="date" type="date" min="' + minD + '"></label></div>' +
       '<label class="check" for="su-ok"><input id="su-ok" type="checkbox" required> <span>J’accepte les <a href="#conditions" target="_blank">conditions d’utilisation</a> et la <a href="#confidentialite" target="_blank">politique de confidentialité</a>.</span></label>' +
@@ -467,13 +530,14 @@
       if (name.length < 2) return formMsg(f, 'Choisis un pseudo d’au moins 2 caractères.', 'err');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return formMsg(f, 'Entre une adresse e-mail valide.', 'err');
       if (pw.length < 8) return formMsg(f, 'Le mot de passe doit faire au moins 8 caractères.', 'err');
+      var fi = readFiche('su', f); if (!fi) return;
       if (date && date < minD) return formMsg(f, 'La date d’examen doit être dans le futur.', 'err');
       if (!$('#su-ok').checked) return formMsg(f, 'Accepte les conditions pour créer ton compte.', 'err');
       if (!sb) return formMsg(f, 'Le service est momentanément indisponible.', 'err');
       formMsg(f, ''); busy(f, true, 'Création du compte…');
-      store('permis-reussi-inscription', { region: region, goal_date: date || null });
+      store('permis-reussi-inscription', { region: region, goal_date: date || null, gender: fi.gender, phone: fi.phone, job: fi.job });
       S.after = 'tableau-de-bord';
-      sb.auth.signUp({ email: mail, password: pw, options: { data: { display_name: name }, emailRedirectTo: CFG.siteUrl } }).then(function (r) {
+      sb.auth.signUp({ email: mail, password: pw, options: { data: { display_name: name, gender: fi.gender, phone: fi.phone, job: fi.job || '' }, emailRedirectTo: CFG.siteUrl } }).then(function (r) {
         busy(f, false);
         if (r.error) return formMsg(f, errText(r.error), 'err');
         if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return formMsg(f, errText({ message: 'already registered' }), 'err');
@@ -492,6 +556,7 @@
     view.innerHTML = authShell('Se connecter', S.after && S.after !== 'tableau-de-bord' ? 'Connecte-toi pour accéder à cette page.' : 'Content de te revoir !', body, ASIDE);
     bindEyes();
     var f = $('#f-login');
+    if (S.kick) { formMsg(f, S.kick, 'err'); S.kick = null; }
     f.onsubmit = function (e) {
       e.preventDefault();
       var mail = $('#li-mail').value.trim(), pw = $('#li-pw').value;
@@ -1018,6 +1083,7 @@
     h += '<section class="panel"><h2>Mon profil</h2><form class="form" id="f-prof"><label class="fld" for="ac-name"><span>Pseudo (visible dans le salon)</span><input id="ac-name" minlength="2" maxlength="40" required value="' + esc(p.display_name || '') + '"></label>' +
       '<div class="fld-row"><label class="fld" for="ac-region"><span>Région de l’examen</span><select id="ac-region">' + Object.keys(REGIONS).map(function (k) { return '<option value="' + k + '"' + (stu.region === k ? ' selected' : '') + '>' + REGIONS[k] + '</option>'; }).join('') + '</select></label>' +
       '<label class="fld" for="ac-date"><span>Date d’examen visée</span><input id="ac-date" type="date" value="' + esc(stu.goal_date || '') + '"></label></div>' +
+      ficheFields('ac', stu) +
       '<p class="form-msg" aria-live="polite"></p><button class="btn btn-primary" type="submit">Enregistrer</button></form></section>';
     h += '<section class="panel"><h2>Mot de passe</h2><form class="form" id="f-pw">' + pwField('ac-pw', 'Nouveau mot de passe', 'new-password', 'Au moins 8 caractères.') + '<p class="form-msg" aria-live="polite"></p><button class="btn btn-ghost" type="submit">Changer le mot de passe</button></form></section>';
     h += '<section class="panel"><h2>Mes données</h2><p class="muted">Tu peux effacer ta progression (leçons terminées et résultats). Ton compte reste actif.</p><button class="btn btn-ghost danger" id="wipe" type="button">Effacer ma progression</button>' +
@@ -1032,14 +1098,15 @@
       e.preventDefault();
       var name = $('#ac-name').value.trim(), region = $('#ac-region').value, date = $('#ac-date').value || null;
       if (name.length < 2) return formMsg(fp, 'Au moins 2 caractères pour le pseudo.', 'err');
+      var fi = readFiche('ac', fp); if (!fi) return;
       busy(fp, true, 'Enregistrement…');
       Promise.all([
         sb.from('profiles').update({ display_name: name }).eq('id', S.user.id),
-        sb.from('permis_students').update({ region: region, goal_date: date, updated_at: new Date().toISOString() }).eq('user_id', S.user.id)
+        sb.from('permis_students').update(Object.assign({ region: region, goal_date: date, updated_at: new Date().toISOString() }, fi)).eq('user_id', S.user.id)
       ]).then(function (r) {
         busy(fp, false);
         var err = r[0].error || r[1].error; if (err) return formMsg(fp, errText(err), 'err');
-        S.profile.display_name = name; S.student = Object.assign(S.student || {}, { region: region, goal_date: date });
+        S.profile.display_name = name; S.student = Object.assign(S.student || {}, { region: region, goal_date: date }, fi);
         renderHeader(); setNav('compte'); formMsg(fp, 'Enregistré.', 'ok');
       }).catch(function (err) { busy(fp, false); formMsg(fp, errText(err), 'err'); });
     };
@@ -1062,46 +1129,396 @@
   }
 
   /* =====================================================================
-     Espace formateur (administrateur)
+     Espace formateur (administrateur) : tous les comptes, présence en
+     direct, fiches, blocage, suppression définitive avec e-mail, journal.
+     Les actions passent par des fonctions Supabase réservées au formateur.
      ===================================================================== */
+  var ADM = { filter: 'tous', q: '', sel: {}, rows: [], info: {}, log: [], timer: 0, skew: 0, loaded: false };
+  var DAY = 86400000, IDLE_DAYS = 30;
+  var FILTERS = [['tous', 'Tous'], ['enligne', 'En ligne'], ['actifs', 'Actifs (7 j)'], ['inactifs', 'Inactifs + 30 j'], ['bloques', 'Bloqués'], ['fiche', 'Fiche incomplète']];
+  var EMPTY = { tous: 'Aucun compte pour l’instant. Partage le lien du site : ' + esc(CFG.siteUrl || ''), enligne: 'Personne n’est en ligne en ce moment.', actifs: 'Personne n’a utilisé le site ces 7 derniers jours.', inactifs: 'Aucun compte inactif depuis plus de 30 jours.', bloques: 'Aucun compte bloqué.', fiche: 'Toutes les fiches sont complètes.' };
+  var LOG_LBL = { bloquer: 'Compte bloqué', debloquer: 'Compte débloqué', supprimer: 'Compte supprimé', modifier: 'Fiche modifiée' };
+  function admNow() { return Date.now() + ADM.skew; }
+  function idleDays(x) { return Math.max(0, Math.floor((admNow() - new Date(x.last_active).getTime()) / DAY)); }
+  function isIdle(x) { return !x.is_admin && idleDays(x) >= IDLE_DAYS; }
+  function canTouch(x) { return x && !x.is_admin && x.user_id !== S.user.id; }
+  function admRowOf(id) { for (var i = 0; i < ADM.rows.length; i++) if (ADM.rows[i].user_id === id) return ADM.rows[i]; return null; }
+  function seenText(x) {
+    if (x.online) return '<span class="presence on">En ligne</span>';
+    var a = ago(x.last_seen || x.last_active);
+    return '<span class="presence">Vu ' + (/^(il y a|à l)/.test(a) ? a : 'le ' + a) + '</span>';
+  }
+  function waNumber(p) {
+    var d = String(p || '').replace(/[^\d+]/g, '');
+    if (d.charAt(0) === '+') d = d.slice(1); else if (d.slice(0, 2) === '00') d = d.slice(2); else if (d.charAt(0) === '0') d = '32' + d.slice(1);
+    return /^\d{9,15}$/.test(d) ? d : '';
+  }
+  function telHref(p) { return 'tel:' + String(p || '').replace(/[^\d+]/g, ''); }
+  function admMatch(x, f) {
+    if (f === 'enligne') return x.online;
+    if (f === 'actifs') return idleDays(x) < 7;
+    if (f === 'inactifs') return isIdle(x);
+    if (f === 'bloques') return x.banned;
+    if (f === 'fiche') return !x.is_admin && (!x.gender || !x.phone);
+    return true;
+  }
+  function admVisible() {
+    var q = ADM.q.toLowerCase(), qd = q.replace(/\D/g, '');
+    return ADM.rows.filter(function (x) {
+      if (!admMatch(x, ADM.filter)) return false;
+      if (!q) return true;
+      return (x.display_name + ' ' + x.email + ' ' + (x.job || '')).toLowerCase().indexOf(q) >= 0 || (qd.length >= 3 && String(x.phone || '').replace(/\D/g, '').indexOf(qd) >= 0);
+    }).sort(function (a, b) { return (b.online - a.online) || (new Date(b.last_active) - new Date(a.last_active)); });
+  }
+  function admTile(n, title, sub, cls) { return '<div class="tile' + (cls ? ' ' + cls : '') + '"><span class="tile-big">' + n + '</span><div><b>' + title + '</b><span>' + sub + '</span></div></div>'; }
+
   function formateur() {
     if (!S.profile || !S.profile.is_admin) return notFound();
-    view.innerHTML = pageHead('Espace formateur', 'Le suivi de tes élèves : progression, examens blancs et activité.', 'F5') + '<p class="muted">Chargement…</p>';
-    Promise.all([
-      sb.from('permis_students').select('user_id, created_at, goal_date, region').order('created_at', { ascending: false }).limit(1000),
-      sb.from('permis_lessons_done').select('user_id, lesson_id').limit(20000),
-      sb.from('permis_results').select('user_id, created_at, kind, score, total, passed, grave').order('created_at', { ascending: false }).limit(5000),
-      sb.from('permis_chat').select('id', { count: 'exact', head: true })
+    view.innerHTML = pageHead('Espace formateur', 'Tous les comptes, qui est en ligne, et toutes les actions sur les comptes.', 'F5') +
+      '<div class="tiles adm-tiles" id="adm-tiles"></div>' +
+      '<div class="adm-bar"><label class="search adm-search"><span class="sr-only">Rechercher un compte</span><input id="adm-q" type="search" autocomplete="off" placeholder="Rechercher : nom, e-mail, téléphone, métier" value="' + esc(ADM.q) + '"></label>' +
+      '<div class="adm-tools"><span class="muted small" id="adm-sync" aria-live="polite"></span><button type="button" class="btn btn-ghost btn-sm" id="adm-refresh">Actualiser</button><button type="button" class="btn btn-ghost btn-sm" id="adm-csv">Exporter (CSV)</button></div></div>' +
+      '<div class="adm-filters" id="adm-filters" role="group" aria-label="Filtrer les comptes"></div>' +
+      '<div class="adm-bulk" id="adm-bulk" hidden></div>' +
+      '<div class="adm-list" id="adm-list"><p class="muted">Chargement des comptes…</p></div>' +
+      '<div class="acc-grid adm-foot"><section class="panel" id="adm-mailbox"></section><section class="panel"><h2>Journal des actions</h2><div id="adm-log"><p class="muted small">Chargement…</p></div></section></div>' +
+      '<p class="muted small adm-more">Les messages du salon se modèrent directement dans <a href="#salon">le salon</a>. Les avis clients, le forum et les signalements du site principal se gèrent dans <a href="' + esc((CFG.mainSite || '../') + 'admin.html') + '">l’administration COLIN H-TECH</a>.</p>' +
+      '<dialog class="adm-dlg" id="adm-dlg" aria-labelledby="adm-dlg-title"></dialog>';
+    var qi = $('#adm-q'), tq = 0;
+    qi.oninput = function () { clearTimeout(tq); tq = setTimeout(function () { ADM.q = qi.value.trim(); admDraw(); }, 120); };
+    $('#adm-refresh').onclick = function () { admLoad(true); };
+    $('#adm-csv').onclick = admCsv;
+    $('#adm-filters').onclick = function (e) { var b = e.target.closest('[data-f]'); if (!b) return; ADM.filter = b.getAttribute('data-f'); admDraw(); };
+    $('#adm-list').onclick = admListClick;
+    $('#adm-list').onchange = function (e) {
+      var c = e.target.closest('[data-pick]');
+      if (c) { var id = c.getAttribute('data-pick'); if (c.checked) ADM.sel[id] = 1; else delete ADM.sel[id]; c.closest('.adm-row').classList.toggle('is-sel', c.checked); admBulk(); admAllBox(); return; }
+      if (e.target.id === 'adm-all') { var on = e.target.checked; admVisible().forEach(function (x) { if (!canTouch(x)) return; if (on) ADM.sel[x.user_id] = 1; else delete ADM.sel[x.user_id]; }); admDraw(); }
+    };
+    $('#adm-bulk').onclick = admBulkClick;
+    var dlg = $('#adm-dlg');
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && !ADM.busy) admClose(); });
+    dlg.addEventListener('cancel', function (e) { if (ADM.busy) e.preventDefault(); });
+    dlg.addEventListener('close', function () { dlg.innerHTML = ''; });
+    if (ADM.loaded) { admDraw(); admMailbox(); admLog(); }
+    admLoad();
+    clearInterval(ADM.timer);
+    ADM.timer = setInterval(function () { if (!document.hidden && $('#adm-list') && !(dlg && dlg.open)) admLoad(); }, 30000);
+  }
+  function admLoad(manual) {
+    if (!sb) return Promise.resolve();
+    var sync = $('#adm-sync'); if (manual && sync) sync.textContent = 'Actualisation…';
+    return Promise.all([
+      sb.rpc('permis_admin_students'),
+      sb.rpc('permis_admin_info'),
+      sb.from('permis_admin_log').select('at, action, target_email, target_name, details').order('at', { ascending: false }).limit(25)
     ]).then(function (r) {
-      var err = r[0].error || r[1].error || r[2].error; if (err) { view.innerHTML = pageHead('Espace formateur', '', 'F5') + '<p class="muted">' + errText(err) + '</p>'; return; }
-      var studs = r[0].data || [], ids = studs.map(function (s) { return s.user_id; });
-      return (ids.length ? sb.from('profiles').select('id, display_name').in('id', ids) : Promise.resolve({ data: [] })).then(function (pr) {
-        var names = {}; (pr.data || []).forEach(function (p) { names[p.id] = p.display_name; });
-        var L = {}, R = {};
-        (r[1].data || []).forEach(function (x) { L[x.user_id] = (L[x.user_id] || 0) + 1; });
-        (r[2].data || []).forEach(function (x) { (R[x.user_id] = R[x.user_id] || []).push(x); });
-        var weekAgo = Date.now() - 7 * 86400000, active = 0, examsAll = 0, passAll = 0;
-        var rows = studs.map(function (s) {
-          var rs = R[s.user_id] || [], ex = rs.filter(function (x) { return x.kind === 'examen'; }), lastAct = rs[0] ? rs[0].created_at : s.created_at;
-          if (rs[0] && new Date(rs[0].created_at).getTime() > weekAgo) active++;
-          examsAll += ex.length; passAll += ex.filter(function (x) { return x.passed; }).length;
-          return { name: names[s.user_id] || 'Élève', s: s, lessons: L[s.user_id] || 0, ex: ex, last: lastAct, best: ex.reduce(function (m, x) { return Math.max(m, x.score); }, -1) };
-        });
-        var h = pageHead('Espace formateur', 'Le suivi de tes élèves : progression, examens blancs et activité.', 'F5');
-        h += '<div class="tiles"><div class="tile"><span class="tile-big">' + studs.length + '</span><div><b>élèves</b><span>inscrits</span></div></div><div class="tile"><span class="tile-big">' + active + '</span><div><b>actifs</b><span>ces 7 derniers jours</span></div></div><div class="tile"><span class="tile-big">' + examsAll + '</span><div><b>' + pct(passAll, examsAll) + ' % réussis</b><span>examens blancs passés</span></div></div><div class="tile"><span class="tile-big">' + (r[3].count || 0) + '</span><div><b>messages</b><span>dans le salon</span></div></div></div>';
-        if (!rows.length) h += '<p class="muted">Aucun élève inscrit pour l’instant. Partage le lien du site : ' + esc(CFG.siteUrl || '') + '</p>';
-        else {
-          h += '<div class="tbl-wrap"><table class="tbl hist"><tr><th>Élève</th><th>Région</th><th>Examen visé</th><th>Leçons</th><th>Examens</th><th>Meilleur</th><th>Dernier</th><th>Activité</th></tr>';
-          rows.forEach(function (x) {
-            var last = x.ex[0];
-            h += '<tr><td><b>' + esc(x.name) + '</b><br><span class="muted small">inscrit le ' + fmtDate(x.s.created_at) + '</span></td><td>' + (REGIONS[x.s.region] || '') + '</td><td>' + (x.s.goal_date ? fmtDate(x.s.goal_date) : '–') + '</td><td>' + x.lessons + '/' + C.length + '</td><td>' + x.ex.length + '</td><td>' + (x.best >= 0 ? x.best + '/50' : '–') + '</td><td>' + (last ? last.score + '/50 ' + (last.passed ? '<span class="chip ok">Réussi</span>' : '<span class="chip grave">Échoué</span>') : '–') + '</td><td>' + ago(x.last) + '</td></tr>';
-          });
-          h += '</table></div>';
-        }
-        h += '<p class="muted small">Les élèves ne voient que leurs propres résultats. Pour modérer le salon, ouvre <a href="#salon">le salon</a> : les boutons de modération y sont visibles pour toi.</p>';
-        view.innerHTML = h;
+      if (!$('#adm-list')) return;
+      if (r[0].error) {
+        $('#adm-list').innerHTML = '<p class="form-msg err">La liste des comptes n’a pas pu être chargée (' + esc(r[0].error.message || 'erreur') + '). Vérifie que le script <b>permis-admin.sql</b> a été lancé dans Supabase.</p>';
+        if (sync) sync.textContent = '';
+        return;
+      }
+      ADM.rows = r[0].data || [];
+      ADM.info = (!r[1].error && r[1].data) || {};
+      if (ADM.info.now) ADM.skew = new Date(ADM.info.now).getTime() - Date.now();
+      ADM.log = (!r[2].error && r[2].data) || [];
+      var ids = {}; ADM.rows.forEach(function (x) { ids[x.user_id] = 1; });
+      Object.keys(ADM.sel).forEach(function (id) { var x = admRowOf(id); if (!ids[id] || !canTouch(x)) delete ADM.sel[id]; });
+      ADM.loaded = true;
+      admDraw(); admMailbox(); admLog();
+    }).catch(function (e) {
+      var s = $('#adm-sync'); if (s) s.textContent = 'Actualisation impossible : ' + errText(e);
+      var l = $('#adm-list'); if (l && !ADM.rows.length) l.innerHTML = '<p class="form-msg err">' + esc(errText(e)) + '</p>';
+    });
+  }
+  function admDraw() {
+    if (!$('#adm-list')) return;
+    var rows = ADM.rows, cnt = {}, ex = 0, pass = 0;
+    FILTERS.forEach(function (f) { cnt[f[0]] = rows.filter(function (x) { return admMatch(x, f[0]); }).length; });
+    rows.forEach(function (x) { ex += x.exams; pass += x.exams_passed; });
+    $('#adm-tiles').innerHTML = admTile(rows.length, rows.length > 1 ? 'comptes' : 'compte', 'inscrits au total') +
+      admTile(cnt.enligne, 'en ligne', 'en ce moment', cnt.enligne ? 'is-live' : '') +
+      admTile(cnt.inactifs, cnt.inactifs > 1 ? 'inactifs' : 'inactif', 'depuis plus de 30 jours', cnt.inactifs ? 'is-warn' : '') +
+      admTile(ex, ex > 1 ? 'examens blancs' : 'examen blanc', ex ? pct(pass, ex) + ' % réussis' : 'aucun pour l’instant');
+    $('#adm-filters').innerHTML = FILTERS.map(function (f) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (ADM.filter === f[0]) + '">' + f[1] + ' <b>' + cnt[f[0]] + '</b></button>'; }).join('');
+    var list = admVisible(), h = '';
+    if (ADM.filter === 'inactifs' && cnt.inactifs && !Object.keys(ADM.sel).length) {
+      h += '<div class="adm-callout"><p><b>' + plural(cnt.inactifs, 'compte n’a', 'comptes n’ont') + ' pas été utilisé' + (cnt.inactifs > 1 ? 's' : '') + ' depuis plus de 30 jours.</b> Tu peux ' + (cnt.inactifs > 1 ? 'les' : 'le') + ' supprimer définitivement ; chaque personne est prévenue par e-mail et peut recréer un compte à zéro.</p><button type="button" class="btn btn-ghost btn-sm" data-pickall>Sélectionner ' + (cnt.inactifs > 1 ? 'ces comptes' : 'ce compte') + '</button></div>';
+    }
+    if (!list.length) h += '<p class="adm-empty muted">' + (ADM.q ? 'Aucun compte ne correspond à « ' + esc(ADM.q) + ' ».' : EMPTY[ADM.filter]) + '</p>';
+    else {
+      h += '<div class="adm-head"><label class="adm-pick"><input type="checkbox" id="adm-all" aria-label="Tout sélectionner"></label><span class="adm-h-all" aria-hidden="true">Tout sélectionner</span><span>Élève</span><span>Contact et fiche</span><span>Progression</span><span>Activité</span><span></span></div>';
+      h += list.map(admRow).join('');
+    }
+    $('#adm-list').innerHTML = h;
+    admAllBox(); admBulk();
+    var s = $('#adm-sync'); if (s) s.textContent = 'À jour à ' + new Date().toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  function admAllBox() {
+    var box = $('#adm-all'); if (!box) return;
+    var ids = admVisible().filter(canTouch), n = ids.filter(function (x) { return ADM.sel[x.user_id]; }).length;
+    box.disabled = !ids.length; box.checked = !!ids.length && n === ids.length; box.indeterminate = n > 0 && n < ids.length;
+  }
+  function admRow(x) {
+    var touch = canTouch(x), sel = !!ADM.sel[x.user_id], idle = idleDays(x);
+    var chips = (x.is_admin ? '<span class="chip ok">Formateur</span>' : '') + (x.banned ? '<span class="chip grave">Bloqué</span>' : '') +
+      (!x.is_admin && !x.has_fiche ? '<span class="chip" title="Le compte existe, mais la fiche élève n’a pas encore été créée : elle le sera à sa prochaine connexion.">Sans fiche</span>' : '') +
+      (!x.is_admin && x.has_fiche && (!x.gender || !x.phone) ? '<span class="chip" title="Genre ou téléphone manquant : la fiche lui sera demandée à sa prochaine visite.">Fiche incomplète</span>' : '') +
+      (isIdle(x) && !x.banned ? '<span class="chip warn">Inactif ' + idle + ' j</span>' : '');
+    var fiche = [x.gender ? (GENDERS[x.gender] || x.gender) : '', x.job || ''].filter(Boolean).join(' · ');
+    return '<div class="adm-row' + (x.online ? ' is-online' : '') + (x.banned ? ' is-banned' : '') + (sel ? ' is-sel' : '') + '" data-id="' + esc(x.user_id) + '">' +
+      '<label class="adm-pick">' + (touch ? '<input type="checkbox" data-pick="' + esc(x.user_id) + '"' + (sel ? ' checked' : '') + ' aria-label="Sélectionner ' + esc(x.display_name) + '">' : '') + '</label>' +
+      '<span class="avatar adm-av" aria-hidden="true">' + esc(initials(x.display_name)) + '<i></i></span>' +
+      '<div class="adm-who"><button type="button" class="adm-name" data-open="' + esc(x.user_id) + '">' + esc(x.display_name) + '</button>' + chips + '<span class="adm-mail">' + esc(x.email) + '</span></div>' +
+      '<div class="adm-fiche">' + (x.phone ? '<a href="' + esc(telHref(x.phone)) + '">' + esc(x.phone) + '</a>' : '<span class="muted">Pas de numéro</span>') + '<span>' + (fiche ? esc(fiche) : '<span class="muted">Genre non indiqué</span>') + '</span></div>' +
+      '<div class="adm-prog"><span><b>' + x.lessons + '</b>/' + C.length + ' leçons</span><span>' + plural(x.exams, 'examen', 'examens') + (x.best != null ? ' · meilleur <b>' + x.best + '</b>/50' : '') + '</span></div>' +
+      '<div class="adm-when">' + seenText(x) + '<span class="muted small">inscrit le ' + fmtDate(x.signed_up) + '</span></div>' +
+      '<button type="button" class="btn btn-ghost btn-sm adm-open" data-open="' + esc(x.user_id) + '">Gérer</button></div>';
+  }
+  function admListClick(e) {
+    var o = e.target.closest('[data-open]'); if (o) { admOpen(o.getAttribute('data-open')); return; }
+    if (e.target.closest('[data-pickall]')) { ADM.rows.forEach(function (x) { if (isIdle(x) && canTouch(x)) ADM.sel[x.user_id] = 1; }); admDraw(); }
+  }
+  function admSelected() { return ADM.rows.filter(function (x) { return ADM.sel[x.user_id] && canTouch(x); }); }
+  function admBulk() {
+    var bar = $('#adm-bulk'); if (!bar) return;
+    var list = admSelected(); bar.hidden = !list.length; if (!list.length) { bar.innerHTML = ''; return; }
+    var banned = list.filter(function (x) { return x.banned; }).length;
+    bar.innerHTML = '<b>' + plural(list.length, 'compte sélectionné', 'comptes sélectionnés') + '</b>' +
+      (banned < list.length ? '<button type="button" class="btn btn-ghost btn-sm" data-bulk="ban">Bloquer</button>' : '') +
+      (banned ? '<button type="button" class="btn btn-ghost btn-sm" data-bulk="unban">Débloquer</button>' : '') +
+      '<button type="button" class="btn btn-red btn-sm" data-bulk="del">' + ICO.trash + 'Supprimer définitivement</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-bulk="clear">Annuler la sélection</button>';
+  }
+  function admBulkClick(e) {
+    var b = e.target.closest('[data-bulk]'); if (!b) return;
+    var act = b.getAttribute('data-bulk'), list = admSelected();
+    if (act === 'clear') { ADM.sel = {}; admDraw(); return; }
+    if (act === 'del') { admConfirmDelete(list); return; }
+    var ban = act === 'ban', todo = list.filter(function (x) { return !!x.banned !== ban; });
+    if (!todo.length) return;
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = (ban ? 'Confirmer le blocage (' : 'Confirmer le déblocage (') + todo.length + ')'; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = ban ? 'Bloquer' : 'Débloquer'; } }, 5000); return; }
+    b.disabled = true;
+    admSeq(todo, function (x) { return sb.rpc('permis_admin_ban', { p_user: x.user_id, p_ban: ban }); }).then(function (res) {
+      res.ok.forEach(function (x) { x.banned = ban; if (ban) x.online = false; });
+      toast(res.ok.length ? plural(res.ok.length, ban ? 'compte bloqué' : 'compte débloqué', ban ? 'comptes bloqués' : 'comptes débloqués') + '.' : 'Aucun compte modifié.', res.fail.length ? 'warn' : '');
+      ADM.sel = {}; admDraw(); admLoad();
+    });
+  }
+  /* Exécute une action compte par compte (jamais en parallèle) */
+  function admSeq(list, fn, onStep) {
+    var ok = [], fail = [], data = [];
+    return list.reduce(function (p, x, i) {
+      return p.then(function () {
+        if (onStep) onStep(i, list.length);
+        return Promise.resolve(fn(x)).then(function (r) { if (r && r.error) fail.push([x, r.error]); else { ok.push(x); data.push(r ? r.data : null); } }, function (err) { fail.push([x, err]); });
       });
-    }).catch(function (e) { view.innerHTML = pageHead('Espace formateur', '', 'F5') + '<p class="muted">' + errText(e) + '</p>'; });
+    }, Promise.resolve()).then(function () { return { ok: ok, fail: fail, data: data }; });
+  }
+
+  /* ---------- Fiche détaillée d'un compte ---------- */
+  function admShow(html) {
+    var d = $('#adm-dlg'); if (!d) return null;
+    d.innerHTML = '<button type="button" class="adm-x" data-close aria-label="Fermer">×</button>' + html;
+    $$('[data-close]', d).forEach(function (b) { b.onclick = admClose; });
+    if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    return d;
+  }
+  function admClose() { var d = $('#adm-dlg'); if (!d) return; if (d.close) d.close(); else d.removeAttribute('open'); d.innerHTML = ''; }
+  function admOpen(id, note) {
+    var x = admRowOf(id); if (!x) return;
+    var touch = canTouch(x), wa = waNumber(x.phone);
+    var h = '<header class="adm-dlg-head"><span class="avatar adm-av' + (x.online ? ' on' : '') + '" aria-hidden="true">' + esc(initials(x.display_name)) + '<i></i></span><div><h2 id="adm-dlg-title">' + esc(x.display_name) + '</h2><p>' + seenText(x) + (x.banned ? ' <span class="chip grave">Bloqué</span>' : '') + (x.is_admin ? ' <span class="chip ok">Formateur</span>' : '') + '</p></div></header>';
+    h += '<div class="adm-contact"><a class="btn btn-ghost btn-sm" href="mailto:' + esc(x.email) + '">Écrire un e-mail</a>' +
+      (x.phone ? '<a class="btn btn-ghost btn-sm" href="' + esc(telHref(x.phone)) + '">Appeler</a>' : '') +
+      (wa ? '<a class="btn btn-ghost btn-sm" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '</div>';
+    h += '<dl class="adm-facts">' +
+      '<div><dt>E-mail</dt><dd>' + esc(x.email) + (x.confirmed ? '' : ' <span class="chip">non confirmé</span>') + '</dd></div>' +
+      '<div><dt>Téléphone</dt><dd>' + (x.phone ? esc(x.phone) : '<span class="muted">non indiqué</span>') + '</dd></div>' +
+      '<div><dt>Genre</dt><dd>' + (x.gender ? esc(GENDERS[x.gender] || x.gender) : '<span class="muted">non indiqué</span>') + '</dd></div>' +
+      '<div><dt>Métier</dt><dd>' + (x.job ? esc(x.job) : '<span class="muted">non indiqué</span>') + '</dd></div>' +
+      '<div><dt>Région</dt><dd>' + (REGIONS[x.region] || '<span class="muted">–</span>') + (x.goal_date ? ' · examen visé le ' + fmtDate(x.goal_date) : '') + '</dd></div>' +
+      '<div><dt>Inscrit le</dt><dd>' + fmtDate(x.signed_up, true) + '</dd></div>' +
+      '<div><dt>Dernière connexion</dt><dd>' + (x.last_sign_in ? fmtDate(x.last_sign_in, true) : '–') + '</dd></div>' +
+      '<div><dt>Dernière activité</dt><dd>' + fmtDate(x.last_active, true) + (idleDays(x) >= 1 ? ' (' + plural(idleDays(x), 'jour', 'jours') + ')' : '') + '</dd></div>' +
+      '<div><dt>Progression</dt><dd>' + x.lessons + '/' + C.length + ' leçons · ' + plural(x.series, 'série', 'séries') + ' · ' + plural(x.exams, 'examen blanc', 'examens blancs') + (x.exams ? ' (' + x.exams_passed + ' réussi' + (x.exams_passed > 1 ? 's' : '') + ', meilleur ' + x.best + '/50)' : '') + '</dd></div>' +
+      '<div><dt>Salon</dt><dd>' + plural(x.messages, 'message', 'messages') + '</dd></div></dl>';
+    h += '<details class="adm-sub" id="adm-hist-d"><summary>Derniers résultats</summary><div id="adm-hist"><p class="muted small">Chargement…</p></div></details>';
+    h += '<details class="adm-sub"><summary>Modifier la fiche</summary><form class="form" id="adm-edit" novalidate>' +
+      '<label class="fld" for="ae-name"><span>Pseudo</span><input id="ae-name" minlength="2" maxlength="40" value="' + esc(x.display_name) + '"></label>' +
+      ficheFields('ae', x) +
+      '<div class="fld-row"><label class="fld" for="ae-region"><span>Région de l’examen</span><select id="ae-region">' + Object.keys(REGIONS).map(function (k) { return '<option value="' + k + '"' + ((x.region || 'wallonie') === k ? ' selected' : '') + '>' + REGIONS[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld" for="ae-date"><span>Date d’examen visée</span><input id="ae-date" type="date" value="' + esc(x.goal_date || '') + '"></label></div>' +
+      '<p class="form-msg" aria-live="polite"></p><button class="btn btn-primary btn-sm" type="submit">Enregistrer la fiche</button></form></details>';
+    if (touch) {
+      h += '<div class="adm-actions"><button type="button" class="btn btn-ghost btn-sm" data-act="reset">Envoyer un lien pour changer le mot de passe</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="' + (x.banned ? 'unban' : 'ban') + '">' + (x.banned ? 'Débloquer le compte' : 'Bloquer le compte') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm danger" data-act="del">' + ICO.trash + 'Supprimer définitivement</button></div>';
+    } else {
+      h += '<p class="muted small">' + (x.user_id === S.user.id ? 'C’est ton compte : il ne peut pas être bloqué ni supprimé d’ici.' : 'Compte formateur : il ne peut pas être bloqué ni supprimé d’ici.') + '</p>';
+    }
+    h += '<p class="form-msg' + (note ? ' ok' : '') + '" id="adm-dlg-msg" aria-live="polite">' + esc(note || '') + '</p>';
+    var d = admShow(h); if (!d) return;
+    $('#adm-hist-d').addEventListener('toggle', function once() { if (!this.open) return; this.removeEventListener('toggle', once); admHistory(x.user_id); });
+    var f = $('#adm-edit');
+    f.onsubmit = function (ev) {
+      ev.preventDefault();
+      var name = $('#ae-name').value.trim(), g = $('input[name="ae-gender"]:checked', f), tel = $('#ae-tel').value.trim().replace(/\s+/g, ' '), job = $('#ae-job').value.trim().replace(/\s+/g, ' ');
+      if (name.length < 2) return formMsg(f, 'Le pseudo doit faire au moins 2 caractères.', 'err');
+      var digits = tel.replace(/\D/g, '');
+      if (tel && (digits.length < 8 || digits.length > 15 || !/^\+?[0-9][0-9 .\/()-]{6,22}$/.test(tel))) return formMsg(f, 'Numéro de téléphone non valide.', 'err');
+      busy(f, true, 'Enregistrement…');
+      var fi = { p_user: x.user_id, p_name: name, p_gender: g ? g.value : null, p_phone: tel || null, p_job: job ? job.slice(0, 80) : null, p_region: $('#ae-region').value, p_goal: $('#ae-date').value || null };
+      sb.rpc('permis_admin_update', fi).then(function (r) {
+        busy(f, false);
+        if (r.error) return formMsg(f, r.error.message || errText(r.error), 'err');
+        Object.assign(x, { display_name: name, gender: fi.p_gender, phone: fi.p_phone, job: fi.p_job, region: fi.p_region, goal_date: fi.p_goal, has_fiche: true });
+        if (x.user_id === S.user.id) { S.profile.display_name = name; S.student = Object.assign(S.student || {}, { gender: fi.p_gender, phone: fi.p_phone, job: fi.p_job, region: fi.p_region, goal_date: fi.p_goal }); renderHeader(); setNav('formateur'); }
+        admDraw(); admOpen(x.user_id, 'Fiche enregistrée.'); admLoad();
+      }, function (err) { busy(f, false); formMsg(f, errText(err), 'err'); });
+    };
+    $$('[data-act]', d).forEach(function (b) {
+      b.onclick = function () {
+        var act = b.getAttribute('data-act'), msg = $('#adm-dlg-msg');
+        if (act === 'del') { admConfirmDelete([x]); return; }
+        if (act === 'reset') {
+          b.disabled = true;
+          sb.auth.resetPasswordForEmail(x.email, { redirectTo: CFG.siteUrl }).then(function (r) {
+            b.disabled = false;
+            if (r.error) { msg.className = 'form-msg err'; msg.textContent = errText(r.error); return; }
+            msg.className = 'form-msg ok'; msg.textContent = 'Lien envoyé à ' + x.email + '.';
+          });
+          return;
+        }
+        var ban = act === 'ban';
+        if (ban && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Confirmer : bloquer ' + x.display_name; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Bloquer le compte'; } }, 5000); return; }
+        b.disabled = true;
+        sb.rpc('permis_admin_ban', { p_user: x.user_id, p_ban: ban }).then(function (r) {
+          b.disabled = false;
+          if (r.error) { msg.className = 'form-msg err'; msg.textContent = r.error.message || errText(r.error); return; }
+          x.banned = ban; if (ban) x.online = false;
+          admDraw(); admOpen(x.user_id, ban ? 'Compte bloqué : la personne est déconnectée et ne peut plus se connecter.' : 'Compte débloqué : la personne peut de nouveau se connecter.'); admLoad();
+        });
+      };
+    });
+  }
+  function admHistory(id) {
+    var box = $('#adm-hist'); if (!box) return;
+    sb.from('permis_results').select('created_at, kind, theme, score, total, grave, passed').eq('user_id', id).order('created_at', { ascending: false }).limit(20).then(function (r) {
+      if (!$('#adm-hist')) return;
+      if (r.error) { box.innerHTML = '<p class="form-msg err">' + esc(errText(r.error)) + '</p>'; return; }
+      var rows = r.data || [];
+      if (!rows.length) { box.innerHTML = '<p class="muted small">Aucun exercice ni examen blanc pour l’instant.</p>'; return; }
+      box.innerHTML = '<div class="tbl-wrap"><table class="tbl"><tr><th>Date</th><th>Activité</th><th>Score</th><th></th></tr>' + rows.map(function (x) {
+        var what = KIND[x.kind] || x.kind; if (x.kind === 'theme' && lesson(x.theme)) what += ' · ' + esc(lesson(x.theme).title);
+        return '<tr><td>' + fmtDate(x.created_at, true) + '</td><td>' + what + '</td><td><b>' + x.score + '</b>/' + x.total + (x.grave ? ' · ' + plural(x.grave, 'faute grave', 'fautes graves') : '') + '</td><td>' + (x.kind === 'examen' ? (x.passed ? '<span class="chip ok">Réussi</span>' : '<span class="chip grave">Échoué</span>') : '') + '</td></tr>';
+      }).join('') + '</table></div>';
+    });
+  }
+
+  /* ---------- Suppression définitive (un ou plusieurs comptes) ---------- */
+  function admConfirmDelete(list) {
+    list = list.filter(canTouch); if (!list.length) return;
+    var many = list.length > 1, auto = !!ADM.info.mail_auto;
+    var h = '<h2 id="adm-dlg-title">' + (many ? 'Supprimer définitivement ' + list.length + ' comptes' : 'Supprimer définitivement le compte de ' + esc(list[0].display_name)) + '</h2>' +
+      '<ul class="adm-dl">' + list.map(function (x) { return '<li><b>' + esc(x.display_name) + '</b> <span class="muted">' + esc(x.email) + '</span>' + (isIdle(x) ? ' <span class="chip warn">inactif ' + idleDays(x) + ' j</span>' : '') + '</li>'; }).join('') + '</ul>' +
+      '<div class="attention"><p><b>C’est irréversible.</b> Le compte est effacé partout, sur le site du permis comme sur le site principal : connexion, profil, fiche, progression, résultats, messages du salon et du forum. Pour revenir, la personne devra recréer un compte en partant de zéro.</p></div>' +
+      '<label class="check" for="adm-notify"><input id="adm-notify" type="checkbox" checked> <span>Prévenir par e-mail ' + (auto ? '<em class="muted">(envoi automatique)</em>' : '<em class="muted">(le message sera prêt dans ta messagerie)</em>') + '</span></label>' +
+      '<label class="fld" for="adm-confirm"><span>Pour confirmer, écris <b>SUPPRIMER</b></span><input id="adm-confirm" autocomplete="off" spellcheck="false"></label>' +
+      '<div class="adm-dlg-actions"><button type="button" class="btn btn-ghost" data-close>Annuler</button><button type="button" class="btn btn-red" id="adm-go" disabled>' + ICO.trash + 'Supprimer définitivement</button></div>' +
+      '<p class="form-msg" id="adm-dlg-msg" aria-live="polite"></p>';
+    var d = admShow(h); if (!d) return;
+    var inp = $('#adm-confirm'), go = $('#adm-go'), msg = $('#adm-dlg-msg');
+    inp.oninput = function () { go.disabled = inp.value.trim().toUpperCase() !== 'SUPPRIMER'; };
+    setTimeout(function () { try { inp.focus(); } catch (e) { } }, 50);
+    go.onclick = function () {
+      var notify = $('#adm-notify').checked;
+      go.disabled = true; inp.disabled = true; $$('[data-close]', d).forEach(function (b) { b.disabled = true; });
+      ADM.busy = true;
+      admSeq(list, function (x) { return sb.rpc('permis_admin_delete', { p_user: x.user_id, p_notify: notify }); }, function (i, n) { msg.className = 'form-msg'; msg.textContent = 'Suppression ' + (i + 1) + ' sur ' + n + '…'; }).then(function (res) {
+        ADM.busy = false;
+        var gone = {}; res.ok.forEach(function (x) { gone[x.user_id] = 1; delete ADM.sel[x.user_id]; });
+        ADM.rows = ADM.rows.filter(function (x) { return !gone[x.user_id]; });
+        admDraw();
+        admDeleted(res.data.filter(Boolean), res.fail, notify);
+        admLoad();
+      });
+    };
+  }
+  function admDeleted(done, fail, notify) {
+    var mailed = done.filter(function (m) { return m.mailed; }), todo = notify ? done.filter(function (m) { return !m.mailed; }) : [];
+    var h = '<h2 id="adm-dlg-title">' + (done.length ? plural(done.length, 'compte supprimé', 'comptes supprimés') : 'Aucun compte supprimé') + '</h2>';
+    if (fail.length) h += '<div class="form-msg err">' + fail.map(function (f) { return esc(f[0].display_name) + ' : ' + esc((f[1] && f[1].message) || errText(f[1])); }).join('<br>') + '</div>';
+    if (mailed.length) h += '<p class="form-msg ok">E-mail envoyé automatiquement à ' + plural(mailed.length, 'personne', 'personnes') + '.</p>';
+    if (todo.length) h += admMailPrep(todo);
+    else if (!notify && done.length) h += '<p class="muted">Aucun e-mail n’a été envoyé.</p>';
+    h += '<div class="adm-dlg-actions"><button type="button" class="btn btn-primary" data-close>Terminé</button></div>';
+    var d = admShow(h); if (!d) return;
+    $$('[data-copy]', d).forEach(function (b) {
+      b.onclick = function () {
+        var txt = b.getAttribute('data-copy') === 'addr' ? todo.map(function (m) { return m.email; }).join(', ') : (function (t) { return t.subject + '\n\n' + t.body; })(mailText(todo));
+        copyText(txt).then(function (ok) { var o = b.textContent; b.textContent = ok ? 'Copié' : 'Copie impossible'; setTimeout(function () { b.textContent = o; }, 1800); });
+      };
+    });
+  }
+  function mailText(list) {
+    var allIdle = list.every(function (m) { return m.idle_days >= IDLE_DAYS; });
+    var hello = list.length === 1 ? 'Bonjour ' + list[0].name + ',' : 'Bonjour,';
+    var why = allIdle ? 'Ton compte Le Permis Réussi n’a pas été utilisé depuis plus d’un mois. Comme prévu dans nos conditions d’utilisation, il a été supprimé définitivement, avec ta progression et tes résultats.'
+      : 'Ton compte Le Permis Réussi a été supprimé définitivement par le formateur, avec ta progression et tes résultats.';
+    return { subject: 'Ton compte Le Permis Réussi a été supprimé', body: hello + '\n\n' + why + '\n\nTu peux recréer un compte gratuitement quand tu veux, en repartant de zéro :\n' + (CFG.siteUrl || '') + '#inscription\n\nBonne route,\nLe formateur – COLIN H-TECH' };
+  }
+  function admMailPrep(list) {
+    var t = mailText(list), enc = encodeURIComponent, addr = function (m) { return String(m.email).replace(/[^\w.!#$%&'*+\/=?^`{|}~@-]/g, ''); }, links = [];
+    if (list.length === 1) links.push('mailto:' + addr(list[0]) + '?subject=' + enc(t.subject) + '&body=' + enc(t.body));
+    else for (var i = 0; i < list.length; i += 25) links.push('mailto:?bcc=' + list.slice(i, i + 25).map(addr).join(',') + '&subject=' + enc(t.subject) + '&body=' + enc(t.body));
+    return '<section class="adm-mailprep"><h3>Prévenir ' + (list.length > 1 ? 'les ' + list.length + ' personnes' : esc(list[0].name)) + ' par e-mail</h3>' +
+      '<p>Le message est prêt. Ouvre-le dans ta messagerie et clique sur <b>Envoyer</b>.' + (list.length > 1 ? ' Les adresses sont en copie cachée : personne ne voit celle des autres.' : '') + '</p>' +
+      '<div class="adm-mail-btns">' + links.map(function (href, k) { return '<a class="btn btn-primary btn-sm" href="' + esc(href) + '">' + ICO.send + 'Ouvrir le message' + (links.length > 1 ? ' ' + (k + 1) + '/' + links.length : '') + '</a>'; }).join('') +
+      '<button type="button" class="btn btn-ghost btn-sm" data-copy="addr">Copier ' + (list.length > 1 ? 'les adresses' : 'l’adresse') + '</button><button type="button" class="btn btn-ghost btn-sm" data-copy="msg">Copier le message</button></div>' +
+      '<details class="adm-sub"><summary>Voir le message</summary><pre class="adm-msg">' + esc('Objet : ' + t.subject + '\n\n' + t.body) + '</pre></details></section>';
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return legacyCopy(txt); });
+    return Promise.resolve(legacyCopy(txt));
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    (document.querySelector('dialog[open]') || document.body).appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
+  }
+
+  /* ---------- E-mails, journal, export ---------- */
+  function admMailbox() {
+    var el = $('#adm-mailbox'); if (!el) return;
+    el.innerHTML = '<h2>E-mails de suppression</h2>' + (ADM.info.mail_auto
+      ? '<p><span class="chip ok">Envoi automatique activé</span></p><p class="muted small">Chaque compte supprimé reçoit un e-mail personnalisé qui l’invite à recréer un compte s’il le souhaite.</p>'
+      : '<p><span class="chip">Envoi depuis ta messagerie</span></p><p class="muted small">Après une suppression, le message est prêt et s’ouvre dans ta messagerie : il te reste à cliquer sur Envoyer.</p>' +
+        '<details class="adm-sub"><summary>Activer l’envoi automatique</summary><ol class="adm-steps"><li>Dans <b>Brevo</b> : SMTP &amp; API, onglet <b>Clés API</b>, puis <b>Générer une nouvelle clé API</b>. Copie la clé.</li><li>Dans <b>Supabase</b> : Integrations, <b>Vault</b>, <b>Add new secret</b>. Nom : <code>brevo_api_key</code>. Valeur : ta clé.</li><li>Dans <b>Supabase</b> : Database, <b>Extensions</b>, active <b>pg_net</b>.</li></ol><p class="muted small">La clé reste dans le coffre-fort de Supabase : elle n’apparaît jamais sur le site. Recharge ensuite cette page : l’envoi automatique s’affiche comme activé.</p></details>');
+  }
+  function admLog() {
+    var el = $('#adm-log'); if (!el) return;
+    if (!ADM.log.length) { el.innerHTML = '<p class="muted small">Aucune action pour l’instant. Les blocages, suppressions et modifications de fiche apparaîtront ici.</p>'; return; }
+    el.innerHTML = '<ul class="adm-log">' + ADM.log.map(function (l) {
+      var dt = l.details || {}, extra = l.action === 'supprimer' ? (dt.inactif_jours >= IDLE_DAYS ? ' · inactif ' + dt.inactif_jours + ' j' : '') + (dt.email_auto ? ' · e-mail envoyé' : '') : '';
+      return '<li><time datetime="' + esc(l.at) + '">' + fmtDate(l.at, true) + '</time><span>' + (LOG_LBL[l.action] || esc(l.action)) + ' : <b>' + esc(l.target_name || '') + '</b> <span class="muted">' + esc(l.target_email || '') + extra + '</span></span></li>';
+    }).join('') + '</ul>';
+  }
+  function admCsv() {
+    var rows = admVisible();
+    if (!rows.length) { toast('Aucun compte à exporter avec ce filtre.', 'warn'); return; }
+    var cell = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var lines = [['Pseudo', 'E-mail', 'Genre', 'Téléphone', 'Métier', 'Région', 'Examen visé', 'Inscrit le', 'Dernière activité', 'En ligne', 'Bloqué', 'Leçons', 'Examens blancs', 'Réussis', 'Meilleur score'].map(cell).join(';')];
+    rows.forEach(function (x) {
+      lines.push([cell(x.display_name), cell(x.email), cell(GENDERS[x.gender] || ''), x.phone ? '"=""' + String(x.phone).replace(/[^\d +.\/()-]/g, '') + '"""' : '', cell(x.job || ''), cell(REGIONS[x.region] || ''), cell(x.goal_date || ''),
+        cell(fmtDate(x.signed_up)), cell(fmtDate(x.last_active, true)), x.online ? 'oui' : 'non', x.banned ? 'oui' : 'non', x.lessons, x.exams, x.exams_passed, x.best == null ? '' : x.best].join(';'));
+    });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'comptes-permis-reussi-' + todayISO() + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
 
   /* =====================================================================
@@ -1130,11 +1547,11 @@
     var main = esc(CFG.mainSite || '#'), contact = esc(CFG.contact || '#');
     var pages = {
       mentions: ['Mentions légales', '<h2>Éditeur</h2><p>Le Permis Réussi est un service de <a href="' + main + '">COLIN H-TECH</a> (Belgique). Contact : <a href="' + contact + '">formulaire de contact</a>.</p><h2>Hébergement</h2><p>Site : GitHub Pages (GitHub, Inc.). Comptes et données des élèves : Supabase, serveurs situés dans l’Union européenne (Irlande). E-mails du service : Brevo.</p><h2>Contenus</h2><p>Les cours et les questions sont la propriété de COLIN H-TECH ; toute reproduction sans autorisation est interdite. Les panneaux reproduisent les modèles officiels du Code de la route (fichiers du domaine public, Wikimedia Commons). Les photos proviennent de Wikimedia Commons, sous licences libres : auteurs et licences sur la page <a href="#credits">Crédits</a>. Les questions sont des questions d’entraînement originales : elles ne reproduisent pas les questions officielles de l’examen.</p>'],
-      confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Profil élève</b> : région et date d’examen visée (facultative).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le formateur.</li></ul><h2>Qui y a accès</h2><p>Toi seul vois ta progression et tes résultats, ainsi que le formateur de COLIN H-TECH pour t’accompagner. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Tu peux effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, famille de panneaux). Aucun cookie publicitaire.</p>'],
-      conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Nous pouvons suspendre un compte en cas d’abus.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
+      confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève et à ton suivi par le formateur.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Fiche élève</b> : genre, numéro de téléphone, métier (facultatif), région et date d’examen visée (facultative).</li><li><b>Activité</b> : date de ta dernière visite et présence en ligne (page ouverte ou non).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le formateur.</li></ul><h2>À quoi elles servent</h2><p>Ta fiche et ton activité permettent au formateur de COLIN H-TECH de suivre ta préparation et de te contacter au sujet de ta formation (par e-mail, téléphone ou WhatsApp). Elles ne servent à rien d’autre.</p><h2>Qui y a accès</h2><p>Toi seul vois ta fiche, ta progression et tes résultats, ainsi que le formateur. Les autres élèves ne voient que ton pseudo et tes messages dans le salon. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Un compte inutilisé pendant plus d’un mois peut être supprimé définitivement, avec toutes ses données ; tu en es prévenu par e-mail et tu peux recréer un compte à tout moment. Tu peux corriger ta fiche et effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, voix, famille de panneaux). Aucun cookie publicitaire.</p>'],
+      conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Le formateur peut bloquer ou supprimer un compte en cas d’abus.</p><h2>Comptes inactifs</h2><p>Un compte qui n’est pas utilisé pendant plus d’un mois peut être supprimé définitivement, avec sa progression et ses résultats. Tu en es prévenu par e-mail, et tu peux recréer un compte gratuitement à tout moment, en repartant de zéro.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
     };
     var pg = pages[which];
-    view.innerHTML = '<article class="read">' + pageHead(pg[0], 'Le Permis Réussi · ' + esc(CFG.edition || ''), 'F5') + pg[1] + '<p class="muted small">Dernière mise à jour : 30 novembre 2026.</p></article>';
+    view.innerHTML = '<article class="read">' + pageHead(pg[0], 'Le Permis Réussi · ' + esc(CFG.edition || ''), 'F5') + pg[1] + '<p class="muted small">Dernière mise à jour : 1er décembre 2026.</p></article>';
   }
   function creditsPage() {
     var h = '<article class="read">' + pageHead('Crédits photos et panneaux', 'D’où viennent les images du site.', 'F87');
@@ -1166,7 +1583,7 @@
   var PUBLIC = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1, 'nouveau-mot-de-passe': 1, demarches: 1, nouveautes: 1, mentions: 1, confidentialite: 1, conditions: 1, credits: 1 };
   var GUEST_ONLY = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1 };
   function go(name) { if (location.hash === '#' + name) route(); else location.hash = '#' + name; }
-  function cleanup() { clearInterval(timerId); hush(); keyHandler = null; closeChat(); document.body.classList.remove('focus', 'in-exam'); }
+  function cleanup() { clearInterval(timerId); clearInterval(ADM.timer); ADM.timer = 0; var dl = $('#adm-dlg'); if (dl && dl.open && dl.close) dl.close(); hush(); keyHandler = null; closeChat(); document.body.classList.remove('focus', 'in-exam'); }
   document.addEventListener('keydown', function (e) { if (keyHandler && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) keyHandler(e); });
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
@@ -1178,6 +1595,7 @@
     if (S.recovery && name !== 'nouveau-mot-de-passe') { go('nouveau-mot-de-passe'); return; }
     if (!S.user && !PUBLIC[name]) { S.after = name; go('connexion'); return; }
     if (S.user && GUEST_ONLY[name]) { var to = S.after && !GUEST_ONLY[S.after] ? S.after : 'tableau-de-bord'; S.after = null; go(to); return; }
+    if (needsFiche() && !PUBLIC[name] && name !== 'compte') { cleanup(); setNav(''); completeProfile(name); window.scrollTo(0, 0); return; }
     document.body.classList.toggle('page-landing', name === 'accueil');
     setNav(name.indexOf('lecon-') === 0 ? 'cours' : (name.indexOf('exercice-') === 0 ? 'entrainement' : name));
     if (S.user && !S.contentLoaded) { view.innerHTML = '<p class="loading">Chargement des cours…</p>'; loadContent().then(route); return; }
@@ -1223,14 +1641,15 @@
   function start() {
     if (!sb) { S.ready = true; renderHeader(); route(); return; }
     sb.auth.onAuthStateChange(function (event, session) {
+      S.token = session && session.access_token ? session.access_token : null;
       setTimeout(function () {
         if (event === 'PASSWORD_RECOVERY') { S.recovery = true; setUser(session); var after = function () { S.ready = true; renderHeader(); if (location.hash !== '#nouveau-mot-de-passe') location.hash = '#nouveau-mot-de-passe'; else route(); }; if (S.user && S.loadedFor !== S.user.id) loadUserData().then(after); else after(); return; }
-        if (event === 'SIGNED_OUT') { setUser(null); S.recovery = false; renderHeader(); S.ready = true; go('accueil'); return; }
+        if (event === 'SIGNED_OUT') { stopPresence(); setUser(null); S.recovery = false; renderHeader(); S.ready = true; go(S.kick ? 'connexion' : 'accueil'); return; }
         if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
           var changed = setUser(session);
           if (S.user && (changed || S.loadedFor !== S.user.id)) {
-            loadUserData().then(function () { S.ready = true; renderHeader(); if (event === 'SIGNED_IN' && GUEST_ONLY[(location.hash || '').replace(/^#/, '') || 'accueil'] ) { var to = S.after && !GUEST_ONLY[S.after] ? S.after : 'tableau-de-bord'; S.after = null; go(to); } else route(); });
-          } else if (!S.ready || event === 'INITIAL_SESSION') { S.ready = true; renderHeader(); route(); }
+            loadUserData().then(function () { S.ready = true; renderHeader(); startPresence(); if (event === 'SIGNED_IN' && GUEST_ONLY[(location.hash || '').replace(/^#/, '') || 'accueil'] ) { var to = S.after && !GUEST_ONLY[S.after] ? S.after : 'tableau-de-bord'; S.after = null; go(to); } else route(); });
+          } else if (!S.ready || event === 'INITIAL_SESSION') { S.ready = true; renderHeader(); if (S.user && !pingTimer) startPresence(); route(); }
           return;
         }
         if (event === 'USER_UPDATED' && session) { S.user = session.user; }
