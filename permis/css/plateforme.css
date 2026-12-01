@@ -399,3 +399,12 @@ img.sign { object-fit: contain; height: auto; max-width: 100%; }
 .credits { list-style: none; padding: 0; display: grid; gap: 10px; }
 .credits li { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; font-size: .9rem; line-height: 1.4; }
 .credit-thumb { width: 96px; height: 66px; object-fit: cover; border-radius: 8px; flex: none; background: var(--surface-2); }
+
+/* Lecture audio des questions */
+.audio-tg { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 99px; padding: 5px 12px; font: 700 .85rem var(--f-body); line-height: 1.2; }
+.audio-tg svg, .listen svg { width: 18px; height: 18px; flex: none; }
+.audio-tg.on { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+.exam .ehead .audio-tg { font-size: .85rem; }
+.qimg .listen { z-index: 2; }
+.qimg .listen:hover { background: #fff; }
+@media (max-width: 520px) { .audio-tg span { display: none; } .audio-tg { padding: 6px 9px; } }

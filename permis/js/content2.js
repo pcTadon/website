@@ -28,10 +28,10 @@ window.COURSE.push(
 `,
   quiz: [
     { q: 'Un piéton attend au bord du passage pour piétons, prêt à traverser. Je dois le laisser passer', a: ['Oui', 'Non, il n\'est pas encore engagé'], c: 0, g: true, img: { photo: 'zebra' }, e: 'Tu cèdes le passage au piéton engagé ou qui s\'apprête à s\'engager.' },
-    { q: 'Je peux stationner juste avant le passage pour piétons', a: ['Oui', 'Seulement à plus de 5 m avant', 'Seulement la nuit'], c: 1, e: 'Interdit sur le passage et à moins de 5 m avant.' },
-    { q: 'Je tourne à droite. Des piétons traversent la rue dans laquelle j\'entre', a: ['Je les laisse passer', 'J\'ai priorité car ils ne sont pas sur un passage'], c: 0, g: true, e: 'En tournant, tu dois céder le passage aux piétons qui traversent.' },
-    { q: 'Une colonne de scouts marche sur l\'accotement. Il m\'est interdit de', a: ['La dépasser', 'La couper', 'La croiser'], c: 1, e: 'On ne coupe pas un groupe.' },
-    { q: 'Un enfant de 8 ans peut marcher seul sur la voie publique', a: ['Oui', 'Non, il faut 10 ans'], c: 0, e: 'Il n\'y a pas d\'âge minimum pour les piétons.' }
+    { q: 'Je peux stationner juste avant le passage pour piétons', a: ['Oui', 'Seulement à plus de 5 m avant', 'Seulement la nuit'], c: 1, img: { photo: 'zebra' }, e: 'Interdit sur le passage et à moins de 5 m avant.' },
+    { q: 'Je tourne à droite. Des piétons traversent la rue dans laquelle j\'entre', a: ['Je les laisse passer', 'J\'ai priorité car ils ne sont pas sur un passage'], c: 0, g: true, img: { photo: 'zebra' }, e: 'En tournant, tu dois céder le passage aux piétons qui traversent.' },
+    { q: 'Une colonne de scouts marche sur l\'accotement. Il m\'est interdit de', a: ['La dépasser', 'La couper', 'La croiser'], c: 1, img: { photo: 'zebra' }, e: 'On ne coupe pas un groupe.' },
+    { q: 'Un enfant de 8 ans peut marcher seul sur la voie publique', a: ['Oui', 'Non, il faut 10 ans'], c: 0, img: { signs: ['A23'] }, e: 'Il n\'y a pas d\'âge minimum pour les piétons.' }
   ]
 },
 {
@@ -66,10 +66,10 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>GSM en main au volant : interdit, sauf à l'arrêt ou en stationnement. Il n'y a pas d'âge maximum pour conduire, mais il faut être en état de le faire.</div>
 `,
   quiz: [
-    { q: 'Arrêté dans un embouteillage, je peux écrire un message sur mon GSM tenu en main', a: ['Oui', 'Non'], c: 1, g: true, e: 'Seulement à l\'arrêt réglementaire ou en stationnement, pas dans la circulation.' },
-    { q: 'L\'utilisation d\'un kit mains libres en conduisant est', a: ['Interdite', 'Autorisée mais déconseillée', 'Obligatoire'], c: 1, e: 'Autorisée, mais elle diminue ton attention.' },
-    { q: 'Rouler anormalement lentement sans raison', a: ['Est une infraction', 'Est toujours permis'], c: 0, e: 'Tu gênes la circulation : c\'est une infraction.' },
-    { q: 'Des cavaliers arrivent de ma droite à un carrefour sans signalisation', a: ['Je leur cède le passage', 'Ils doivent me laisser passer'], c: 0, e: 'Les cavaliers sont des conducteurs et ont la priorité de droite comme les autres.' }
+    { q: 'Arrêté dans un embouteillage, je peux écrire un message sur mon GSM tenu en main', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'gsm' }, e: 'Seulement à l\'arrêt réglementaire ou en stationnement, pas dans la circulation.' },
+    { q: 'L\'utilisation d\'un kit mains libres en conduisant est', a: ['Interdite', 'Autorisée mais déconseillée', 'Obligatoire'], c: 1, img: { photo: 'gsm' }, e: 'Autorisée, mais elle diminue ton attention.' },
+    { q: 'Rouler anormalement lentement sans raison', a: ['Est une infraction', 'Est toujours permis'], c: 0, img: { photo: 'embouteillage' }, e: 'Tu gênes la circulation : c\'est une infraction.' },
+    { q: 'Des cavaliers arrivent de ma droite à un carrefour sans signalisation', a: ['Je leur cède le passage', 'Ils doivent me laisser passer'], c: 0, img: { photo: 'prioDroite' }, e: 'Les cavaliers sont des conducteurs et ont la priorité de droite comme les autres.' }
   ]
 },
 {
@@ -95,10 +95,10 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>MMA = maximum autorisé. Masse en charge = poids réel. Masse en charge ≤ MMA. Permis B = MMA 3 500 kg.</div>
 `,
   quiz: [
-    { q: 'La masse en charge, c\'est', a: ['Le poids maximum autorisé', 'Le poids réel du véhicule chargé', 'Le poids du véhicule vide'], c: 1, e: 'Masse en charge = poids réel à ce moment-là.' },
+    { q: 'La masse en charge, c\'est', a: ['Le poids maximum autorisé', 'Le poids réel du véhicule chargé', 'Le poids du véhicule vide'], c: 1, img: { photo: 'camion' }, e: 'Masse en charge = poids réel à ce moment-là.' },
     { q: 'Un camion a une MMA de 12 t, mais il est vide et pèse en ce moment 5 t. Il peut passer', a: ['Oui', 'Non'], c: 0, img: { signs: ['C21:5,5'] }, e: 'Le C21 vise la masse en charge, c’est-à-dire le poids réel au moment du passage : 5 t < 5,5 t, il peut passer.' },
-    { q: 'Avec le permis B, puis-je conduire un camion de 6 t de MMA ?', a: ['Oui', 'Non, il faut un permis C'], c: 1, e: 'Au-delà de 3 500 kg de MMA pour le transport de choses : permis C.' },
-    { q: 'Permis B. Ma voiture a une MMA de 1 800 kg. Je peux tracter une remorque de 1 500 kg de MMA', a: ['Oui', 'Non'], c: 0, e: 'La remorque dépasse 750 kg, mais l\'ensemble fait 1 800 + 1 500 = 3 300 kg, donc pas plus de 3 500 kg : c\'est permis avec le permis B.' }
+    { q: 'Avec le permis B, puis-je conduire un camion de 6 t de MMA ?', a: ['Oui', 'Non, il faut un permis C'], c: 1, img: { photo: 'camion' }, e: 'Au-delà de 3 500 kg de MMA pour le transport de choses : permis C.' },
+    { q: 'Permis B. Ma voiture a une MMA de 1 800 kg. Je peux tracter une remorque de 1 500 kg de MMA', a: ['Oui', 'Non'], c: 0, img: { photo: 'camion' }, e: 'La remorque dépasse 750 kg, mais l\'ensemble fait 1 800 + 1 500 = 3 300 kg, donc pas plus de 3 500 kg : c\'est permis avec le permis B.' }
   ]
 },
 {
@@ -136,11 +136,11 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Chargement : jamais devant, max 1 m derrière (panneau rouge et blanc au-delà). Ceinture partout. Enfant &lt; 1,35 m = siège adapté.</div>
 `,
   quiz: [
-    { q: 'Mon chargement dépasse l\'arrière de 1,5 m. Je dois le signaler avec', a: ['Un chiffon rouge', 'Un panneau carré à bandes rouges et blanches', 'Le triangle de danger'], c: 1, e: 'Au-delà d\'1 m : panneau carré de 50 cm, rouge et blanc, rétroréfléchissant.' },
-    { q: 'Le chargement peut dépasser l\'avant de la voiture', a: ['Oui, de 1 m', 'Non, jamais'], c: 1, e: 'Jamais vers l\'avant.' },
-    { q: 'Un enfant de 1,30 m doit voyager', a: ['Avec la ceinture normale', 'Dans un système de retenue adapté', 'Sans rien à l\'arrière'], c: 1, g: true, e: 'En dessous de 1,35 m : système de retenue adapté.' },
-    { q: 'Je place un siège bébé dos à la route à l\'avant', a: ['C\'est interdit', 'C\'est permis si l\'airbag est désactivé', 'C\'est toujours permis'], c: 1, g: true, e: 'L\'airbag pourrait écraser le bébé contre le dossier.' },
-    { q: 'Une femme enceinte est dispensée de la ceinture', a: ['Oui', 'Non'], c: 1, e: 'Elle doit la porter (sauf certificat médical).' }
+    { q: 'Mon chargement dépasse l\'arrière de 1,5 m. Je dois le signaler avec', a: ['Un chiffon rouge', 'Un panneau carré à bandes rouges et blanches', 'Le triangle de danger'], c: 1, img: { photo: 'coffreToit' }, e: 'Au-delà d\'1 m : panneau carré de 50 cm, rouge et blanc, rétroréfléchissant.' },
+    { q: 'Le chargement peut dépasser l\'avant de la voiture', a: ['Oui, de 1 m', 'Non, jamais'], c: 1, img: { photo: 'coffreToit' }, e: 'Jamais vers l\'avant.' },
+    { q: 'Un enfant de 1,30 m doit voyager', a: ['Avec la ceinture normale', 'Dans un système de retenue adapté', 'Sans rien à l\'arrière'], c: 1, g: true, img: { photo: 'siegeEnfant' }, e: 'En dessous de 1,35 m : système de retenue adapté.' },
+    { q: 'Je place un siège bébé dos à la route à l\'avant', a: ['C\'est interdit', 'C\'est permis si l\'airbag est désactivé', 'C\'est toujours permis'], c: 1, g: true, img: { photo: 'siegeEnfant' }, e: 'L\'airbag pourrait écraser le bébé contre le dossier.' },
+    { q: 'Une femme enceinte est dispensée de la ceinture', a: ['Oui', 'Non'], c: 1, img: { photo: 'ceinture' }, e: 'Elle doit la porter (sauf certificat médical).' }
   ]
 },
 {
@@ -171,12 +171,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Feux de route : éteints à moins de 50 m derrière quelqu'un et pour croiser tout usager. Brouillard &lt; 100 m ou forte pluie : feu brouillard arrière obligatoire.</div>
 `,
   quiz: [
-    { q: 'Brouillard : la visibilité est de 70 m. Le feu de brouillard arrière est', a: ['Interdit', 'Autorisé', 'Obligatoire'], c: 2, e: 'Visibilité inférieure à 100 m par brouillard : obligatoire.' },
-    { q: 'Je suis une voiture à 40 m la nuit, hors agglomération. J\'utilise', a: ['Les feux de route', 'Les feux de croisement'], c: 1, e: 'Feux de route interdits à moins de 50 m derrière un véhicule.' },
-    { q: 'Je croise un piéton la nuit avec mes feux de route', a: ['Je les garde', 'Je passe en feux de croisement'], c: 1, e: 'On éteint les feux de route en croisant n\'importe quel usager.' },
-    { q: 'Je peux klaxonner pour faire démarrer le conducteur qui tarde au feu vert', a: ['Oui', 'Non'], c: 1, e: 'Le klaxon sert à éviter un accident (ou à prévenir d\'un dépassement hors agglomération).' },
-    { q: 'Les feux de brouillard avant sont', a: ['Obligatoires par brouillard', 'Facultatifs', 'Interdits'], c: 1, e: 'Ils ne sont jamais obligatoires.' },
-    { q: 'Je peux allumer mes feux de détresse pour m\'arrêter en double file « juste une minute »', a: ['Oui', 'Non'], c: 1, e: 'Les feux de détresse ne rendent pas un arrêt interdit autorisé.' }
+    { q: 'Brouillard : la visibilité est de 70 m. Le feu de brouillard arrière est', a: ['Interdit', 'Autorisé', 'Obligatoire'], c: 2, img: { photo: 'antibrouillardArriere' }, e: 'Visibilité inférieure à 100 m par brouillard : obligatoire.' },
+    { q: 'Je suis une voiture à 40 m la nuit, hors agglomération. J\'utilise', a: ['Les feux de route', 'Les feux de croisement'], c: 1, img: { photo: 'antibrouillardAvant' }, e: 'Feux de route interdits à moins de 50 m derrière un véhicule.' },
+    { q: 'Je croise un piéton la nuit avec mes feux de route', a: ['Je les garde', 'Je passe en feux de croisement'], c: 1, img: { photo: 'antibrouillardAvant' }, e: 'On éteint les feux de route en croisant n\'importe quel usager.' },
+    { q: 'Je peux klaxonner pour faire démarrer le conducteur qui tarde au feu vert', a: ['Oui', 'Non'], c: 1, img: { photo: 'feuVert' }, e: 'Le klaxon sert à éviter un accident (ou à prévenir d\'un dépassement hors agglomération).' },
+    { q: 'Les feux de brouillard avant sont', a: ['Obligatoires par brouillard', 'Facultatifs', 'Interdits'], c: 1, img: { photo: 'antibrouillardAvant' }, e: 'Ils ne sont jamais obligatoires.' },
+    { q: 'Je peux allumer mes feux de détresse pour m\'arrêter en double file « juste une minute »', a: ['Oui', 'Non'], c: 1, img: { photo: 'zebraVille' }, e: 'Les feux de détresse ne rendent pas un arrêt interdit autorisé.' }
   ]
 },
 {
@@ -215,13 +215,13 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>50 en agglomération (30 à Bruxelles), 90 hors agglomération en Wallonie, 70 en Flandre, 120 sur autoroute. Pas de limite spéciale pour les jeunes conducteurs.</div>
 `,
   quiz: [
-    { q: 'En Flandre, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 0, e: '70 km/h en Flandre, 90 km/h en Wallonie.' },
-    { q: 'En Wallonie, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 1, g: true, e: '90 km/h.' },
-    { q: 'Je roule à 127 km/h sur autoroute. Je risque un retrait immédiat du permis', a: ['Oui', 'Non'], c: 1, e: 'Sur autoroute, retrait immédiat au-delà de 30 km/h de trop (donc plus de 150 km/h).' },
-    { q: 'Je roule à 72 km/h en agglomération (limite 50). Je risque un retrait immédiat', a: ['Oui', 'Non'], c: 0, e: 'En agglomération, retrait immédiat au-delà de 20 km/h de trop.' },
-    { q: 'Avec mon permis depuis moins de 2 ans, je suis limité à 110 km/h sur autoroute', a: ['Vrai', 'Faux'], c: 1, e: 'Il n\'existe pas de limite spéciale pour les jeunes conducteurs en Belgique.' },
+    { q: 'En Flandre, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 0, img: { photo: 'radar' }, e: '70 km/h en Flandre, 90 km/h en Wallonie.' },
+    { q: 'En Wallonie, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 1, g: true, img: { photo: 'radar' }, e: '90 km/h.' },
+    { q: 'Je roule à 127 km/h sur autoroute. Je risque un retrait immédiat du permis', a: ['Oui', 'Non'], c: 1, img: { photo: 'hero' }, e: 'Sur autoroute, retrait immédiat au-delà de 30 km/h de trop (donc plus de 150 km/h).' },
+    { q: 'Je roule à 72 km/h en agglomération (limite 50). Je risque un retrait immédiat', a: ['Oui', 'Non'], c: 0, img: { photo: 'agglo' }, e: 'En agglomération, retrait immédiat au-delà de 20 km/h de trop.' },
+    { q: 'Avec mon permis depuis moins de 2 ans, je suis limité à 110 km/h sur autoroute', a: ['Vrai', 'Faux'], c: 1, img: { photo: 'hero' }, e: 'Il n\'existe pas de limite spéciale pour les jeunes conducteurs en Belgique.' },
     { q: 'Ce panneau est valable', a: ['Jusqu\'au prochain carrefour', 'Pendant 1 km', 'Jusqu\'à un panneau de fin'], c: 0, img: { signs: ['C43:70'] }, e: 'Un panneau d\'interdiction vaut jusqu\'au prochain carrefour.' },
-    { q: 'Le remorquage avec une corde se fait à', a: ['25 km/h maximum', '50 km/h maximum'], c: 0, g: true, e: '25 km/h maximum.' }
+    { q: 'Le remorquage avec une corde se fait à', a: ['25 km/h maximum', '50 km/h maximum'], c: 0, g: true, img: { photo: 'radar' }, e: '25 km/h maximum.' }
   ]
 },
 {
@@ -259,11 +259,11 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Distance d'arrêt = réaction + freinage. Distance de sécurité : 2 secondes (≈ moitié de la vitesse en mètres).</div>
 `,
   quiz: [
-    { q: 'À 50 km/h, en une seconde, je parcours environ', a: ['5 m', '10 m', '15 m'], c: 2, e: '(50 ÷ 10) × 3 = 15 m.' },
-    { q: 'Le temps de réaction, c\'est le temps entre', a: ['Voir le danger et commencer à freiner', 'Commencer à freiner et l\'arrêt', 'Voir le danger et l\'arrêt'], c: 0, e: 'Réaction : je vois → je freine.' },
-    { q: 'À 90 km/h sur route sèche, ma distance de sécurité est d\'environ', a: ['25 m', '45 m', '90 m'], c: 1, e: 'Moitié de la vitesse : 45 m (environ 2 secondes).' },
-    { q: 'Si je roule deux fois plus vite, ma distance de freinage est', a: ['2 fois plus longue', '4 fois plus longue', 'La même'], c: 1, e: 'Elle augmente avec le carré de la vitesse.' },
-    { q: 'Quelle distance est la plus longue ?', a: ['La distance de freinage', 'La distance d\'arrêt'], c: 1, e: 'Distance d\'arrêt = réaction + freinage.' }
+    { q: 'À 50 km/h, en une seconde, je parcours environ', a: ['5 m', '10 m', '15 m'], c: 2, img: { photo: 'embouteillage' }, e: '(50 ÷ 10) × 3 = 15 m.' },
+    { q: 'Le temps de réaction, c\'est le temps entre', a: ['Voir le danger et commencer à freiner', 'Commencer à freiner et l\'arrêt', 'Voir le danger et l\'arrêt'], c: 0, img: { photo: 'hero' }, e: 'Réaction : je vois → je freine.' },
+    { q: 'À 90 km/h sur route sèche, ma distance de sécurité est d\'environ', a: ['25 m', '45 m', '90 m'], c: 1, img: { photo: 'embouteillage' }, e: 'Moitié de la vitesse : 45 m (environ 2 secondes).' },
+    { q: 'Si je roule deux fois plus vite, ma distance de freinage est', a: ['2 fois plus longue', '4 fois plus longue', 'La même'], c: 1, img: { photo: 'hero' }, e: 'Elle augmente avec le carré de la vitesse.' },
+    { q: 'Quelle distance est la plus longue ?', a: ['La distance de freinage', 'La distance d\'arrêt'], c: 1, img: { photo: 'hero' }, e: 'Distance d\'arrêt = réaction + freinage.' }
   ]
 }
 );

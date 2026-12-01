@@ -8,7 +8,10 @@
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/deed.fr',
     'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
     'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr',
-    'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr'
+    'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr',
+    'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.fr',
+    'CC BY-SA 2.5': 'https://creativecommons.org/licenses/by-sa/2.5/deed.fr',
+    'Licence Art Libre': 'https://artlibre.org/licence/lal/'
   };
   /* clé : [chemin Commons, largeur, hauteur, auteur, licence, description] */
   var P = {
@@ -37,7 +40,26 @@
     agglo: ['f/fd/Le_Rœulx-BE-panneau_d\'agglomération-02.jpg', 3024, 4032, 'François Goglins', 'CC BY-SA 4.0', 'Entrée d’agglomération au Rœulx, sous le signal B17'],
     carrefourVillage: ['0/08/Abele_(dorp).jpg', 5184, 3456, 'FlandriaIllustrata', 'CC0', 'Rue de village et carrefour, à Abele'],
     agent: ['b/bd/Agent_regelt_het_verkeer_in_de_Rue_du_Faubourg-Saint-Honoré_voor_de_kerk_van_St…,_Bestanddeelnr_254-0289.jpg', 2625, 2608, 'Willem van de Poll (Nationaal Archief)', 'CC0', 'Agent qui règle la circulation, bras tendus (photo d’archives)'],
-    disque: ['b/b1/Parkeerschijf.JPG', 1200, 1600, 'Donar Reiskoffer', 'CC BY 3.0', 'Disque de stationnement belge : on y indique l’heure d’arrivée']
+    disque: ['b/b1/Parkeerschijf.JPG', 1200, 1600, 'Donar Reiskoffer', 'CC BY 3.0', 'Disque de stationnement belge : on y indique l’heure d’arrivée'],
+    gsm: ['c/c2/Cell_phone_use_while_driving.jpg', 2032, 1524, 'Ed Brown', 'CC BY-SA 2.5', 'GSM tenu en main pendant la conduite'],
+    siegeEnfant: ['9/99/Fotelik.samochodowy.Krystian_-_001.JPG', 3488, 2616, 'Joymaster', 'Domaine public', 'Enfant attaché dans un siège auto adapté'],
+    coffreToit: ['1/1c/2010-10-24-berlin-01.jpg', 2113, 1756, 'Ralf Roletschek', 'Licence Art Libre', 'Voiture avec un coffre de toit'],
+    antibrouillardArriere: ['f/f9/Rear_fog_light_of_Ford_Focus_Mk_I.jpg', 3888, 2592, 'Frettie', 'CC BY 3.0', 'Feu antibrouillard arrière allumé'],
+    antibrouillardAvant: ['e/e4/Front_fog_lights_of_Ford_Focus_Mk_I.jpg', 3888, 2592, 'Frettie', 'CC BY 3.0', 'Phares antibrouillard avant'],
+    ceinture: ['3/3f/11-08-05-volkswagen-by-RalfR-11.jpg', 4288, 2848, 'Ralf Roletschek', 'Licence Art Libre', 'Boucle de ceinture de sécurité sur un siège de voiture'],
+    radar: ['9/97/Radar-Belgium.jpg', 2304, 3456, 'Pypaertv', 'CC BY-SA 3.0', 'Radar de contrôle de vitesse en Belgique'],
+    camion: ['7/71/Scania_T420_truck.jpg', 3264, 2448, 'clemmeke', 'CC BY-SA 3.0', 'Camion sur une route belge'],
+    camionDepasse: ['c/c8/Elephant_race_in_Denmark.jpg', 3000, 1787, 'heb', 'CC BY-SA 3.0', 'Un camion en dépasse un autre sur l’autoroute'],
+    horodateur: ['2/24/Antwerp_Parking_meter_1.jpg', 1944, 2592, 'Stefn', 'CC BY-SA 3.0', 'Horodateur de stationnement payant à Anvers'],
+    alcootest: ['b/b7/Alcosensor3.JPG', 3000, 4000, 'J. Pelkonen', 'CC BY 3.0', 'Appareil de test d’haleine (alcootest)'],
+    triangle: ['0/0b/Triangle_de_présignalisation.JPG', 1936, 1288, 'Roulex 45', 'CC BY-SA 3.0', 'Triangle de danger posé sur la route'],
+    recharge: ['8/8b/Vehicle_plug-in_charging_station.jpg', 3072, 2304, 'Vollet Philippe', 'CC BY-SA 3.0', 'Voiture électrique branchée à une borne de recharge'],
+    pneu: ['9/9b/Tire_tread.jpg', 3456, 2304, 'Interiot', 'CC BY 2.0', 'Sculptures d’un pneu de voiture'],
+    embouteillage: ['c/ce/File_de_voitures.jpg', 6000, 4000, 'Bruno Kestemont', 'CC BY-SA 4.0', 'File de voitures en Belgique'],
+    zonePietonne: ['6/60/Charleroi_rue_Dampremy.jpg', 5184, 3456, 'Andrzej Otrębski', 'CC BY-SA 4.0', 'Zone piétonne rue de Dampremy à Charleroi'],
+    rueCyclable: ['a/a6/Reinpadstraat_in_Genk.jpg', 1254, 732, 'Ifs58', 'CC BY-SA 4.0', 'Rue cyclable à Genk'],
+    police: ['f/f0/Police_car_in_Antwerp.jpg', 2156, 1204, 'bert76', 'CC BY-SA 3.0', 'Voiture de police à Anvers'],
+    moto: ['f/f0/Yellow_Yamaha_MT-07_(side-view).jpg', 1808, 1431, 'Trougnouf', 'CC BY 4.0', 'Moto']
   };
   var STEPS = [330, 500, 960, 1280, 1920];
   function enc(s) { return encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }); }

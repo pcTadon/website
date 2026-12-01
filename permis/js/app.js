@@ -52,8 +52,44 @@
     eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     eyeOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.2-.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 9.5l5 5M22 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
+
+  /* =====================================================================
+     Lecture audio des questions (voix française du navigateur), au choix
+     ===================================================================== */
+  var TTS = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, VOICE = null;
+  function pickVoice() {
+    if (!TTS) return; var v = TTS.getVoices() || [];
+    VOICE = v.filter(function (x) { return /^fr[-_]BE/i.test(x.lang); })[0] || v.filter(function (x) { return /^fr[-_]FR/i.test(x.lang); })[0] || v.filter(function (x) { return /^fr/i.test(x.lang); })[0] || null;
+  }
+  if (TTS) { pickVoice(); if (TTS.addEventListener) TTS.addEventListener('voiceschanged', pickVoice); else TTS.onvoiceschanged = pickVoice; }
+  function audioOn() { if (!TTS) return false; var v = store('permis-audio'); return v === null ? true : !!v; }
+  function sayText(q, n) {
+    var t = (n ? 'Question ' + n + '. ' : '') + q.q + ' ? ' + q.a.map(function (x, i) { return 'Réponse ' + 'ABC'[i] + ' : ' + x + '.'; }).join(' ');
+    return t.replace(/[«»]/g, '').replace(/(\d)\s?km\/h/g, '$1 kilomètres heure').replace(/(\d)\s?mg\/l/g, '$1 milligramme par litre').replace(/(\d)\s?g\/l/g, '$1 gramme par litre')
+      .replace(/tr\/min/g, 'tours par minute').replace(/(\d+)\/(\d+)/g, '$1 sur $2').replace(/(\d)\s?h\b/g, '$1 heures').replace(/(\d)\s?cm\b/g, '$1 centimètres').replace(/(\d)\s?mm\b/g, '$1 millimètres')
+      .replace(/(\d)\s?m\b/g, '$1 mètres').replace(/(\d)\s?t\b/g, '$1 tonnes').replace(/(\d)\s?kg\b/g, '$1 kilos').replace(/\b1er\b/g, 'premier').replace(/\b(\d+)e\b/g, '$1ème').replace(/\bMMA\b/g, 'M M A').replace(/\s+/g, ' ');
+  }
+  function hush() { if (TTS) TTS.cancel(); }
+  function speak(q, n, done) {
+    var fired = false; function fin() { if (fired) return; fired = true; if (done) done(); }
+    if (!TTS) return fin();
+    TTS.cancel();
+    var u = new SpeechSynthesisUtterance(sayText(q, n));
+    u.lang = VOICE ? VOICE.lang : 'fr-BE'; if (VOICE) u.voice = VOICE; u.rate = 1;
+    u.onend = fin; u.onerror = fin;
+    TTS.speak(u);
+    setTimeout(fin, 30000);
+  }
+  function audioBtn() { var on = audioOn(); return TTS ? '<button class="audio-tg' + (on ? ' on' : '') + '" id="audio-tg" type="button" aria-pressed="' + on + '" title="Lecture audio des questions">' + (on ? ICO.sound : ICO.mute) + '<span>' + (on ? 'Audio activé' : 'Audio coupé') + '</span></button>' : ''; }
+  function wireAudio(q, n) {
+    var tg = $('#audio-tg'), ls = $('#listen');
+    if (tg) tg.onclick = function () { var on = !audioOn(); store('permis-audio', on); tg.outerHTML = audioBtn(); wireAudio(q, n); if (on) speak(q, n); else hush(); };
+    if (ls) ls.onclick = function () { speak(q, n); };
+  }
 
   /* =====================================================================
      Contenus : cours, banque de questions, panneaux
@@ -102,7 +138,9 @@
     var h = '<div class="qcard">';
     if (opt.head || grave) h += '<div class="qhead"><span>' + (opt.head || '') + '</span><span class="qtools">' + grave + '</span></div>';
     h += '<div class="qbody' + (im ? '' : ' noimg') + '">';
-    if (im) h += '<div class="qimg' + (q.img && q.img.photo ? ' is-photo' : '') + '">' + im + '</div>';
+    var lst = opt.listen && TTS ? '<button class="listen" type="button" id="listen" aria-label="Écouter la question">' + ICO.sound + '<span>Écouter</span></button>' : '';
+    if (im) h += '<div class="qimg' + (q.img && q.img.photo ? ' is-photo' : '') + '">' + im + lst + '</div>';
+    else if (lst) h += lst;
     h += '<div class="qside"><p class="qtext">' + esc(q.q) + '</p><div class="answers">';
     q.a.forEach(function (a, i) { h += '<button class="ans" type="button" data-i="' + i + '" id="ans-' + i + '"><span class="k">' + 'ABC'[i] + '</span><span class="t">' + esc(a) + '</span></button>'; });
     h += '</div><div class="explain-slot" aria-live="polite"></div></div></div>';
@@ -647,11 +685,12 @@
     document.body.classList.add('focus');
     function show() {
       var q = list[idx], answered = false;
-      view.innerHTML = '<div class="runner"><div class="run-head"><a class="back" href="' + back + '">← Retour</a><h1>' + esc(title) + '</h1><span class="count">' + (idx + 1) + ' / ' + list.length + '</span></div><div class="bar"><i style="width:' + pct(idx, list.length) + '%"></i></div>' +
-        qHTML(q, { showGrave: true, foot: '<span class="muted hint">Touches A, B, C</span><button class="btn btn-primary" id="next" type="button" hidden>' + (idx + 1 < list.length ? 'Question suivante' : 'Voir le résultat') + '</button>' }) + '</div>';
+      view.innerHTML = '<div class="runner"><div class="run-head"><a class="back" href="' + back + '">← Retour</a><h1>' + esc(title) + '</h1><span class="count">' + (idx + 1) + ' / ' + list.length + '</span>' + audioBtn() + '</div><div class="bar"><i style="width:' + pct(idx, list.length) + '%"></i></div>' +
+        qHTML(q, { showGrave: true, listen: true, foot: '<span class="muted hint">Touches A, B, C</span><button class="btn btn-primary" id="next" type="button" hidden>' + (idx + 1 < list.length ? 'Question suivante' : 'Voir le résultat') + '</button>' }) + '</div>';
       window.scrollTo(0, 0); fit();
+      wireAudio(q, idx + 1); if (audioOn()) speak(q, idx + 1);
       function pick(i) {
-        if (answered) return; answered = true;
+        if (answered) return; answered = true; hush();
         var ok = i === q.c; if (ok) score++; else wrong.push({ q: q, i: i });
         answers.push([q.id, i, ok ? 1 : 0]);
         $$('.ans').forEach(function (b) { var k = +b.getAttribute('data-i'); b.disabled = true; if (k === q.c) b.classList.add('good'); else if (k === i) b.classList.add('bad'); });
@@ -725,6 +764,7 @@
     h += '<div class="info">Une seule réponse par question, sans retour en arrière. Choisis ta réponse puis valide (touches A, B, C puis Entrée). Si le temps est écoulé, la réponse choisie est validée ; sans réponse, la question compte comme une erreur. Les fautes graves ne sont pas signalées pendant l’examen.</div>';
     h += '<label class="toggle" for="timed"><input type="checkbox" id="timed"' + (timed ? ' checked' : '') + '> Chronomètre de ' + QTIME + ' secondes par question (comme à l’examen)</label>';
     h += '<label class="toggle" for="early"><input type="checkbox" id="early"' + (early ? ' checked' : '') + '> Arrêter dès que 41/50 n’est plus possible</label>';
+    h += TTS ? '<label class="toggle" for="audio"><input type="checkbox" id="audio"' + (audioOn() ? ' checked' : '') + '> Lecture audio des questions et des réponses (avec la lecture, le chronomètre démarre quand la question a été lue)</label>' : '<p class="muted small">La lecture audio n’est pas disponible dans ce navigateur.</p>';
     h += '<div class="actions"><button class="btn btn-red btn-lg" id="start" type="button">Commencer l’examen</button></div>';
     if (st.exams.length) {
       h += '<h2>Tes derniers examens</h2><div class="tbl-wrap"><table class="tbl"><tr><th>Date</th><th>Score</th><th>Fautes graves</th><th>Résultat</th></tr>';
@@ -734,7 +774,7 @@
     view.innerHTML = h + '</div>';
     $('#timed').onchange = function () { store('permis-reussi-chrono', this.checked); };
     $('#early').onchange = function () { store('permis-reussi-arret', this.checked); };
-    $('#start').onclick = function () { runExam($('#timed').checked, $('#early').checked); };
+    $('#start').onclick = function () { if ($('#audio')) store('permis-audio', $('#audio').checked); runExam($('#timed').checked, $('#early').checked); };
   }
   function runExam(timed, early) {
     var list = buildExam(), answers = [], idx = 0, pen = 0, graves = 0, lostAt = 0, t0 = Date.now();
@@ -742,12 +782,12 @@
     function show() {
       clearInterval(timerId);
       var q = list[idx], sel = null, left = QTIME;
-      view.innerHTML = '<div class="exam"><div class="ehead"><span class="num">Question <b>' + (idx + 1) + '</b>/' + NQ + '</span>' + (timed ? '<div class="timer" id="timer" role="progressbar" aria-label="Temps restant" aria-valuemin="0" aria-valuemax="' + QTIME + '" aria-valuenow="' + QTIME + '"><i style="width:100%"></i></div><span class="tleft" id="tleft">' + QTIME + ' s</span>' : '<div class="timer static"><i style="width:' + pct(idx, NQ) + '%"></i></div>') + '<button class="btn btn-quit" id="quit" type="button">Arrêter</button></div>' +
-        qHTML(q, { foot: '<span class="muted hint">Touches A, B, C · Entrée pour valider</span><button class="btn btn-primary" id="validate" type="button" disabled>Valider</button>' }) + '</div>';
+      view.innerHTML = '<div class="exam"><div class="ehead"><span class="num">Question <b>' + (idx + 1) + '</b>/' + NQ + '</span>' + audioBtn() + (timed ? '<div class="timer" id="timer" role="progressbar" aria-label="Temps restant" aria-valuemin="0" aria-valuemax="' + QTIME + '" aria-valuenow="' + QTIME + '"><i style="width:100%"></i></div><span class="tleft" id="tleft">' + QTIME + ' s</span>' : '<div class="timer static"><i style="width:' + pct(idx, NQ) + '%"></i></div>') + '<button class="btn btn-quit" id="quit" type="button">Arrêter</button></div>' +
+        qHTML(q, { listen: true, foot: '<span class="muted hint">Touches A, B, C · Entrée pour valider</span><button class="btn btn-primary" id="validate" type="button" disabled>Valider</button>' }) + '</div>';
       window.scrollTo(0, 0); fit();
       function choose(i) { sel = i; $$('.ans').forEach(function (b) { b.classList.toggle('sel', +b.getAttribute('data-i') === i); }); $('#validate').disabled = false; }
       function validate() {
-        clearInterval(timerId);
+        clearInterval(timerId); hush(); shown = false;
         var ok = sel === q.c;
         answers.push([q.id, sel, ok ? 1 : 0]);
         if (!ok) { if (q.g) { graves++; pen += 5; } else pen += 1; }
@@ -760,21 +800,30 @@
       $('#validate').onclick = validate;
       $('#quit').onclick = function () {
         if (!$('#quit').dataset.sure) { $('#quit').dataset.sure = '1'; $('#quit').textContent = 'Arrêter ? Cliquer encore'; setTimeout(function () { var b = $('#quit'); if (b) { b.textContent = 'Arrêter'; delete b.dataset.sure; } }, 3000); return; }
-        clearInterval(timerId); keyHandler = null; document.body.classList.remove('focus', 'in-exam'); examIntro();
+        clearInterval(timerId); hush(); keyHandler = null; document.body.classList.remove('focus', 'in-exam'); examIntro();
       };
       keyHandler = function (e) {
         var k = e.key.toUpperCase();
         if (k.length === 1 && 'ABC'.indexOf(k) >= 0 && 'ABC'.indexOf(k) < q.a.length) choose('ABC'.indexOf(k));
         else if (e.key === 'Enter' && sel !== null) { e.preventDefault(); validate(); }
       };
-      if (timed) timerId = setInterval(function () {
-        left--; var t = $('#timer'); if (!t) { clearInterval(timerId); return; }
-        t.firstChild.style.width = (left / QTIME * 100) + '%'; t.setAttribute('aria-valuenow', left); t.classList.toggle('low', left <= 5); $('#tleft').textContent = left + ' s';
-        if (left <= 0) validate();
-      }, 1000);
+      var shown = true, myIdx = idx;
+      function startTimer() {
+        if (!timed || !shown || myIdx !== idx || !$('#timer')) return;
+        $('#tleft').textContent = left + ' s';
+        clearInterval(timerId);
+        timerId = setInterval(function () {
+          left--; var t = $('#timer'); if (!t) { clearInterval(timerId); return; }
+          t.firstChild.style.width = (left / QTIME * 100) + '%'; t.setAttribute('aria-valuenow', left); t.classList.toggle('low', left <= 5); $('#tleft').textContent = left + ' s';
+          if (left <= 0) validate();
+        }, 1000);
+      }
+      wireAudio(q, idx + 1);
+      if (audioOn()) { if (timed) $('#tleft').textContent = 'lecture'; speak(q, idx + 1, startTimer); }
+      else startTimer();
     }
     function finish(stopped) {
-      keyHandler = null; clearInterval(timerId); document.body.classList.remove('focus', 'in-exam');
+      keyHandler = null; clearInterval(timerId); hush(); document.body.classList.remove('focus', 'in-exam');
       var score = Math.max(0, NQ - pen), pass = !stopped && score >= PASS, errs = answers.filter(function (a) { return !a[2]; }).length;
       saveResult({ kind: 'examen', theme: stopped ? 'arrete' : (timed ? 'chrono' : 'libre'), score: stopped ? Math.max(0, NQ - pen) : score, total: NQ, errors: errs, grave: graves, passed: pass, duration_s: Math.min(36000, Math.round((Date.now() - t0) / 1000)), answers: answers });
       var why = stopped ? 'Examen arrêté à la question ' + idx + ' : 41/50 n’était plus possible.' : (pass ? 'Tu as obtenu au moins 41/50.' : 'Il fallait au moins 41/50.' + (lostAt ? ' La réussite n’était plus possible dès la question ' + lostAt + '.' : ''));
@@ -1047,7 +1096,7 @@
   var PUBLIC = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1, 'nouveau-mot-de-passe': 1, demarches: 1, nouveautes: 1, mentions: 1, confidentialite: 1, conditions: 1, credits: 1 };
   var GUEST_ONLY = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1 };
   function go(name) { if (location.hash === '#' + name) route(); else location.hash = '#' + name; }
-  function cleanup() { clearInterval(timerId); keyHandler = null; closeChat(); document.body.classList.remove('focus', 'in-exam'); }
+  function cleanup() { clearInterval(timerId); hush(); keyHandler = null; closeChat(); document.body.classList.remove('focus', 'in-exam'); }
   document.addEventListener('keydown', function (e) { if (keyHandler && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) keyHandler(e); });
   function route() {
     var h = (location.hash || '').replace(/^#/, '');

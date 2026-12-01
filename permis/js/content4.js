@@ -35,7 +35,7 @@ window.COURSE.push(
   quiz: [
     { q: 'Ce panneau signifie', a: ['Sens interdit pour tout conducteur', 'Accès interdit dans les deux sens'], c: 0, g: true, img: { signs: ['C1'] }, e: 'C1 : sens interdit.' },
     { q: 'Ce panneau signifie', a: ['Fin de toutes les interdictions', 'Accès interdit dans les deux sens à tout conducteur', 'Sens unique'], c: 1, img: { signs: ['C3'] }, e: 'C3 : accès interdit dans les deux sens.' },
-    { q: 'Un signal d\'interdiction est valable s\'il est placé', a: ['À ma gauche', 'À ma droite'], c: 1, e: 'À droite (ou au-dessus). À gauche, il répète seulement.' },
+    { q: 'Un signal d\'interdiction est valable s\'il est placé', a: ['À ma gauche', 'À ma droite'], c: 1, img: { signs: ['C1'] }, e: 'À droite (ou au-dessus). À gauche, il répète seulement.' },
     { q: 'Ma camionnette fait 3,20 m de haut et transporte un chargement de 40 cm sur le toit. Je peux passer', a: ['Oui', 'Non'], c: 1, img: { signs: ['C29:3,5'] }, e: '3,20 + 0,40 = 3,60 m : plus que 3,50 m. La hauteur compte chargement compris.' },
     { q: 'Ce panneau m\'interdit', a: ['De tourner à gauche au prochain carrefour', 'De dépasser', 'De faire demi-tour'], c: 0, img: { signs: ['C31a'] }, e: 'C31a : interdiction de tourner à gauche.' },
     { q: 'Ce panneau indique', a: ['L\'obligation d\'aller tout droit', 'Une voie à sens unique'], c: 1, img: { signs: ['F19'] }, e: 'Carré bleu : panneau d\'indication. F19 = sens unique.' }
@@ -70,7 +70,7 @@ window.COURSE.push(
     { q: 'Ce panneau m\'oblige à', a: ['Tourner à droite au carrefour', 'Passer à droite de l\'obstacle'], c: 1, img: { signs: ['D1d'] }, e: 'Flèche oblique : passer du côté indiqué.' },
     { q: 'Ce panneau m\'oblige à', a: ['Tourner à droite au carrefour', 'Rouler sur une voie à sens unique'], c: 0, img: { signs: ['D1b'] }, e: 'Flèche coudée : tourner au carrefour.' },
     { q: 'Avec ce panneau, au carrefour, je peux tourner à gauche', a: ['Oui', 'Non'], c: 1, g: true, img: { signs: ['D3'] }, e: 'D3 : seulement tout droit ou à droite.' },
-    { q: 'Je suis dans la bande de gauche marquée d\'une flèche vers la gauche. Au carrefour, je', a: ['Peux aller tout droit', 'Dois tourner à gauche'], c: 1, e: 'Une fois dans une bande fléchée, tu dois suivre la flèche.' }
+    { q: 'Je suis dans la bande de gauche marquée d\'une flèche vers la gauche. Au carrefour, je', a: ['Peux aller tout droit', 'Dois tourner à gauche'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Une fois dans une bande fléchée, tu dois suivre la flèche.' }
   ]
 },
 {
@@ -108,12 +108,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Arrêt = embarquer / débarquer. Le reste = stationnement. Accotement d'abord (en agglomération : de plain-pied seulement), sinon à droite sur la chaussée.</div>
 `,
   quiz: [
-    { q: 'Je m\'immobilise 5 minutes pour consulter une carte. C\'est', a: ['Un arrêt', 'Un stationnement'], c: 1, e: 'Il n\'y a ni embarquement ni débarquement : c\'est un stationnement.' },
-    { q: 'Je dépose un passager. C\'est', a: ['Un arrêt', 'Un stationnement'], c: 0, e: 'Faire descendre une personne = arrêt.' },
-    { q: 'En agglomération, je peux stationner sur un accotement en saillie', a: ['Oui', 'Non'], c: 1, e: 'En agglomération : seulement de plain-pied (sauf signalisation).' },
-    { q: 'Sur une chaussée à double sens, je peux stationner à gauche', a: ['Oui', 'Non'], c: 1, e: 'Toujours à droite, sauf sur une chaussée à sens unique.' },
-    { q: 'Sur une chaussée à sens unique, je peux stationner à gauche', a: ['Oui', 'Non'], c: 0, e: 'Sur une chaussée à sens unique : à droite ou à gauche.' },
-    { q: 'Je stationne sur une chaussée étroite. Je dois laisser une largeur libre d\'au moins', a: ['2 m', '3 m', '5 m'], c: 1, e: 'Au moins 3 m.' }
+    { q: 'Je m\'immobilise 5 minutes pour consulter une carte. C\'est', a: ['Un arrêt', 'Un stationnement'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Il n\'y a ni embarquement ni débarquement : c\'est un stationnement.' },
+    { q: 'Je dépose un passager. C\'est', a: ['Un arrêt', 'Un stationnement'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Faire descendre une personne = arrêt.' },
+    { q: 'En agglomération, je peux stationner sur un accotement en saillie', a: ['Oui', 'Non'], c: 1, img: { photo: 'carrefourVillage' }, e: 'En agglomération : seulement de plain-pied (sauf signalisation).' },
+    { q: 'Sur une chaussée à double sens, je peux stationner à gauche', a: ['Oui', 'Non'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Toujours à droite, sauf sur une chaussée à sens unique.' },
+    { q: 'Sur une chaussée à sens unique, je peux stationner à gauche', a: ['Oui', 'Non'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Sur une chaussée à sens unique : à droite ou à gauche.' },
+    { q: 'Je stationne sur une chaussée étroite. Je dois laisser une largeur libre d\'au moins', a: ['2 m', '3 m', '5 m'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Au moins 3 m.' }
   ]
 },
 {
@@ -159,11 +159,11 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Passage piéton : 5 m avant. Carrefour : 5 m. Feu : 20 m avant. Arrêt de bus ou tram : pas de stationnement à moins de 15 m.</div>
 `,
   quiz: [
-    { q: 'Je peux m\'arrêter pour déposer un passager à 3 m avant un passage pour piétons', a: ['Oui', 'Non'], c: 1, g: true, e: 'Ni arrêt ni stationnement à moins de 5 m avant le passage.' },
-    { q: 'Je peux m\'arrêter à 10 m d\'un arrêt de bus pour déposer quelqu\'un', a: ['Oui', 'Non'], c: 0, e: 'Seul le stationnement est interdit à moins de 15 m.' },
+    { q: 'Je peux m\'arrêter pour déposer un passager à 3 m avant un passage pour piétons', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'zebra' }, e: 'Ni arrêt ni stationnement à moins de 5 m avant le passage.' },
+    { q: 'Je peux m\'arrêter à 10 m d\'un arrêt de bus pour déposer quelqu\'un', a: ['Oui', 'Non'], c: 0, img: { photo: 'bus' }, e: 'Seul le stationnement est interdit à moins de 15 m.' },
     { q: 'Ce panneau interdit', a: ['Le stationnement seulement', 'L\'arrêt et le stationnement'], c: 1, img: { signs: ['E3'] }, e: 'E3 : arrêt et stationnement interdits.' },
-    { q: 'Une ligne jaune discontinue est peinte sur la bordure du trottoir. Elle interdit', a: ['Le stationnement', 'L\'arrêt et le stationnement', 'Rien'], c: 0, e: 'Ligne jaune discontinue = stationnement interdit (l\'arrêt reste permis).' },
-    { q: 'Le 15 du mois à 21 h, avec le stationnement alterné, je stationne', a: ['Du côté du 1 au 15', 'Du côté du 16 à la fin du mois'], c: 1, e: 'Le dernier jour (le 15), on change de côté entre 19 h 30 et 20 h. À 21 h, on est déjà du côté de la seconde quinzaine.' },
+    { q: 'Une ligne jaune discontinue est peinte sur la bordure du trottoir. Elle interdit', a: ['Le stationnement', 'L\'arrêt et le stationnement', 'Rien'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Ligne jaune discontinue = stationnement interdit (l\'arrêt reste permis).' },
+    { q: 'Le 15 du mois à 21 h, avec le stationnement alterné, je stationne', a: ['Du côté du 1 au 15', 'Du côté du 16 à la fin du mois'], c: 1, img: { signs: ['E11'] }, e: 'Le dernier jour (le 15), on change de côté entre 19 h 30 et 20 h. À 21 h, on est déjà du côté de la seconde quinzaine.' },
     { q: 'Le panneau de stationnement interdit est valable', a: ['Des deux côtés de la rue', 'Du côté où il est placé'], c: 1, img: { signs: ['E1'] }, e: 'Du côté où il est placé, jusqu\'au prochain carrefour.' },
     { q: 'Je peux stationner sur la chaussée d\'une voie prioritaire hors agglomération', a: ['Oui', 'Non'], c: 1, img: { signs: ['B9'] }, e: 'Interdit sur la chaussée ; l\'accotement est permis.' }
   ]
@@ -195,8 +195,8 @@ window.COURSE.push(
   quiz: [
     { q: 'En zone bleue, le disque est obligatoire', a: ['Du lundi au vendredi', 'Du lundi au samedi', 'Tous les jours'], c: 1, img: { signs: ['E9disc'] }, e: 'Jours ouvrables : du lundi au samedi (sauf jours fériés).' },
     { q: 'En zone bleue, je peux stationner au maximum', a: ['1 heure', '2 heures', '4 heures'], c: 1, img: { signs: ['E9disc'] }, e: '2 heures, sauf autre indication.' },
-    { q: 'L\'horodateur est en panne', a: ['Je stationne gratuitement sans rien', 'J\'utilise mon disque de stationnement', 'Je ne peux pas stationner'], c: 1, e: 'Appareil en panne : disque de stationnement.' },
-    { q: 'J\'arrive à 10 h 10. Je place la flèche du disque sur', a: ['10 h', '10 h 30', '12 h 10'], c: 1, e: 'On place la flèche sur le trait qui suit l\'heure d\'arrivée (les traits sont tous les quarts ou demi-heures).' }
+    { q: 'L\'horodateur est en panne', a: ['Je stationne gratuitement sans rien', 'J\'utilise mon disque de stationnement', 'Je ne peux pas stationner'], c: 1, img: { photo: 'horodateur' }, e: 'Appareil en panne : disque de stationnement.' },
+    { q: 'J\'arrive à 10 h 10. Je place la flèche du disque sur', a: ['10 h', '10 h 30', '12 h 10'], c: 1, img: { photo: 'disque' }, e: 'On place la flèche sur le trait qui suit l\'heure d\'arrivée (les traits sont tous les quarts ou demi-heures).' }
   ]
 },
 {
@@ -241,13 +241,13 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>0,5 g/l (0,22 mg/l). Plus de délai de 15 minutes. 12 heures d'interdiction de conduire dès 0,22 mg/l. Seul le temps fait baisser le taux.</div>
 `,
   quiz: [
-    { q: 'La limite d\'alcool pour un conducteur de voiture (non professionnel) est de', a: ['0,2 g/l de sang', '0,5 g/l de sang', '0,8 g/l de sang'], c: 1, e: '0,5 g/l de sang, soit 0,22 mg/l d\'air expiré.' },
-    { q: 'Un policier me demande de souffler. Je peux demander d\'attendre 15 minutes', a: ['Oui', 'Non'], c: 1, e: 'Ce délai a été supprimé le 1er mai 2024.' },
-    { q: 'L\'analyse d\'haleine indique 0,30 mg/l. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, e: 'Depuis le 1er juillet 2026 : 12 heures.' },
-    { q: 'Le test de drogue est positif. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, e: '12 heures (et retrait immédiat possible).' },
-    { q: 'Boire du café fait baisser le taux d\'alcool', a: ['Vrai', 'Faux'], c: 1, e: 'Seul le temps élimine l\'alcool.' },
-    { q: 'L\'alcool rend le temps de réaction', a: ['Plus court', 'Plus long'], c: 1, e: 'Les réflexes diminuent : le temps de réaction augmente.' },
-    { q: 'Refuser le test d\'haleine', a: ['N\'est pas puni', 'Est puni comme un résultat positif'], c: 1, e: 'Le refus est sanctionné comme un résultat positif.' }
+    { q: 'La limite d\'alcool pour un conducteur de voiture (non professionnel) est de', a: ['0,2 g/l de sang', '0,5 g/l de sang', '0,8 g/l de sang'], c: 1, img: { photo: 'alcootest' }, e: '0,5 g/l de sang, soit 0,22 mg/l d\'air expiré.' },
+    { q: 'Un policier me demande de souffler. Je peux demander d\'attendre 15 minutes', a: ['Oui', 'Non'], c: 1, img: { photo: 'alcootest' }, e: 'Ce délai a été supprimé le 1er mai 2024.' },
+    { q: 'L\'analyse d\'haleine indique 0,30 mg/l. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, img: { photo: 'alcootest' }, e: 'Depuis le 1er juillet 2026 : 12 heures.' },
+    { q: 'Le test de drogue est positif. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, img: { photo: 'police' }, e: '12 heures (et retrait immédiat possible).' },
+    { q: 'Boire du café fait baisser le taux d\'alcool', a: ['Vrai', 'Faux'], c: 1, img: { photo: 'alcootest' }, e: 'Seul le temps élimine l\'alcool.' },
+    { q: 'L\'alcool rend le temps de réaction', a: ['Plus court', 'Plus long'], c: 1, img: { photo: 'alcootest' }, e: 'Les réflexes diminuent : le temps de réaction augmente.' },
+    { q: 'Refuser le test d\'haleine', a: ['N\'est pas puni', 'Est puni comme un résultat positif'], c: 1, img: { photo: 'alcootest' }, e: 'Le refus est sanctionné comme un résultat positif.' }
   ]
 },
 {
@@ -293,12 +293,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Triangle : 30 m (100 m sur autoroute), visible à 50 m. Accident : sécuriser, alerter (112), secourir. Blessés : la police doit venir.</div>
 `,
   quiz: [
-    { q: 'Panne hors agglomération sur une route normale. Je place le triangle à au moins', a: ['10 m', '30 m', '100 m'], c: 1, e: '30 m, visible à 50 m.' },
-    { q: 'Accident avec blessé. Ma première préoccupation est', a: ['Sécuriser les lieux', 'Remplir le constat', 'Déplacer le blessé'], c: 0, e: 'D\'abord éviter un sur-accident.' },
-    { q: 'Un motard blessé est conscient. J\'enlève son casque', a: ['Oui', 'Non'], c: 1, e: 'On n\'enlève jamais le casque (risque pour la colonne vertébrale).' },
-    { q: 'Accident sans blessé. Le constat se fait', a: ['Obligatoirement par la police', 'Ensemble ou par la police, au choix'], c: 1, e: 'Dégâts matériels : au choix.' },
-    { q: 'Le numéro d\'urgence européen est', a: ['101', '112', '911'], c: 1, e: '112.' },
-    { q: 'Incendie dans un tunnel. Je', a: ['Reste dans la voiture fenêtres fermées', 'Quitte la voiture en laissant la clé sur le contact', 'Fais demi-tour'], c: 1, e: 'Laisse la clé pour les secours et rejoins une issue de secours.' }
+    { q: 'Panne hors agglomération sur une route normale. Je place le triangle à au moins', a: ['10 m', '30 m', '100 m'], c: 1, img: { photo: 'triangle' }, e: '30 m, visible à 50 m.' },
+    { q: 'Accident avec blessé. Ma première préoccupation est', a: ['Sécuriser les lieux', 'Remplir le constat', 'Déplacer le blessé'], c: 0, img: { photo: 'ambulance' }, e: 'D\'abord éviter un sur-accident.' },
+    { q: 'Un motard blessé est conscient. J\'enlève son casque', a: ['Oui', 'Non'], c: 1, img: { photo: 'ambulance' }, e: 'On n\'enlève jamais le casque (risque pour la colonne vertébrale).' },
+    { q: 'Accident sans blessé. Le constat se fait', a: ['Obligatoirement par la police', 'Ensemble ou par la police, au choix'], c: 1, img: { photo: 'ambulance' }, e: 'Dégâts matériels : au choix.' },
+    { q: 'Le numéro d\'urgence européen est', a: ['101', '112', '911'], c: 1, img: { photo: 'ambulance' }, e: '112.' },
+    { q: 'Incendie dans un tunnel. Je', a: ['Reste dans la voiture fenêtres fermées', 'Quitte la voiture en laissant la clé sur le contact', 'Fais demi-tour'], c: 1, img: { photo: 'ambulance' }, e: 'Laisse la clé pour les secours et rejoins une issue de secours.' }
   ]
 },
 {
@@ -328,10 +328,10 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Démarrer sans chauffer, passer les vitesses tôt, anticiper, pneus bien gonflés, pas de coffre de toit inutile.</div>
 `,
   quiz: [
-    { q: 'En hiver, avant de partir, je', a: ['Fais chauffer le moteur 5 minutes', 'Démarre tout de suite en roulant calmement', 'Accélère à vide pour chauffer plus vite'], c: 1, e: 'Faire chauffer à l\'arrêt consomme inutilement.' },
-    { q: 'Avec un moteur essence, pour rouler économiquement, je passe le rapport supérieur vers', a: ['1 500 tr/min', '2 500 tr/min', '4 000 tr/min'], c: 1, e: 'Vers 2 500 tr/min (2 000 pour un diesel).' },
-    { q: 'Pour un trajet de 500 m, je choisis de préférence', a: ['La marche', 'La voiture'], c: 0, e: 'À pied pour moins d\'1 km.' },
-    { q: 'Des pneus sous-gonflés', a: ['Diminuent la consommation', 'Augmentent la consommation'], c: 1, e: 'Plus de frottement = plus de consommation (et moins de sécurité).' }
+    { q: 'En hiver, avant de partir, je', a: ['Fais chauffer le moteur 5 minutes', 'Démarre tout de suite en roulant calmement', 'Accélère à vide pour chauffer plus vite'], c: 1, img: { photo: 'hero' }, e: 'Faire chauffer à l\'arrêt consomme inutilement.' },
+    { q: 'Avec un moteur essence, pour rouler économiquement, je passe le rapport supérieur vers', a: ['1 500 tr/min', '2 500 tr/min', '4 000 tr/min'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Vers 2 500 tr/min (2 000 pour un diesel).' },
+    { q: 'Pour un trajet de 500 m, je choisis de préférence', a: ['La marche', 'La voiture'], c: 0, img: { photo: 'pisteCyclable' }, e: 'À pied pour moins d\'1 km.' },
+    { q: 'Des pneus sous-gonflés', a: ['Diminuent la consommation', 'Augmentent la consommation'], c: 1, img: { photo: 'pneu' }, e: 'Plus de frottement = plus de consommation (et moins de sécurité).' }
   ]
 },
 {
@@ -387,12 +387,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Pneus : 1,6 mm minimum. ABS = pas de roues bloquées. ESP = antidérapage. Aquaplanage = débrayer, ne pas freiner.</div>
 `,
   quiz: [
-    { q: 'La profondeur minimale des rainures des pneus est de', a: ['1 mm', '1,6 mm', '3 mm'], c: 1, e: '1,6 mm.' },
-    { q: 'L\'ABS', a: ['Raccourcit toujours la distance de freinage', 'Empêche les roues de se bloquer', 'Évite de reculer en côte'], c: 1, e: 'Il empêche le blocage des roues pour garder la direction.' },
-    { q: 'Aquaplanage. Je', a: ['Freine fort', 'Débraye et ne freine pas', 'Accélère'], c: 1, e: 'Débrayer et tenir le volant droit.' },
-    { q: 'Dans le code « 205/55 R16 91V », le chiffre 16 indique', a: ['La largeur', 'Le diamètre de la jante', 'La charge'], c: 1, e: 'Diamètre de la jante en pouces.' },
-    { q: 'Un témoin rouge s\'allume (pression d\'huile). Je', a: ['Continue jusqu\'à la maison', 'M\'arrête dès que possible'], c: 1, e: 'Rouge = problème grave.' },
-    { q: 'Les pneus à clous sont autorisés', a: ['Quand il neige', 'Du 1er novembre au 31 mars', 'Toute l\'année'], c: 1, e: 'Du 1er novembre au 31 mars, quelle que soit la météo.' }
+    { q: 'La profondeur minimale des rainures des pneus est de', a: ['1 mm', '1,6 mm', '3 mm'], c: 1, img: { photo: 'pneu' }, e: '1,6 mm.' },
+    { q: 'L\'ABS', a: ['Raccourcit toujours la distance de freinage', 'Empêche les roues de se bloquer', 'Évite de reculer en côte'], c: 1, img: { photo: 'pneu' }, e: 'Il empêche le blocage des roues pour garder la direction.' },
+    { q: 'Aquaplanage. Je', a: ['Freine fort', 'Débraye et ne freine pas', 'Accélère'], c: 1, img: { photo: 'pneu' }, e: 'Débrayer et tenir le volant droit.' },
+    { q: 'Dans le code « 205/55 R16 91V », le chiffre 16 indique', a: ['La largeur', 'Le diamètre de la jante', 'La charge'], c: 1, img: { photo: 'pneu' }, e: 'Diamètre de la jante en pouces.' },
+    { q: 'Un témoin rouge s\'allume (pression d\'huile). Je', a: ['Continue jusqu\'à la maison', 'M\'arrête dès que possible'], c: 1, img: { photo: 'hero' }, e: 'Rouge = problème grave.' },
+    { q: 'Les pneus à clous sont autorisés', a: ['Quand il neige', 'Du 1er novembre au 31 mars', 'Toute l\'année'], c: 1, img: { photo: 'pneu' }, e: 'Du 1er novembre au 31 mars, quelle que soit la météo.' }
   ]
 },
 {
@@ -425,10 +425,10 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>4 degrés. Retrait immédiat = décision d'un magistrat. Déchéance = décision du juge (8 jours à 5 ans).</div>
 `,
   quiz: [
-    { q: 'Combien y a-t-il de degrés d\'infractions ?', a: ['3', '4', '5'], c: 1, e: '4 degrés.' },
-    { q: 'Qui décide du retrait immédiat du permis ?', a: ['Le policier seul', 'Un magistrat (procureur du Roi)', 'La commune'], c: 1, e: 'Le policier l\'exécute, mais c\'est le magistrat qui décide.' },
-    { q: 'Une déchéance du droit de conduire est prononcée par', a: ['Le juge', 'La police', 'L\'assurance'], c: 0, e: 'Par le juge, de 8 jours à 5 ans.' },
-    { q: 'Tenir son GSM en main au volant est une infraction du', a: ['1er degré', '2e degré', '3e degré'], c: 2, e: 'Infraction du 3e degré.' }
+    { q: 'Combien y a-t-il de degrés d\'infractions ?', a: ['3', '4', '5'], c: 1, img: { photo: 'police' }, e: '4 degrés.' },
+    { q: 'Qui décide du retrait immédiat du permis ?', a: ['Le policier seul', 'Un magistrat (procureur du Roi)', 'La commune'], c: 1, img: { photo: 'police' }, e: 'Le policier l\'exécute, mais c\'est le magistrat qui décide.' },
+    { q: 'Une déchéance du droit de conduire est prononcée par', a: ['Le juge', 'La police', 'L\'assurance'], c: 0, img: { photo: 'police' }, e: 'Par le juge, de 8 jours à 5 ans.' },
+    { q: 'Tenir son GSM en main au volant est une infraction du', a: ['1er degré', '2e degré', '3e degré'], c: 2, img: { photo: 'gsm' }, e: 'Infraction du 3e degré.' }
   ]
 }
 );

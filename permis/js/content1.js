@@ -51,13 +51,13 @@ window.COURSE.push(
 <div class="attention">Si un médecin te déclare <strong>inapte à conduire</strong>, tu ne peux plus conduire et tu dois remettre ton permis à la commune <strong>dans les 4 jours ouvrables</strong>.</div>
 `,
   quiz: [
-    { q: 'Combien de points faut-il au minimum pour réussir l\'examen théorique ?', a: ['35/50', '41/50', '45/50'], c: 1, e: '41 points sur 50 au minimum.' },
-    { q: 'À l\'examen théorique, une faute grave coûte', a: ['1 point', '3 points', '5 points'], c: 2, e: 'Une faute grave retire 5 points : tu ne peux en commettre qu\'une seule.' },
-    { q: 'Avec un permis provisoire, je peux conduire le samedi à 23 h', a: ['Oui', 'Non'], c: 1, g: true, e: 'Interdit la nuit du week-end, de 22 h à 6 h.' },
-    { q: 'Avec un permis provisoire, je peux conduire', a: ['Aux Pays-Bas', 'Sur l\'autoroute en Belgique', 'Les deux'], c: 1, e: 'Le permis provisoire n\'est valable qu\'en Belgique, mais sur toutes les routes, autoroutes comprises.' },
-    { q: 'Le permis définitif (format carte) est valable', a: ['5 ans', '10 ans', 'À vie'], c: 1, e: 'Il est valable 10 ans et se renouvelle à la commune.' },
-    { q: 'Après combien d\'échecs à l\'examen théorique dois-je suivre 12 heures de cours ?', a: ['1', '2', '3'], c: 1, e: 'Après 2 échecs : 12 heures de cours dans une auto-école agréée.' },
-    { q: 'Quelle plaque doit être placée à l\'arrière d\'une voiture conduite avec un permis provisoire ?', a: ['Un « L »', 'Un « P »', 'Un « A »'], c: 0, e: 'La plaque L (lettre blanche sur fond bleu) est obligatoire.' }
+    { q: 'Combien de points faut-il au minimum pour réussir l\'examen théorique ?', a: ['35/50', '41/50', '45/50'], c: 1, img: { photo: 'hero' }, e: '41 points sur 50 au minimum.' },
+    { q: 'À l\'examen théorique, une faute grave coûte', a: ['1 point', '3 points', '5 points'], c: 2, img: { photo: 'hero' }, e: 'Une faute grave retire 5 points : tu ne peux en commettre qu\'une seule.' },
+    { q: 'Avec un permis provisoire, je peux conduire le samedi à 23 h', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'hero' }, e: 'Interdit la nuit du week-end, de 22 h à 6 h.' },
+    { q: 'Avec un permis provisoire, je peux conduire', a: ['Aux Pays-Bas', 'Sur l\'autoroute en Belgique', 'Les deux'], c: 1, img: { photo: 'hero' }, e: 'Le permis provisoire n\'est valable qu\'en Belgique, mais sur toutes les routes, autoroutes comprises.' },
+    { q: 'Le permis définitif (format carte) est valable', a: ['5 ans', '10 ans', 'À vie'], c: 1, img: { photo: 'hero' }, e: 'Il est valable 10 ans et se renouvelle à la commune.' },
+    { q: 'Après combien d\'échecs à l\'examen théorique dois-je suivre 12 heures de cours ?', a: ['1', '2', '3'], c: 1, img: { photo: 'hero' }, e: 'Après 2 échecs : 12 heures de cours dans une auto-école agréée.' },
+    { q: 'Quelle plaque doit être placée à l\'arrière d\'une voiture conduite avec un permis provisoire ?', a: ['Un « L »', 'Un « P »', 'Un « A »'], c: 0, img: { photo: 'hero' }, e: 'La plaque L (lettre blanche sur fond bleu) est obligatoire.' }
   ]
 },
 {
@@ -87,10 +87,10 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Permis B = <strong>3,5 tonnes</strong> et <strong>8 passagers</strong> maximum. Il n'y a <strong>pas d'âge maximum</strong> pour conduire, mais il faut toujours être en bonne condition physique.</div>
 `,
   quiz: [
-    { q: 'Un speed pedelec (vélo électrique jusqu\'à 45 km/h) est considéré comme', a: ['Un vélo', 'Un cyclomoteur', 'Une moto'], c: 1, e: 'Il est assimilé à un cyclomoteur (classe P).' },
-    { q: 'Un cyclomoteur classe A peut rouler au maximum à', a: ['25 km/h', '45 km/h', '50 km/h'], c: 0, e: 'Classe A : 25 km/h ; classe B : 45 km/h.' },
-    { q: 'Avec un permis B, je peux conduire une camionnette de 3 500 kg de MMA', a: ['Oui', 'Non'], c: 0, e: 'Jusqu\'à 3 500 kg de MMA, le permis B suffit.' },
-    { q: 'Avec un permis B, combien de passagers puis-je transporter au maximum ?', a: ['4', '8', '16'], c: 1, e: '8 passagers en plus du conducteur.' }
+    { q: 'Un speed pedelec (vélo électrique jusqu\'à 45 km/h) est considéré comme', a: ['Un vélo', 'Un cyclomoteur', 'Une moto'], c: 1, img: { photo: 'pisteCyclable' }, e: 'Il est assimilé à un cyclomoteur (classe P).' },
+    { q: 'Un cyclomoteur classe A peut rouler au maximum à', a: ['25 km/h', '45 km/h', '50 km/h'], c: 0, img: { photo: 'pisteCyclable' }, e: 'Classe A : 25 km/h ; classe B : 45 km/h.' },
+    { q: 'Avec un permis B, je peux conduire une camionnette de 3 500 kg de MMA', a: ['Oui', 'Non'], c: 0, img: { photo: 'camion' }, e: 'Jusqu\'à 3 500 kg de MMA, le permis B suffit.' },
+    { q: 'Avec un permis B, combien de passagers puis-je transporter au maximum ?', a: ['4', '8', '16'], c: 1, img: { photo: 'embouteillage' }, e: '8 passagers en plus du conducteur.' }
   ]
 },
 {
@@ -123,11 +123,11 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Chaussée = pour les véhicules. Tiens ta droite. La large ligne blanche = bord de la chaussée.</div>
 `,
   quiz: [
-    { q: 'Une large ligne blanche continue est tracée sur le côté droit de la route. Elle indique', a: ['Le bord de la chaussée', 'Une bande pour les tracteurs', 'Une piste cyclable'], c: 0, e: 'C\'est le bord fictif de la chaussée. À droite de cette ligne, c\'est un accotement de plain-pied.' },
-    { q: 'Un accotement au même niveau que la chaussée s\'appelle', a: ['Accotement en saillie', 'Accotement de plain-pied', 'Trottoir'], c: 1, e: 'De plain-pied = au même niveau.' },
-    { q: 'Je peux rouler sur un accotement en saillie pour croiser un camion', a: ['Oui, prudemment', 'Non'], c: 1, e: 'Jamais sur un accotement en saillie.' },
-    { q: '« Croiser » un autre usager, c\'est', a: ['Le rencontrer en sens inverse', 'Le dépasser', 'Traverser un carrefour'], c: 0, e: 'Croiser : l\'usager vient en face. Dépasser : il roule dans le même sens.' },
-    { q: 'Sur une route à double sens de circulation, je roule normalement', a: ['Au milieu de la chaussée', 'Le plus à droite possible', 'Où je veux'], c: 1, e: 'Règle de base : tenir sa droite.' }
+    { q: 'Une large ligne blanche continue est tracée sur le côté droit de la route. Elle indique', a: ['Le bord de la chaussée', 'Une bande pour les tracteurs', 'Une piste cyclable'], c: 0, img: { photo: 'pisteCyclable' }, e: 'C\'est le bord fictif de la chaussée. À droite de cette ligne, c\'est un accotement de plain-pied.' },
+    { q: 'Un accotement au même niveau que la chaussée s\'appelle', a: ['Accotement en saillie', 'Accotement de plain-pied', 'Trottoir'], c: 1, img: { photo: 'pisteCyclable' }, e: 'De plain-pied = au même niveau.' },
+    { q: 'Je peux rouler sur un accotement en saillie pour croiser un camion', a: ['Oui, prudemment', 'Non'], c: 1, img: { photo: 'pisteCyclable' }, e: 'Jamais sur un accotement en saillie.' },
+    { q: '« Croiser » un autre usager, c\'est', a: ['Le rencontrer en sens inverse', 'Le dépasser', 'Traverser un carrefour'], c: 0, img: { photo: 'pisteCyclable' }, e: 'Croiser : l\'usager vient en face. Dépasser : il roule dans le même sens.' },
+    { q: 'Sur une route à double sens de circulation, je roule normalement', a: ['Au milieu de la chaussée', 'Le plus à droite possible', 'Où je veux'], c: 1, img: { photo: 'pisteCyclable' }, e: 'Règle de base : tenir sa droite.' }
   ]
 },
 {
@@ -174,10 +174,10 @@ window.COURSE.push(
 `,
   quiz: [
     { q: 'Chaussée à deux bandes dans mon sens, circulation fluide, hors agglomération. Je reste sur la bande de gauche', a: ['Oui', 'Seulement si personne ne veut me dépasser', 'Non, je reviens à droite'], c: 2, img: { photo: 'autorouteBandes' }, e: 'Hors agglomération, la bande de droite est obligatoire sauf pour dépasser.' },
-    { q: 'Embouteillage sur une route à 3 bandes. Je suis sur la bande de gauche. Je me serre', a: ['À gauche', 'À droite', 'Je reste au milieu'], c: 0, g: true, e: 'Bande de gauche : à gauche. Toutes les autres bandes : à droite. Ainsi se forme le couloir de secours.' },
-    { q: 'Trafic fortement ralenti, ma bande se termine. Je dois m\'insérer', a: ['Le plus tôt possible', 'Juste avant le rétrécissement, en tirette', 'Seulement quand la bande de gauche est vide'], c: 1, e: 'Principe de la tirette : continuer jusqu\'au bout et s\'insérer un par un.' },
-    { q: 'Au milieu de la chaussée, la ligne est double : discontinue de mon côté, continue de l’autre côté. Je peux la franchir pour dépasser', a: ['Oui', 'Non'], c: 0, e: 'La ligne de mon côté est discontinue : je peux la franchir.' },
-    { q: 'Au milieu de la chaussée, la ligne est double : continue de mon côté, discontinue de l’autre côté. Je peux la franchir pour dépasser', a: ['Oui', 'Non'], c: 1, g: true, e: 'La ligne de mon côté est continue : interdit de la franchir.' },
+    { q: 'Embouteillage sur une route à 3 bandes. Je suis sur la bande de gauche. Je me serre', a: ['À gauche', 'À droite', 'Je reste au milieu'], c: 0, g: true, img: { photo: 'embouteillage' }, e: 'Bande de gauche : à gauche. Toutes les autres bandes : à droite. Ainsi se forme le couloir de secours.' },
+    { q: 'Trafic fortement ralenti, ma bande se termine. Je dois m\'insérer', a: ['Le plus tôt possible', 'Juste avant le rétrécissement, en tirette', 'Seulement quand la bande de gauche est vide'], c: 1, img: { photo: 'tirette' }, e: 'Principe de la tirette : continuer jusqu\'au bout et s\'insérer un par un.' },
+    { q: 'Au milieu de la chaussée, la ligne est double : discontinue de mon côté, continue de l’autre côté. Je peux la franchir pour dépasser', a: ['Oui', 'Non'], c: 0, img: { photo: 'ligneContinue' }, e: 'La ligne de mon côté est discontinue : je peux la franchir.' },
+    { q: 'Au milieu de la chaussée, la ligne est double : continue de mon côté, discontinue de l’autre côté. Je peux la franchir pour dépasser', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'ligneContinue' }, e: 'La ligne de mon côté est continue : interdit de la franchir.' },
     { q: 'Je peux rouler sur une zone hachurée', a: ['Oui, si personne n\'arrive', 'Non'], c: 1, img: { photo: 'zoneHachuree' }, e: 'On ne roule pas et on ne s\'arrête pas sur les zones hachurées.' }
   ]
 },
@@ -217,10 +217,10 @@ window.COURSE.push(
     { q: 'Je veux tourner à droite. Un cycliste roule tout droit sur la piste cyclable à ma droite. Je dois lui céder le passage', a: ['Oui', 'Non'], c: 0, g: true, img: { photo: 'pisteCyclable' }, e: 'Le cycliste qui continue tout droit garde la priorité quand tu tournes.' },
     { q: 'Dans une rue cyclable, je peux dépasser un cycliste', a: ['Oui, à 1 m', 'Non'], c: 1, img: { signs: ['F111'] }, e: 'Les véhicules à moteur ne peuvent pas dépasser les cyclistes dans une rue cyclable.' },
     { q: 'La vitesse maximale dans une rue cyclable est', a: ['20 km/h', '30 km/h', '50 km/h'], c: 1, img: { signs: ['F111'] }, e: '30 km/h maximum.' },
-    { q: 'En agglomération, je dépasse un cycliste. Je garde une distance latérale d\'au moins', a: ['50 cm', '1 mètre', '2 mètres'], c: 1, g: true, e: 'Au moins 1 m en agglomération (1,5 m hors agglomération).' },
-    { q: 'Hors agglomération, je dépasse un cycliste. Je garde une distance latérale d\'au moins', a: ['1 mètre', '1,5 mètre', '3 mètres'], c: 1, g: true, e: 'Au moins 1,5 m hors agglomération.' },
-    { q: 'Je peux m\'arrêter quelques secondes sur la piste cyclable pour déposer un passager', a: ['Oui', 'Non'], c: 1, e: 'Ni arrêt ni stationnement sur une piste cyclable.' },
-    { q: 'Au feu, un sas pour cyclistes est marqué entre deux lignes d’arrêt. Le feu est rouge. Je m’arrête', a: ['À la première ligne, avant le sas', 'À la deuxième ligne, dans le sas'], c: 0, g: true, e: 'L\'espace entre les deux lignes (le sas) est réservé aux cyclistes.' }
+    { q: 'En agglomération, je dépasse un cycliste. Je garde une distance latérale d\'au moins', a: ['50 cm', '1 mètre', '2 mètres'], c: 1, g: true, img: { photo: 'pisteCyclable' }, e: 'Au moins 1 m en agglomération (1,5 m hors agglomération).' },
+    { q: 'Hors agglomération, je dépasse un cycliste. Je garde une distance latérale d\'au moins', a: ['1 mètre', '1,5 mètre', '3 mètres'], c: 1, g: true, img: { photo: 'pisteCyclable' }, e: 'Au moins 1,5 m hors agglomération.' },
+    { q: 'Je peux m\'arrêter quelques secondes sur la piste cyclable pour déposer un passager', a: ['Oui', 'Non'], c: 1, img: { photo: 'pisteCyclable' }, e: 'Ni arrêt ni stationnement sur une piste cyclable.' },
+    { q: 'Au feu, un sas pour cyclistes est marqué entre deux lignes d’arrêt. Le feu est rouge. Je m’arrête', a: ['À la première ligne, avant le sas', 'À la deuxième ligne, dans le sas'], c: 0, g: true, img: { photo: 'pisteCyclable' }, e: 'L\'espace entre les deux lignes (le sas) est réservé aux cyclistes.' }
   ]
 },
 {
@@ -268,11 +268,11 @@ window.COURSE.push(
 `,
   quiz: [
     { q: 'Sur autoroute, la vitesse maximale pour une voiture est', a: ['110 km/h', '120 km/h', '130 km/h'], c: 1, img: { signs: ['F5'] }, e: '120 km/h.' },
-    { q: 'J\'ai raté ma sortie d\'autoroute', a: ['Je recule sur la bande d\'arrêt d\'urgence', 'Je fais demi-tour par un raccordement transversal', 'Je continue jusqu\'à la sortie suivante'], c: 2, g: true, e: 'Marche arrière et demi-tour sont interdits sur l\'autoroute.' },
-    { q: 'Panne sur autoroute. Je place le triangle de danger à au moins', a: ['30 m', '50 m', '100 m'], c: 2, e: '100 m sur autoroute (30 m ailleurs, même sur une route pour automobiles), visible à 50 m.' },
-    { q: 'Un cyclomoteur peut rouler sur l\'autoroute', a: ['Oui, sur la bande d\'arrêt d\'urgence', 'Non'], c: 1, e: 'Les cyclomoteurs sont interdits sur l\'autoroute.' },
+    { q: 'J\'ai raté ma sortie d\'autoroute', a: ['Je recule sur la bande d\'arrêt d\'urgence', 'Je fais demi-tour par un raccordement transversal', 'Je continue jusqu\'à la sortie suivante'], c: 2, g: true, img: { photo: 'hero' }, e: 'Marche arrière et demi-tour sont interdits sur l\'autoroute.' },
+    { q: 'Panne sur autoroute. Je place le triangle de danger à au moins', a: ['30 m', '50 m', '100 m'], c: 2, img: { photo: 'triangle' }, e: '100 m sur autoroute (30 m ailleurs, même sur une route pour automobiles), visible à 50 m.' },
+    { q: 'Un cyclomoteur peut rouler sur l\'autoroute', a: ['Oui, sur la bande d\'arrêt d\'urgence', 'Non'], c: 1, img: { photo: 'hero' }, e: 'Les cyclomoteurs sont interdits sur l\'autoroute.' },
     { q: 'Je m\'insère sur l\'autoroute depuis la bande d\'accélération', a: ['J\'ai priorité', 'Je dois céder le passage'], c: 1, g: true, img: { photo: 'insertion' }, e: 'S\'insérer est une manœuvre : tu laisses passer les véhicules qui sont déjà sur l\'autoroute.' },
-    { q: 'Je peux utiliser la borne d\'appel d\'urgence pour une simple panne', a: ['Oui', 'Non'], c: 0, e: 'Oui, la borne sert aussi à appeler un dépanneur.' }
+    { q: 'Je peux utiliser la borne d\'appel d\'urgence pour une simple panne', a: ['Oui', 'Non'], c: 0, img: { photo: 'triangle' }, e: 'Oui, la borne sert aussi à appeler un dépanneur.' }
   ]
 },
 {
@@ -301,8 +301,8 @@ window.COURSE.push(
   quiz: [
     { q: 'Ce panneau indique', a: ['Une autoroute', 'Une route pour automobiles', 'Un parking'], c: 1, img: { signs: ['F9'] }, e: 'F9 : route pour automobiles.' },
     { q: 'Sur une route pour automobiles, je dois rouler à au moins 70 km/h', a: ['Oui', 'Non'], c: 1, img: { signs: ['F9'] }, e: 'Il n\'y a pas de vitesse minimale sur une route pour automobiles.' },
-    { q: 'Je peux faire demi-tour sur une route pour automobiles', a: ['Oui, si personne n\'arrive', 'Non'], c: 1, g: true, e: 'Demi-tour et marche arrière sont interdits.' },
-    { q: 'Les cyclistes peuvent emprunter une route pour automobiles', a: ['Oui', 'Non'], c: 1, e: 'Elle est réservée aux véhicules à moteur.' }
+    { q: 'Je peux faire demi-tour sur une route pour automobiles', a: ['Oui, si personne n\'arrive', 'Non'], c: 1, g: true, img: { signs: ['F9'] }, e: 'Demi-tour et marche arrière sont interdits.' },
+    { q: 'Les cyclistes peuvent emprunter une route pour automobiles', a: ['Oui', 'Non'], c: 1, img: { signs: ['F9'] }, e: 'Elle est réservée aux véhicules à moteur.' }
   ]
 },
 {
@@ -342,9 +342,9 @@ window.COURSE.push(
     { q: 'Après ce panneau, ma vitesse est limitée à', a: ['20 km/h', '30 km/h', '50 km/h'], c: 0, g: true, img: { signs: ['F12a'] }, e: 'Zone résidentielle : 20 km/h.' },
     { q: 'Après ce panneau d’entrée d’agglomération (ici au Rœulx, en Wallonie), sauf autre signal, ma vitesse maximale est', a: ['30 km/h', '50 km/h', '70 km/h'], c: 1, img: { photo: 'agglo' }, e: 'Début d\'agglomération : 50 km/h sauf signal contraire (30 km/h par défaut dans la Région de Bruxelles-Capitale).' },
     { q: 'La limitation à 30 km/h est valable', a: ['Jusqu\'au prochain carrefour', 'Jusqu\'au panneau de fin de zone'], c: 1, img: { signs: ['F4a'] }, e: 'Dans une zone, la limite vaut jusqu\'à la sortie de la zone.' },
-    { q: 'Dans une zone résidentielle, je peux stationner', a: ['Partout sur la chaussée', 'Seulement aux endroits marqués', 'Uniquement sur le trottoir'], c: 1, e: 'Stationnement interdit sauf aux emplacements indiqués.' },
+    { q: 'Dans une zone résidentielle, je peux stationner', a: ['Partout sur la chaussée', 'Seulement aux endroits marqués', 'Uniquement sur le trottoir'], c: 1, img: { signs: ['F12a'] }, e: 'Stationnement interdit sauf aux emplacements indiqués.' },
     { q: 'Autorisé à entrer dans une zone piétonne, je roule', a: ['À 20 km/h', 'À l\'allure du pas', 'À 30 km/h'], c: 1, g: true, img: { signs: ['F103'] }, e: 'À l\'allure du pas et sans gêner les piétons.' },
-    { q: 'Dans la Région de Bruxelles-Capitale, la vitesse par défaut en agglomération est de', a: ['30 km/h', '50 km/h'], c: 0, e: 'Depuis 2021, Bruxelles est une « ville 30 » : 30 km/h sauf indication contraire.' }
+    { q: 'Dans la Région de Bruxelles-Capitale, la vitesse par défaut en agglomération est de', a: ['30 km/h', '50 km/h'], c: 0, img: { photo: 'agglo' }, e: 'Depuis 2021, Bruxelles est une « ville 30 » : 30 km/h sauf indication contraire.' }
   ]
 }
 );
