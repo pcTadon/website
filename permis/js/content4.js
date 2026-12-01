@@ -36,7 +36,7 @@ window.COURSE.push(
     { q: 'Ce panneau signifie', a: ['Sens interdit pour tout conducteur', 'Accès interdit dans les deux sens'], c: 0, g: true, img: { signs: ['C1'] }, e: 'C1 : sens interdit.' },
     { q: 'Ce panneau signifie', a: ['Fin de toutes les interdictions', 'Accès interdit dans les deux sens à tout conducteur', 'Sens unique'], c: 1, img: { signs: ['C3'] }, e: 'C3 : accès interdit dans les deux sens.' },
     { q: 'Un signal d\'interdiction est valable s\'il est placé', a: ['À ma gauche', 'À ma droite'], c: 1, e: 'À droite (ou au-dessus). À gauche, il répète seulement.' },
-    { q: 'Ma voiture fait 1,60 m de haut avec un coffre de toit de 40 cm. Je peux passer', a: ['Oui', 'Non'], c: 1, img: { signs: ['C29:1,9'] }, e: '1,60 + 0,40 = 2 m : plus que 1,9 m. La hauteur compte chargement compris.' },
+    { q: 'Ma camionnette fait 3,20 m de haut et transporte un chargement de 40 cm sur le toit. Je peux passer', a: ['Oui', 'Non'], c: 1, img: { signs: ['C29:3,5'] }, e: '3,20 + 0,40 = 3,60 m : plus que 3,50 m. La hauteur compte chargement compris.' },
     { q: 'Ce panneau m\'interdit', a: ['De tourner à gauche au prochain carrefour', 'De dépasser', 'De faire demi-tour'], c: 0, img: { signs: ['C31a'] }, e: 'C31a : interdiction de tourner à gauche.' },
     { q: 'Ce panneau indique', a: ['L\'obligation d\'aller tout droit', 'Une voie à sens unique'], c: 1, img: { signs: ['F19'] }, e: 'Carré bleu : panneau d\'indication. F19 = sens unique.' }
   ]
@@ -50,9 +50,9 @@ window.COURSE.push(
   <div>{{sign:D1a}}<p><strong>Tout droit obligatoire</strong>.</p></div>
   <div>{{sign:D1b}}<p><strong>Flèche coudée</strong> : obligation de tourner (à droite) <strong>au carrefour</strong>.</p></div>
   <div>{{sign:D1c}}<p>Obligation de tourner à gauche au carrefour.</p></div>
-  <div>{{sign:D1e}}<p>Tout droit <strong>ou</strong> à droite (au choix).</p></div>
+  <div>{{sign:D3}}<p><strong>D3</strong> – Tout droit <strong>ou</strong> à droite : tu choisis une des directions indiquées.</p></div>
   <div>{{sign:D1d}}<p><strong>Flèche oblique</strong> : passer à droite de l'obstacle (ce n'est pas une obligation de tourner).</p></div>
-  <div>{{sign:D3}}<p>Contournement par la droite ou par la gauche, au choix.</p></div>
+  <div>{{sign:D3a}}<p><strong>D3</strong> – Tout droit <strong>ou</strong> à gauche, au choix.</p></div>
   <div>{{sign:D5}}<p><strong>Rond-point</strong> : on tourne dans le sens des flèches.</p></div>
   <div>{{sign:D7}}<p>Piste cyclable obligatoire pour les cyclistes.</p></div>
 </div>
@@ -63,14 +63,14 @@ window.COURSE.push(
 </ul>
 <h3>Les bandes avec flèches</h3>
 <p>Quand les bandes sont marquées de <strong>flèches de sélection</strong> et séparées par une ligne continue, tu dois suivre la direction de la flèche de ta bande. Choisis ta bande <strong>à temps</strong>.</p>
-{{scene:fleches}}
+{{photo:ligneContinue|Bandes séparées par une ligne continue et marquées d’une flèche : choisis ta bande à temps.}}
 <div class="retenir"><h4>À retenir</h4>Rond bleu = obligation. Flèche coudée = tourner au carrefour. Flèche oblique = passer à côté d'un obstacle.</div>
 `,
   quiz: [
     { q: 'Ce panneau m\'oblige à', a: ['Tourner à droite au carrefour', 'Passer à droite de l\'obstacle'], c: 1, img: { signs: ['D1d'] }, e: 'Flèche oblique : passer du côté indiqué.' },
     { q: 'Ce panneau m\'oblige à', a: ['Tourner à droite au carrefour', 'Rouler sur une voie à sens unique'], c: 0, img: { signs: ['D1b'] }, e: 'Flèche coudée : tourner au carrefour.' },
-    { q: 'Avec ce panneau, au carrefour, je peux tourner à gauche', a: ['Oui', 'Non'], c: 1, g: true, img: { signs: ['D1e'] }, e: 'Seulement tout droit ou à droite.' },
-    { q: 'Je suis dans la bande de gauche marquée d\'une flèche vers la gauche. Au carrefour, je', a: ['Peux aller tout droit', 'Dois tourner à gauche'], c: 1, img: { scene: 'fleches' }, e: 'Une fois dans une bande fléchée, tu dois suivre la flèche.' }
+    { q: 'Avec ce panneau, au carrefour, je peux tourner à gauche', a: ['Oui', 'Non'], c: 1, g: true, img: { signs: ['D3'] }, e: 'D3 : seulement tout droit ou à droite.' },
+    { q: 'Je suis dans la bande de gauche marquée d\'une flèche vers la gauche. Au carrefour, je', a: ['Peux aller tout droit', 'Dois tourner à gauche'], c: 1, e: 'Une fois dans une bande fléchée, tu dois suivre la flèche.' }
   ]
 },
 {
@@ -162,7 +162,7 @@ window.COURSE.push(
     { q: 'Je peux m\'arrêter pour déposer un passager à 3 m avant un passage pour piétons', a: ['Oui', 'Non'], c: 1, g: true, e: 'Ni arrêt ni stationnement à moins de 5 m avant le passage.' },
     { q: 'Je peux m\'arrêter à 10 m d\'un arrêt de bus pour déposer quelqu\'un', a: ['Oui', 'Non'], c: 0, e: 'Seul le stationnement est interdit à moins de 15 m.' },
     { q: 'Ce panneau interdit', a: ['Le stationnement seulement', 'L\'arrêt et le stationnement'], c: 1, img: { signs: ['E3'] }, e: 'E3 : arrêt et stationnement interdits.' },
-    { q: 'La ligne jaune discontinue sur la bordure interdit', a: ['Le stationnement', 'L\'arrêt et le stationnement', 'Rien'], c: 0, img: { scene: { type: 'road', lanes: 2, urban: true, lines: [{ at: 1, type: 'dashed' }], curb: [{ side: 'right', color: '#f2c200', dash: true }], vehicles: [{ x: 224, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }] } }, e: 'Ligne jaune discontinue = stationnement interdit (l\'arrêt reste permis).' },
+    { q: 'Une ligne jaune discontinue est peinte sur la bordure du trottoir. Elle interdit', a: ['Le stationnement', 'L\'arrêt et le stationnement', 'Rien'], c: 0, e: 'Ligne jaune discontinue = stationnement interdit (l\'arrêt reste permis).' },
     { q: 'Le 15 du mois à 21 h, avec le stationnement alterné, je stationne', a: ['Du côté du 1 au 15', 'Du côté du 16 à la fin du mois'], c: 1, e: 'Le dernier jour (le 15), on change de côté entre 19 h 30 et 20 h. À 21 h, on est déjà du côté de la seconde quinzaine.' },
     { q: 'Le panneau de stationnement interdit est valable', a: ['Des deux côtés de la rue', 'Du côté où il est placé'], c: 1, img: { signs: ['E1'] }, e: 'Du côté où il est placé, jusqu\'au prochain carrefour.' },
     { q: 'Je peux stationner sur la chaussée d\'une voie prioritaire hors agglomération', a: ['Oui', 'Non'], c: 1, img: { signs: ['B9'] }, e: 'Interdit sur la chaussée ; l\'accotement est permis.' }
@@ -173,7 +173,7 @@ window.COURSE.push(
   summary: 'Le disque de stationnement, les horodateurs et les emplacements réservés.',
   html: `
 <h3>La zone bleue (stationnement à durée limitée)</h3>
-<div class="sign-row">{{signcap:E9disc|Zone à disque}}</div>
+<div class="media-pair">{{signcap:E9disc|Zone à disque}}{{photo:disque|Le disque de stationnement belge.}}</div>
 <ul>
   <li>Le disque est obligatoire les <strong>jours ouvrables</strong> (du lundi au samedi, sauf jours fériés), de <strong>9 h à 18 h</strong>, sauf indication contraire.</li>
   <li>Durée maximale : <strong>2 heures</strong> (sauf autre durée indiquée).</li>

@@ -2,7 +2,6 @@
    Questions originales écrites d’après les cours (code de la route belge, novembre 2026).
    Format : { q, a: [réponses], c: index de la bonne réponse, g: faute grave, img, e: explication } */
 (function () {
-  var ME = '#1f6feb', RED = '#e23b3b', GRN = '#21a35a', YEL = '#f2b705';
   var X = ['N', 'E', 'S', 'W'];
   window.QPLUS = {
     'intro-permis': [
@@ -25,7 +24,7 @@
       { q: 'Le trottoir est réservé', a: ['Aux piétons', 'Aux piétons et aux voitures en stationnement', 'Aux cyclistes rapides'], c: 0, e: 'Le trottoir est la partie de la voie publique réservée aux piétons, en général surélevée et revêtue.' },
       { q: 'Un carrefour, c’est', a: ['L’endroit où deux voies publiques ou plus se rejoignent', 'Uniquement un endroit avec des feux'], c: 0, e: 'Un carrefour est l’endroit où deux voies publiques ou plus se rejoignent, avec ou sans feux.' },
       { q: 'Sur une chaussée normale, je peux m’écarter du bord droit pour', a: ['Dépasser ou me placer pour tourner à gauche', 'Rouler au milieu quand la route est libre'], c: 0, e: 'Tu restes près du bord droit. Tu t’en écartes seulement pour dépasser, te placer pour tourner à gauche, éviter un obstacle ou rouler en files dans un trafic dense.' },
-      { q: 'La lettre N sur ce panneau indique', a: ['Une route nationale', 'Une route vers le nord', 'Une nouvelle route'], c: 0, img: { signs: ['F23:N4'] }, e: 'A = autoroute, E = route européenne, N = route nationale.' },
+      { q: 'La lettre N sur ce panneau indique', a: ['Une route nationale', 'Une route vers le nord', 'Une nouvelle route'], c: 0, img: { signs: ['F23'] }, e: 'A = autoroute, E = route européenne, N = route nationale.' },
       { q: '« Dépasser » un autre usager, c’est', a: ['Passer devant un usager qui roule dans le même sens', 'Rencontrer un usager qui vient en sens inverse'], c: 0, e: 'Dépasser = passer devant un usager qui roule dans le même sens. Croiser = le rencontrer en sens inverse.' }
     ],
     'a2-bandes': [
@@ -67,7 +66,7 @@
       { q: 'J’approche d’un passage pour piétons sans feux. Je peux dépasser la voiture devant moi', a: ['Oui, si je suis prudent', 'Non'], c: 1, g: true, e: 'Il est interdit de dépasser un véhicule à 4 roues ou plus à l’approche d’un passage pour piétons qui n’est pas réglé par des feux ou un agent.' },
       { q: 'Le trottoir est en travaux et des piétons marchent sur la chaussée. Je', a: ['Les respecte et ne les mets pas en danger', 'Klaxonne pour qu’ils se rangent'], c: 0, g: true, e: 'Quand le trottoir est impraticable, les piétons peuvent marcher sur la chaussée : tu dois les respecter et ne pas les mettre en danger.' },
       { q: 'Un enfant joue au bord de la chaussée. Je', a: ['Redouble de prudence et suis prêt à m’arrêter', 'Klaxonne et garde ma vitesse'], c: 0, e: 'Près des enfants et des personnes âgées, redouble de prudence et sois prêt à t’arrêter.' },
-      { q: 'Je tourne à gauche. Un piéton traverse la rue dans laquelle j’entre, sans passage marqué. Je', a: ['Le laisse passer', 'Passe avant lui : il n’y a pas de passage pour piétons'], c: 0, g: true, img: { scene: { arms: X, vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'left', blink: 'left' }], people: [{ x: 110, y: 186, r: 0 }] } }, e: 'Quand tu tournes, tu laisses passer les piétons qui traversent la chaussée dans laquelle tu entres, même sans passage marqué.' }
+      { q: 'Je tourne à gauche. Un piéton traverse la rue dans laquelle j’entre, sans passage marqué. Je', a: ['Le laisse passer', 'Passe avant lui : il n’y a pas de passage pour piétons'], c: 0, g: true, e: 'Quand tu tournes, tu laisses passer les piétons qui traversent la chaussée dans laquelle tu entres, même sans passage marqué.' }
     ],
     'b8-conducteurs': [
       { q: 'Sur un long trajet, pour lutter contre la fatigue, je fais une pause', a: ['Toutes les 2 heures', 'Toutes les 5 heures', 'Seulement quand j’ai sommeil'], c: 0, e: 'La fatigue allonge le temps de réaction : fais une pause toutes les 2 heures.' },
@@ -139,30 +138,30 @@
       { q: 'Un agent me demande de déplacer ma voiture, pourtant bien stationnée, pour une manifestation. Je', a: ['Dois la déplacer', 'Peux refuser'], c: 0, e: 'Un agent peut demander de déplacer un véhicule même bien stationné. Si tu refuses, il peut le faire déplacer.' }
     ],
     'f18-feux': [
-      { q: 'Ce feu clignote et il n’y a aucun panneau de priorité. Je dois céder le passage', a: ['Aux conducteurs qui viennent de droite', 'À personne : je passe'], c: 0, g: true, img: { light: 'L-orangecl' }, e: 'Orange clignotant : tu passes avec prudence et tu appliques les panneaux de priorité ou, sans panneau, la priorité de droite.' },
+      { q: 'Le feu orange clignote et il n’y a aucun panneau de priorité. Je dois céder le passage', a: ['Aux conducteurs qui viennent de droite', 'À personne : je passe'], c: 0, g: true, img: { photo: 'feuOrange' }, e: 'Orange clignotant : tu passes avec prudence et tu appliques les panneaux de priorité ou, sans panneau, la priorité de droite.' },
       { q: 'Au-dessus de ma bande, une croix rouge est allumée. Je', a: ['N’emprunte pas cette bande', 'Peux y rouler prudemment'], c: 0, g: true, e: 'Croix rouge au-dessus d’une bande : la bande est interdite.' },
       { q: 'Une flèche orange clignotante vers la droite est allumée. Je peux tourner à droite', a: ['Oui, en cédant le passage aux piétons et cyclistes qui traversent', 'Non, j’attends le vert'], c: 0, e: 'Flèche orange clignotante : tu peux passer dans cette direction en cédant le passage aux piétons et cyclistes qui traversent.' },
-      { q: 'Le feu est vert. Je tourne à gauche et la voiture A arrive en face, tout droit. Je', a: ['La laisse passer', 'Passe d’abord : j’ai le vert'], c: 0, g: true, img: { scene: { arms: X, lights: { S: 'vert' }, vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'left', blink: 'left' }, { arm: 'N', color: RED, label: 'A', move: 'straight' }] } }, e: 'Le feu vert ne donne pas une priorité absolue : en tournant à gauche, tu laisses passer ceux qui viennent en face.' },
-      { q: 'Ce feu à barre blanche horizontale concerne', a: ['Les trams et les bus', 'Les voitures', 'Les cyclistes'], c: 0, img: { light: 'L-tram' }, e: 'Les feux à barres et points blancs sont réservés aux trams et aux bus : tu ne les suis pas.' }
+      { q: 'Le feu est vert. Je tourne à gauche et une voiture arrive en face, tout droit. Je', a: ['La laisse passer', 'Passe d’abord : j’ai le vert'], c: 0, g: true, img: { photo: 'feuVert' }, e: 'Le feu vert ne donne pas une priorité absolue : en tournant à gauche, tu laisses passer ceux qui viennent en face.' },
+      { q: 'Un feu composé d’une barre blanche horizontale concerne', a: ['Les trams et les bus', 'Les voitures', 'Les cyclistes'], c: 0, e: 'Les feux à barres et points blancs sont réservés aux trams et aux bus : tu ne les suis pas.' }
     ],
     'f19-panneaux': [
       { q: 'Ce panneau signifie', a: ['Voie prioritaire : j’ai la priorité aux carrefours jusqu’au panneau de fin', 'Priorité au prochain carrefour seulement'], c: 0, img: { signs: ['B9'] }, e: 'Le B9 donne la priorité à tous les carrefours jusqu’au panneau de fin de voie prioritaire (B11).' },
       { q: 'Au carrefour annoncé par ce panneau', a: ['Je cède le passage aux conducteurs venant de droite', 'J’ai la priorité'], c: 0, g: true, img: { signs: ['B17'] }, e: 'Le B17 annonce un carrefour où s’applique la priorité de droite.' },
-      { q: 'Des triangles blancs sont peints devant moi au carrefour. Je', a: ['Cède le passage et je ne m’arrête que si nécessaire', 'M’arrête toujours complètement'], c: 0, img: { scene: { arms: X, marks: { S: 'teeth' }, vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous' }] } }, e: 'Les dents de requin ont la même valeur que le B1 : céder le passage, sans arrêt obligatoire.' },
+      { q: 'Des triangles blancs sont peints devant moi au carrefour. Je', a: ['Cède le passage et je ne m’arrête que si nécessaire', 'M’arrête toujours complètement'], c: 0, e: 'Les dents de requin ont la même valeur que le B1 : céder le passage, sans arrêt obligatoire.' },
       { q: 'Un tracteur agricole avec un gyrophare orange arrive. Il est prioritaire', a: ['Oui', 'Non'], c: 1, e: 'Les tracteurs ne sont jamais prioritaires. Seuls les véhicules de police, de pompiers et les ambulances le sont, avec la sirène.' },
       { q: 'Sur une voie prioritaire, je quitte le tracé de la priorité indiqué sur le panneau additionnel. Les conducteurs qui suivent ce tracé', a: ['Ont la priorité sur moi', 'Doivent me céder le passage'], c: 0, g: true, e: 'Si tu quittes le tracé de la voie prioritaire, tu n’as plus la priorité sur ceux qui le suivent.' },
       { q: 'Pour sortir d’un rond-point, je mets', a: ['Le clignotant droit', 'Le clignotant gauche', 'Aucun clignotant'], c: 0, e: 'Pour sortir d’un rond-point, mets ton clignotant droit et laisse passer les cyclistes et piétons.' }
     ],
     'f20-droite': [
-      { q: 'Carrefour sans signalisation. Le cycliste A arrive de ma droite. Je', a: ['Lui cède le passage', 'Passe : les cyclistes n’ont pas la priorité'], c: 0, g: true, img: { scene: { arms: X, vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'straight' }, { arm: 'E', kind: 'bike', color: RED, label: 'A' }] } }, e: 'La priorité de droite s’applique quel que soit le type de véhicule : cycliste, bus, cavalier…' },
+      { q: 'Carrefour sans signalisation. Un cycliste arrive de ma droite. Je', a: ['Lui cède le passage', 'Passe : les cyclistes n’ont pas la priorité'], c: 0, g: true, e: 'La priorité de droite s’applique quel que soit le type de véhicule : cycliste, bus, cavalier…' },
       { q: 'Je sors en marche arrière de mon garage. Je cède le passage', a: ['À tous les usagers', 'Seulement à ceux qui viennent de droite'], c: 0, g: true, e: 'Sortir d’un garage ou faire une marche arrière est une manœuvre : tu cèdes le passage à tous les autres usagers.' },
       { q: 'Une voiture fait demi-tour devant moi. Qui a la priorité ?', a: ['Moi', 'Elle'], c: 0, e: 'Faire demi-tour est une manœuvre : celui qui la fait cède le passage à tous les autres usagers.' },
-      { q: 'Je sors d’un chemin de terre et j’arrive sur une route asphaltée. La voiture A vient de ma gauche. Qui passe en premier ?', a: ['La voiture A', 'Moi, car elle vient de gauche'], c: 0, g: true, img: { scene: { arms: X, dirt: ['S'], vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'straight' }, { arm: 'W', color: RED, label: 'A', move: 'straight' }] } }, e: 'Celui qui sort d’un chemin de terre doit céder le passage à tous les usagers de la route revêtue.' },
+      { q: 'Je sors d’un chemin de terre et j’arrive sur une route asphaltée. Une voiture vient de ma gauche. Qui passe en premier ?', a: ['La voiture', 'Moi, car elle vient de gauche'], c: 0, g: true, e: 'Celui qui sort d’un chemin de terre doit céder le passage à tous les usagers de la route revêtue.' },
       { q: 'Même quand j’ai la priorité, j’approche d’un carrefour', a: ['Prudemment, prêt à réagir', 'Le plus vite possible'], c: 0, e: 'Quelqu’un peut ne pas respecter ta priorité : approche chaque carrefour avec prudence.' },
-      { q: 'Carrefour sans feux ni panneaux. Un tram arrive de ma gauche. Qui a la priorité ?', a: ['Le tram', 'Moi, car il vient de gauche'], c: 0, g: true, img: { scene: { arms: X, tram: 'EW', vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'straight' }, { arm: 'W', kind: 'tram', label: 'Tram' }] } }, e: 'Le tram, véhicule sur rails, a toujours la priorité, sauf si un feu ou un agent l’arrête.' }
+      { q: 'Carrefour sans feux ni panneaux. Un tram arrive de ma gauche. Qui a la priorité ?', a: ['Le tram', 'Moi, car il vient de gauche'], c: 0, g: true, img: { photo: 'tram' }, e: 'Le tram, véhicule sur rails, a toujours la priorité, sauf si un feu ou un agent l’arrête.' }
     ],
     'f21-tourner': [
-      { q: 'Je tourne à gauche. Un cyclomotoriste arrive en face et va tout droit. Je', a: ['Le laisse passer', 'Passe avant lui : il roule moins vite'], c: 0, g: true, img: { scene: { arms: X, vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'left', blink: 'left' }, { arm: 'N', kind: 'moto', color: RED, label: 'A', move: 'straight' }] } }, e: 'En tournant à gauche, tu laisses passer ceux qui viennent en face et vont tout droit ou à droite.' },
+      { q: 'Je tourne à gauche. Un cyclomotoriste arrive en face et va tout droit. Je', a: ['Le laisse passer', 'Passe avant lui : il roule moins vite'], c: 0, g: true, e: 'En tournant à gauche, tu laisses passer ceux qui viennent en face et vont tout droit ou à droite.' },
       { q: 'Route à double sens avec des rails de tram au milieu. Pour tourner à gauche, je me place', a: ['Près de l’axe de la chaussée, même sur les rails', 'Le plus à droite possible'], c: 0, e: 'Pour tourner à gauche sur une route à double sens, serre vers l’axe de la chaussée, même s’il y a des rails de tram.' },
       { q: 'J’ai dépassé la ligne continue dans une bande marquée d’une flèche tout droit, alors que je voulais tourner à droite. Je', a: ['Continue tout droit', 'Tourne quand même à droite'], c: 0, g: true, e: 'Une fois la ligne continue franchie, tu dois suivre la flèche de ta bande. Choisis ta bande à temps.' },
       { q: 'Pour tourner à droite, je me place', a: ['Le plus à droite possible', 'Au milieu de la chaussée'], c: 0, e: 'Pour tourner à droite, serre le plus possible à droite.' }
@@ -181,8 +180,8 @@
       { q: 'Une flèche vers une sortie sur le panneau additionnel signifie que l’interdiction', a: ['Vaut seulement pour cette sortie', 'Vaut pour toute la route'], c: 0, e: 'Une flèche vers une sortie limite l’interdiction à cette sortie.' }
     ],
     'g24-obligatoire': [
-      { q: 'Ce panneau m’oblige à', a: ['Aller tout droit ou tourner à droite', 'Tourner à droite uniquement'], c: 0, img: { signs: ['D1e'] }, e: 'Deux flèches : tu choisis l’une des deux directions indiquées.' },
-      { q: 'Ce panneau signifie', a: ['Contourner par la droite ou par la gauche, au choix', 'Faire demi-tour'], c: 0, img: { signs: ['D3'] }, e: 'Le D3 oblige à contourner par la droite ou par la gauche, au choix.' },
+      { q: 'Ce panneau m’oblige à', a: ['Aller tout droit ou tourner à droite', 'Tourner à droite uniquement'], c: 0, img: { signs: ['D3'] }, e: 'D3 : deux flèches, tu choisis l’une des deux directions indiquées.' },
+      { q: 'Avec ce panneau, au carrefour, je peux', a: ['Aller tout droit ou tourner à gauche', 'Seulement tourner à gauche', 'Faire demi-tour'], c: 0, img: { signs: ['D3a'] }, e: 'D3 : tu dois suivre une des directions indiquées par les flèches, ici tout droit ou à gauche.' },
       { q: 'Avec ce panneau, au carrefour, je', a: ['Dois tourner à gauche', 'Peux aller tout droit'], c: 0, g: true, img: { signs: ['D1c'] }, e: 'Flèche coudée vers la gauche : obligation de tourner à gauche au carrefour.' }
     ],
     'h25-stationnement1': [

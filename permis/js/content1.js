@@ -1,6 +1,5 @@
 /* Cours – Introduction et partie A (La voie publique) */
 window.COURSE = window.COURSE || [];
-var ME = '#1f6feb';
 window.COURSE.push(
 {
   id: 'intro-permis', part: 'Intro', num: 0, title: 'Le permis de conduire B',
@@ -99,7 +98,7 @@ window.COURSE.push(
   summary: 'Voie publique, chaussée, accotement, trottoir et la règle « tenir sa droite ».',
   html: `
 <p>La <strong>voie publique</strong>, c'est toute la route, d'une façade à l'autre : la chaussée, les accotements, les trottoirs, les pistes cyclables...</p>
-{{scene:profil}}
+{{photo:pisteCyclable|La voie publique, ce n’est pas que la chaussée : elle comprend aussi les pistes cyclables, les trottoirs et les accotements.}}
 <h3>Les mots à connaître</h3>
 <ul>
   <li><strong>Chaussée</strong> : la partie aménagée pour la circulation des véhicules (en général asphaltée ou pavée).</li>
@@ -120,15 +119,15 @@ window.COURSE.push(
 </ul>
 <div class="attention">Il est interdit de rouler sur un <strong>accotement en saillie</strong> ou sur un trottoir. Un accotement <strong>de plain-pied</strong> peut être utilisé exceptionnellement (par exemple pour croiser sur une route étroite) si tu ne mets personne en danger.</div>
 <h3>Les numéros de route</h3>
-<div class="sign-row">{{signcap:F23:A3|A = autoroute}}{{signcap:F23:E40|E = route européenne}}{{signcap:F23:N4|N = route nationale}}</div>
+<div class="sign-row">{{signcap:F23:A|A = autoroute}}{{signcap:F23:E|E = route européenne}}{{signcap:F23|N = route nationale}}</div>
 <div class="retenir"><h4>À retenir</h4>Chaussée = pour les véhicules. Tiens ta droite. La large ligne blanche = bord de la chaussée.</div>
 `,
   quiz: [
-    { q: 'La large ligne blanche continue sur le côté droit indique', a: ['Le bord de la chaussée', 'Une bande pour les tracteurs', 'Une piste cyclable'], c: 0, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'dashed' }, { at: 'right', type: 'solid', width: 8 }], shoulder: 34, shoulderColor: '#6e7379', vehicles: [{ x: 224, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }] } }, e: 'C\'est le bord fictif de la chaussée. À droite de cette ligne, c\'est un accotement de plain-pied.' },
+    { q: 'Une large ligne blanche continue est tracée sur le côté droit de la route. Elle indique', a: ['Le bord de la chaussée', 'Une bande pour les tracteurs', 'Une piste cyclable'], c: 0, e: 'C\'est le bord fictif de la chaussée. À droite de cette ligne, c\'est un accotement de plain-pied.' },
     { q: 'Un accotement au même niveau que la chaussée s\'appelle', a: ['Accotement en saillie', 'Accotement de plain-pied', 'Trottoir'], c: 1, e: 'De plain-pied = au même niveau.' },
     { q: 'Je peux rouler sur un accotement en saillie pour croiser un camion', a: ['Oui, prudemment', 'Non'], c: 1, e: 'Jamais sur un accotement en saillie.' },
     { q: '« Croiser » un autre usager, c\'est', a: ['Le rencontrer en sens inverse', 'Le dépasser', 'Traverser un carrefour'], c: 0, e: 'Croiser : l\'usager vient en face. Dépasser : il roule dans le même sens.' },
-    { q: 'Sur cette route, je roule normalement', a: ['Au milieu de la chaussée', 'Le plus à droite possible', 'Où je veux'], c: 1, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'dashed' }], vehicles: [{ x: 224, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }, { x: 176, y: 120, r: 180, kind: 'car', color: '#e23b3b' }] } }, e: 'Règle de base : tenir sa droite.' }
+    { q: 'Sur une route à double sens de circulation, je roule normalement', a: ['Au milieu de la chaussée', 'Le plus à droite possible', 'Où je veux'], c: 1, e: 'Règle de base : tenir sa droite.' }
   ]
 },
 {
@@ -144,7 +143,7 @@ window.COURSE.push(
 <h3>La circulation en files</h3>
 <p>Quand la circulation est <strong>dense</strong> (beaucoup de véhicules) sur une chaussée avec au moins deux bandes dans le même sens, les véhicules peuvent rouler en <strong>files parallèles</strong>. Dans ce cas, si la file de droite avance plus vite que celle de gauche, ce n'est <strong>pas un dépassement interdit</strong>. Mais il est interdit de changer de file pour gagner une place.</p>
 <h3>La tirette (fermeture éclair)</h3>
-{{scene:tirette}}
+{{photo:tirette|Quand une bande se termine, on se rejoint chacun son tour, au bout de la bande.}}
 <p>Quand une bande se termine et que la circulation est <strong>fortement ralentie</strong> :</p>
 <ul>
   <li>les conducteurs de la bande qui disparaît continuent <strong>jusqu'au rétrécissement</strong> ;</li>
@@ -158,9 +157,10 @@ window.COURSE.push(
   <li>ceux de <strong>toutes les autres bandes</strong> se serrent <strong>le plus à droite</strong> possible.</li>
 </ul>
 <h3>La bande bus</h3>
-<div class="sign-row">{{signcap:F17|Bande bus}}</div>
+<div class="media-pair">{{signcap:F17|Bande bus}}{{photo:bandeBus|Une bande bus marquée « BUS » au sol.}}</div>
 <p>Une bande marquée <strong>« BUS »</strong> est réservée aux bus. Selon les panneaux additionnels, elle peut aussi être utilisée par les taxis, les cyclistes... Tu peux la <strong>franchir</strong>, et pour tourner tu dois l'emprunter <strong>juste avant le carrefour</strong> (à proximité immédiate).</p>
 <h3>Les lignes au sol</h3>
+{{photo:zoneHachuree|Zone hachurée : interdit d’y rouler et de s’y arrêter.}}
 <table class="tbl">
 <tr><th>Marque</th><th>Signification</th></tr>
 <tr><td><span class="line-demo dashed"></span> Ligne discontinue</td><td>Tu peux la franchir.</td></tr>
@@ -173,12 +173,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Hors agglomération : bande de droite. Trafic dense : on peut rouler en files. Bande qui se termine dans un bouchon : tirette au bout. Embouteillage : couloir de secours.</div>
 `,
   quiz: [
-    { q: 'Chaussée à deux bandes dans mon sens, circulation fluide, hors agglomération. Je reste sur la bande de gauche', a: ['Oui', 'Seulement si personne ne veut me dépasser', 'Non, je reviens à droite'], c: 2, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'dashed' }], arrows: [{ x: 176, y: 110, dir: 'straight' }, { x: 224, y: 110, dir: 'straight' }], vehicles: [{ x: 176, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }] } }, e: 'Hors agglomération, la bande de droite est obligatoire sauf pour dépasser.' },
+    { q: 'Chaussée à deux bandes dans mon sens, circulation fluide, hors agglomération. Je reste sur la bande de gauche', a: ['Oui', 'Seulement si personne ne veut me dépasser', 'Non, je reviens à droite'], c: 2, img: { photo: 'autorouteBandes' }, e: 'Hors agglomération, la bande de droite est obligatoire sauf pour dépasser.' },
     { q: 'Embouteillage sur une route à 3 bandes. Je suis sur la bande de gauche. Je me serre', a: ['À gauche', 'À droite', 'Je reste au milieu'], c: 0, g: true, e: 'Bande de gauche : à gauche. Toutes les autres bandes : à droite. Ainsi se forme le couloir de secours.' },
     { q: 'Trafic fortement ralenti, ma bande se termine. Je dois m\'insérer', a: ['Le plus tôt possible', 'Juste avant le rétrécissement, en tirette', 'Seulement quand la bande de gauche est vide'], c: 1, e: 'Principe de la tirette : continuer jusqu\'au bout et s\'insérer un par un.' },
-    { q: 'Je peux franchir cette ligne pour dépasser', a: ['Oui', 'Non'], c: 0, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'mixed' }], vehicles: [{ x: 224, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }, { x: 224, y: 170, kind: 'tractor' }] } }, e: 'La ligne de mon côté est discontinue : je peux la franchir.' },
-    { q: 'Je peux franchir cette ligne pour dépasser', a: ['Oui', 'Non'], c: 1, g: true, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'mixedR' }], vehicles: [{ x: 224, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }, { x: 224, y: 170, kind: 'tractor' }] } }, e: 'La ligne de mon côté est continue : interdit de la franchir.' },
-    { q: 'Je peux rouler sur une zone hachurée', a: ['Oui, si personne n\'arrive', 'Non'], c: 1, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'solid', from: 0, to: 120 }, { at: 1, type: 'solid', from: 280, to: 400 }], hatch: [{ x: 188, y: 120, w: 24, h: 160 }], vehicles: [{ x: 224, y: 320, kind: 'car', color: ME, label: 'Vous', me: true }] } }, e: 'On ne roule pas et on ne s\'arrête pas sur les zones hachurées.' }
+    { q: 'Au milieu de la chaussée, la ligne est double : discontinue de mon côté, continue de l’autre côté. Je peux la franchir pour dépasser', a: ['Oui', 'Non'], c: 0, e: 'La ligne de mon côté est discontinue : je peux la franchir.' },
+    { q: 'Au milieu de la chaussée, la ligne est double : continue de mon côté, discontinue de l’autre côté. Je peux la franchir pour dépasser', a: ['Oui', 'Non'], c: 1, g: true, e: 'La ligne de mon côté est continue : interdit de la franchir.' },
+    { q: 'Je peux rouler sur une zone hachurée', a: ['Oui, si personne n\'arrive', 'Non'], c: 1, img: { photo: 'zoneHachuree' }, e: 'On ne roule pas et on ne s\'arrête pas sur les zones hachurées.' }
   ]
 },
 {
@@ -214,13 +214,13 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Piste cyclable : ni rouler, ni arrêt, ni stationnement. Dépasser un vélo : au moins 1 m en agglomération, 1,5 m hors agglomération. Rue cyclable : 30 km/h et on ne dépasse pas les vélos.</div>
 `,
   quiz: [
-    { q: 'Je veux tourner à droite. Je dois céder le passage au cycliste', a: ['Oui', 'Non'], c: 0, g: true, img: { scene: { arms: ['N', 'E', 'S', 'W'], vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'right', blink: 'right' }, { x: 240, y: 300, kind: 'bike', label: 'Cycliste', labelSide: 'side' }] } }, e: 'Le cycliste qui continue tout droit garde la priorité quand tu tournes.' },
+    { q: 'Je veux tourner à droite. Un cycliste roule tout droit sur la piste cyclable à ma droite. Je dois lui céder le passage', a: ['Oui', 'Non'], c: 0, g: true, img: { photo: 'pisteCyclable' }, e: 'Le cycliste qui continue tout droit garde la priorité quand tu tournes.' },
     { q: 'Dans une rue cyclable, je peux dépasser un cycliste', a: ['Oui, à 1 m', 'Non'], c: 1, img: { signs: ['F111'] }, e: 'Les véhicules à moteur ne peuvent pas dépasser les cyclistes dans une rue cyclable.' },
     { q: 'La vitesse maximale dans une rue cyclable est', a: ['20 km/h', '30 km/h', '50 km/h'], c: 1, img: { signs: ['F111'] }, e: '30 km/h maximum.' },
     { q: 'En agglomération, je dépasse un cycliste. Je garde une distance latérale d\'au moins', a: ['50 cm', '1 mètre', '2 mètres'], c: 1, g: true, e: 'Au moins 1 m en agglomération (1,5 m hors agglomération).' },
     { q: 'Hors agglomération, je dépasse un cycliste. Je garde une distance latérale d\'au moins', a: ['1 mètre', '1,5 mètre', '3 mètres'], c: 1, g: true, e: 'Au moins 1,5 m hors agglomération.' },
     { q: 'Je peux m\'arrêter quelques secondes sur la piste cyclable pour déposer un passager', a: ['Oui', 'Non'], c: 1, e: 'Ni arrêt ni stationnement sur une piste cyclable.' },
-    { q: 'Le feu est rouge. Je m\'arrête', a: ['À la première ligne', 'À la deuxième ligne'], c: 0, g: true, img: { scene: { arms: ['N', 'E', 'S', 'W'], marks: { S: 'double' }, lights: { S: 'rouge' }, vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', dist: 34 }] } }, e: 'L\'espace entre les deux lignes (le sas) est réservé aux cyclistes.' }
+    { q: 'Au feu, un sas pour cyclistes est marqué entre deux lignes d’arrêt. Le feu est rouge. Je m’arrête', a: ['À la première ligne, avant le sas', 'À la deuxième ligne, dans le sas'], c: 0, g: true, e: 'L\'espace entre les deux lignes (le sas) est réservé aux cyclistes.' }
   ]
 },
 {
@@ -237,6 +237,7 @@ window.COURSE.push(
   <li>Il n'y a <strong>pas de vitesse plus basse</strong> pour les jeunes conducteurs en Belgique.</li>
 </ul>
 <h3>Entrer et sortir</h3>
+{{photo:insertion|Bretelle d’accès : prends de la vitesse sur la bande d’accélération et cède le passage à ceux qui roulent déjà sur l’autoroute.}}
 <ul>
   <li>À l'entrée, tu prends la <strong>bande d'accélération</strong> pour atteindre la vitesse du trafic, puis tu t'insères en <strong>cédant le passage</strong> aux véhicules sur l'autoroute.</li>
   <li>Pour sortir, prépare-toi tôt, regarde dans le rétroviseur, mets le clignotant et utilise la <strong>bande de décélération</strong>.</li>
@@ -251,9 +252,9 @@ window.COURSE.push(
   <li>se faire <strong>remorquer avec une attache de fortune</strong> (corde, câble) : il faut une dépanneuse.</li>
 </ul>
 <h3>Les bandes</h3>
+{{photo:autorouteBandes|Sur l’autoroute, tu roules sur la bande de droite ; les autres servent à dépasser.}}
 <p>Tu roules sur la <strong>bande de droite</strong>. Les autres bandes servent à dépasser. Quand la circulation est dense, tu peux rouler en files. Sur une autoroute d'au moins 3 bandes, les camions de plus de 3,5 t ne peuvent utiliser que les deux bandes de droite.</p>
 <h3>En cas de panne</h3>
-{{scene:panneAutoroute}}
 <ol>
   <li>Mets-toi le plus à droite possible, de préférence sur la bande d'arrêt d'urgence.</li>
   <li>Allume les <strong>feux de détresse</strong>.</li>
@@ -270,7 +271,7 @@ window.COURSE.push(
     { q: 'J\'ai raté ma sortie d\'autoroute', a: ['Je recule sur la bande d\'arrêt d\'urgence', 'Je fais demi-tour par un raccordement transversal', 'Je continue jusqu\'à la sortie suivante'], c: 2, g: true, e: 'Marche arrière et demi-tour sont interdits sur l\'autoroute.' },
     { q: 'Panne sur autoroute. Je place le triangle de danger à au moins', a: ['30 m', '50 m', '100 m'], c: 2, e: '100 m sur autoroute (30 m ailleurs, même sur une route pour automobiles), visible à 50 m.' },
     { q: 'Un cyclomoteur peut rouler sur l\'autoroute', a: ['Oui, sur la bande d\'arrêt d\'urgence', 'Non'], c: 1, e: 'Les cyclomoteurs sont interdits sur l\'autoroute.' },
-    { q: 'Je m\'insère sur l\'autoroute depuis la bande d\'accélération', a: ['J\'ai priorité', 'Je dois céder le passage'], c: 1, g: true, img: { scene: { type: 'road', lanes: 3, laneWidth: 44, lines: [{ at: 1, type: 'dashed' }, { at: 2, type: 'short', from: 0, to: 260 }], vehicles: [{ x: 244, y: 320, kind: 'car', color: ME, label: 'Vous', me: true, blink: 'left' }, { x: 200, y: 250, kind: 'truck', color: '#e23b3b', label: 'A', labelSide: 'side' }] } }, e: 'S\'insérer est une manœuvre : tu laisses passer les véhicules qui sont déjà sur l\'autoroute.' },
+    { q: 'Je m\'insère sur l\'autoroute depuis la bande d\'accélération', a: ['J\'ai priorité', 'Je dois céder le passage'], c: 1, g: true, img: { photo: 'insertion' }, e: 'S\'insérer est une manœuvre : tu laisses passer les véhicules qui sont déjà sur l\'autoroute.' },
     { q: 'Je peux utiliser la borne d\'appel d\'urgence pour une simple panne', a: ['Oui', 'Non'], c: 0, e: 'Oui, la borne sert aussi à appeler un dépanneur.' }
   ]
 },
@@ -309,6 +310,7 @@ window.COURSE.push(
   summary: 'Agglomération, zone 30, zone résidentielle, zone piétonne, site spécial franchissable...',
   html: `
 <h3>L'agglomération</h3>
+{{photo:agglo|Entrée d’agglomération au Rœulx (Hainaut) : à partir de ce panneau, 50 km/h maximum, sauf autre signal. Le B17 au-dessus annonce la priorité de droite.}}
 <div class="sign-row">{{signcap:F1|Début}}{{signcap:F3|Fin}}</div>
 <p>Le panneau blanc avec le nom de la localité indique le <strong>début de l'agglomération</strong>. Vitesse maximale : <strong>50 km/h</strong>. En <strong>Région de Bruxelles-Capitale</strong>, la vitesse par défaut est <strong>30 km/h</strong> (50 ou 70 km/h seulement sur les axes signalés).</p>
 <div class="info">Attention : un panneau <strong>orange ou à fond coloré</strong> avec le nom d'une commune indique seulement la <strong>limite de la commune</strong>, pas une agglomération. La vitesse ne change pas.</div>
@@ -338,7 +340,7 @@ window.COURSE.push(
 `,
   quiz: [
     { q: 'Après ce panneau, ma vitesse est limitée à', a: ['20 km/h', '30 km/h', '50 km/h'], c: 0, g: true, img: { signs: ['F12a'] }, e: 'Zone résidentielle : 20 km/h.' },
-    { q: 'Après ce panneau (en Wallonie), ma vitesse est limitée à', a: ['30 km/h', '50 km/h', '70 km/h'], c: 1, img: { signs: ['F1:LIÈGE'] }, e: 'Début d\'agglomération : 50 km/h (sauf en Région bruxelloise : 30 km/h par défaut).' },
+    { q: 'Après ce panneau d’entrée d’agglomération (ici au Rœulx, en Wallonie), sauf autre signal, ma vitesse maximale est', a: ['30 km/h', '50 km/h', '70 km/h'], c: 1, img: { photo: 'agglo' }, e: 'Début d\'agglomération : 50 km/h sauf signal contraire (30 km/h par défaut dans la Région de Bruxelles-Capitale).' },
     { q: 'La limitation à 30 km/h est valable', a: ['Jusqu\'au prochain carrefour', 'Jusqu\'au panneau de fin de zone'], c: 1, img: { signs: ['F4a'] }, e: 'Dans une zone, la limite vaut jusqu\'à la sortie de la zone.' },
     { q: 'Dans une zone résidentielle, je peux stationner', a: ['Partout sur la chaussée', 'Seulement aux endroits marqués', 'Uniquement sur le trottoir'], c: 1, e: 'Stationnement interdit sauf aux emplacements indiqués.' },
     { q: 'Autorisé à entrer dans une zone piétonne, je roule', a: ['À 20 km/h', 'À l\'allure du pas', 'À 30 km/h'], c: 1, g: true, img: { signs: ['F103'] }, e: 'À l\'allure du pas et sans gêner les piétons.' },

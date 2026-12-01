@@ -8,7 +8,7 @@ window.COURSE.push(
 <p>Les piétons utilisent le <strong>trottoir</strong>, l'<strong>accotement</strong> ou les espaces qui leur sont réservés. S'il n'y en a pas, ou s'ils sont <strong>impraticables</strong> (travaux, neige...), ils peuvent marcher sur la <strong>chaussée</strong>. Dans ce cas, tu dois les respecter et ne pas les mettre en danger.</p>
 <h3>Le passage pour piétons</h3>
 <div class="sign-row">{{signcap:A21|Annonce (150 m)}}{{signcap:F49|Passage pour piétons}}</div>
-{{scene:passagePietons}}
+{{photo:zebra|Passage pour piétons : ralentis et laisse passer les piétons qui traversent ou qui s’apprêtent à traverser.}}
 <ul>
   <li>Tu dois <strong>céder le passage</strong> au piéton qui est <strong>engagé</strong> sur le passage <strong>ou qui s'apprête à s'y engager</strong>.</li>
   <li>Approche le passage à une <strong>vitesse modérée</strong>, prêt à t'arrêter.</li>
@@ -27,9 +27,9 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Piéton engagé <strong>ou qui va s'engager</strong> sur le passage = je lui cède le passage. Pas d'arrêt à moins de 5 m avant le passage.</div>
 `,
   quiz: [
-    { q: 'Le piéton attend au bord du passage. Je dois le laisser traverser', a: ['Oui', 'Non, il n\'est pas encore engagé'], c: 0, g: true, img: { scene: { type: 'road', lanes: 2, urban: true, lines: [{ at: 1, type: 'dashed', to: 150 }, { at: 1, type: 'dashed', from: 196 }], zebra: [150], vehicles: [{ x: 224, y: 300, kind: 'car', color: ME, label: 'Vous', me: true }], people: [{ x: 262, y: 168, r: 270, label: 'Piéton' }] } }, e: 'Tu cèdes le passage au piéton engagé ou qui s\'apprête à s\'engager.' },
+    { q: 'Un piéton attend au bord du passage pour piétons, prêt à traverser. Je dois le laisser passer', a: ['Oui', 'Non, il n\'est pas encore engagé'], c: 0, g: true, img: { photo: 'zebra' }, e: 'Tu cèdes le passage au piéton engagé ou qui s\'apprête à s\'engager.' },
     { q: 'Je peux stationner juste avant le passage pour piétons', a: ['Oui', 'Seulement à plus de 5 m avant', 'Seulement la nuit'], c: 1, e: 'Interdit sur le passage et à moins de 5 m avant.' },
-    { q: 'Je tourne à droite. Des piétons traversent la rue dans laquelle j\'entre', a: ['Je les laisse passer', 'J\'ai priorité car ils ne sont pas sur un passage'], c: 0, g: true, img: { scene: { arms: ['N', 'E', 'S', 'W'], vehicles: [{ arm: 'S', me: true, color: ME, label: 'Vous', move: 'right', blink: 'right' }], people: [{ x: 290, y: 186, r: 0 }, { x: 300, y: 214, r: 0, label: 'Piétons' }] } }, e: 'En tournant, tu dois céder le passage aux piétons qui traversent.' },
+    { q: 'Je tourne à droite. Des piétons traversent la rue dans laquelle j\'entre', a: ['Je les laisse passer', 'J\'ai priorité car ils ne sont pas sur un passage'], c: 0, g: true, e: 'En tournant, tu dois céder le passage aux piétons qui traversent.' },
     { q: 'Une colonne de scouts marche sur l\'accotement. Il m\'est interdit de', a: ['La dépasser', 'La couper', 'La croiser'], c: 1, e: 'On ne coupe pas un groupe.' },
     { q: 'Un enfant de 8 ans peut marcher seul sur la voie publique', a: ['Oui', 'Non, il faut 10 ans'], c: 0, e: 'Il n\'y a pas d\'âge minimum pour les piétons.' }
   ]
@@ -96,7 +96,7 @@ window.COURSE.push(
 `,
   quiz: [
     { q: 'La masse en charge, c\'est', a: ['Le poids maximum autorisé', 'Le poids réel du véhicule chargé', 'Le poids du véhicule vide'], c: 1, e: 'Masse en charge = poids réel à ce moment-là.' },
-    { q: 'Ma camionnette a une MMA de 3 500 kg et pèse en ce moment 2 900 kg. Elle peut passer', a: ['Oui', 'Non'], c: 0, img: { signs: ['C21:3,5'] }, e: 'Le C21 vise la masse en charge : 2,9 t < 3,5 t, tu peux passer.' },
+    { q: 'Un camion a une MMA de 12 t, mais il est vide et pèse en ce moment 5 t. Il peut passer', a: ['Oui', 'Non'], c: 0, img: { signs: ['C21:5,5'] }, e: 'Le C21 vise la masse en charge, c’est-à-dire le poids réel au moment du passage : 5 t < 5,5 t, il peut passer.' },
     { q: 'Avec le permis B, puis-je conduire un camion de 6 t de MMA ?', a: ['Oui', 'Non, il faut un permis C'], c: 1, e: 'Au-delà de 3 500 kg de MMA pour le transport de choses : permis C.' },
     { q: 'Permis B. Ma voiture a une MMA de 1 800 kg. Je peux tracter une remorque de 1 500 kg de MMA', a: ['Oui', 'Non'], c: 0, e: 'La remorque dépasse 750 kg, mais l\'ensemble fait 1 800 + 1 500 = 3 300 kg, donc pas plus de 3 500 kg : c\'est permis avec le permis B.' }
   ]
@@ -121,7 +121,6 @@ window.COURSE.push(
   <li>Exceptions : le conducteur qui fait une <strong>marche arrière</strong>, et les personnes avec un certificat médical de dispense. Les <strong>femmes enceintes ne sont pas dispensées</strong>.</li>
 </ul>
 <h3>Transporter des enfants</h3>
-{{scene:enfant}}
 <ul>
   <li>Un enfant de <strong>moins de 1,35 m</strong> doit être attaché dans un <strong>système de retenue adapté</strong> (siège, rehausseur) à sa taille et à son poids.</li>
   <li>Un siège <strong>dos à la route</strong> à l'avant : seulement si l'<strong>airbag frontal est désactivé</strong>.</li>
@@ -201,7 +200,7 @@ window.COURSE.push(
 </table>
 <div class="info">Les panneaux priment toujours : un panneau C43 peut autoriser plus (par ex. 70 km/h en agglomération) ou moins.</div>
 <h3>Le panneau de limitation</h3>
-<div class="sign-row">{{signcap:C43:70|Limitation}}{{signcap:C45:70|Fin de limitation}}{{signcap:C46|Fin de toutes les interdictions}}</div>
+<div class="sign-row">{{signcap:C43:50|Limitation}}{{signcap:C45:50|Fin de limitation}}{{signcap:C46|Fin de toutes les interdictions}}</div>
 <ul>
   <li>Le panneau C43 vaut <strong>jusqu'au prochain carrefour</strong> (il est répété après chaque carrefour), sauf s'il est placé dans un panneau <strong>« ZONE »</strong> : alors il vaut dans toute la zone.</li>
   <li>Placé <strong>au-dessus du panneau d'agglomération</strong>, il vaut pour <strong>toute l'agglomération</strong>.</li>

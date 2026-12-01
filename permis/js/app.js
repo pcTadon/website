@@ -68,7 +68,7 @@
     C.forEach(function (l) { (l.quiz || []).forEach(function (q, i) { if (!q.skip) BANK.push(Object.assign({ id: l.id + '-' + i, ch: l.id, src: 'own' }, q)); }); });
     var PLUS = window.QPLUS || {};
     Object.keys(PLUS).forEach(function (ch) { if (!PARTOF[ch]) return; PLUS[ch].forEach(function (q, i) { BANK.push(Object.assign({ id: ch + '-p' + i, ch: ch, src: 'own' }, q)); }); });
-    var CAT = SIGNS.catalogue, CATS = { A: 1, B: 1, C: 1, D: 1, E: 1, F: 1 }, NOQ = /^(Zone30|F23|E11|Tri|B7|B22|B23)$/;
+    var CAT = SIGNS.catalogue, CATS = { A: 1, B: 1, C: 1, D: 1, E: 1, F: 1 }, NOQ = /^(F23|E11|C47)/;
     SIGNQ = [];
     Object.keys(CAT).forEach(function (k) {
       var s = CAT[k]; if (!CATS[s.cat] || NOQ.test(k) || s.pngOnly) return;
@@ -83,18 +83,16 @@
 
   function expand(html) {
     return html
-      .replace(/\{\{scene:([\w-]+)\}\}/g, function (m, n) { if (window.SPECIAL && SPECIAL[n]) return SPECIAL[n](); return window.SCENES && SCENES[n] ? SCENE.render(SCENES[n]) : ''; })
-      .replace(/\{\{agent:(\w+)\}\}/g, function (m, k) { return SPECIAL.agent(k); })
+      .replace(/\{\{photo:([\w-]+)(?:\|([^}]*))?\}\}/g, function (m, k, cap) { return window.PHOTOS ? PHOTOS.figure(k, cap || '') : ''; })
+      .replace(/\{\{(?:scene|agent):[^}]*\}\}/g, '')
       .replace(/\{\{signcap:([^|}]+)\|([^}]+)\}\}/g, function (m, code, cap) { return '<figure>' + sign(code) + '<figcaption>' + cap + '</figcaption></figure>'; })
       .replace(/\{\{sign:([^}]+)\}\}/g, function (m, code) { return sign(code, 64); })
       .replace(/<table class="tbl">/g, '<div class="tbl-wrap"><table class="tbl">').replace(/<\/table>/g, '</table></div>');
   }
   function renderImg(img) {
     if (!img || typeof img === 'string') return '';
+    if (img.photo) return window.PHOTOS ? PHOTOS.question(img.photo) : '';
     if (img.signs) return SIGNS.stack(img.signs, 150);
-    if (img.light) return SIGNS.stack([img.light], 150).replace('<div class="pole"></div>', '');
-    if (img.agent) return SPECIAL.agent(img.agent);
-    if (img.scene) return SCENE.render(typeof img.scene === 'string' ? SCENES[img.scene] : img.scene);
     return '';
   }
   function qHTML(q, opt) {
@@ -104,7 +102,7 @@
     var h = '<div class="qcard">';
     if (opt.head || grave) h += '<div class="qhead"><span>' + (opt.head || '') + '</span><span class="qtools">' + grave + '</span></div>';
     h += '<div class="qbody' + (im ? '' : ' noimg') + '">';
-    if (im) h += '<div class="qimg">' + im + '</div>';
+    if (im) h += '<div class="qimg' + (q.img && q.img.photo ? ' is-photo' : '') + '">' + im + '</div>';
     h += '<div class="qside"><p class="qtext">' + esc(q.q) + '</p><div class="answers">';
     q.a.forEach(function (a, i) { h += '<button class="ans" type="button" data-i="' + i + '" id="ans-' + i + '"><span class="k">' + 'ABC'[i] + '</span><span class="t">' + esc(a) + '</span></button>'; });
     h += '</div><div class="explain-slot" aria-live="polite"></div></div></div>';
@@ -112,8 +110,9 @@
     return h;
   }
   function fit() {
+    if (!document.body.classList.contains('focus')) return; // seulement pendant un exercice ou un examen
     var card = document.querySelector('#view .qcard'); if (!card) return;
-    var qb = card.querySelector('.qbody'), media = qb && qb.querySelector('.qimg svg.scene, .qimg .sign-stack, .qimg .agent');
+    var qb = card.querySelector('.qbody'), media = qb && qb.querySelector('.qimg .qphoto, .qimg .sign-stack');
     if (!media) return;
     var vh = window.innerHeight;
     qb.style.setProperty('--imgmax', Math.max(140, Math.round(vh * .62)) + 'px');
@@ -129,7 +128,7 @@
   function reviewItem(q, given, ok) {
     if (!q) return '';
     return '<details><summary><span class="mark ' + (ok ? 'ok' : 'ko') + '">' + (ok ? '✓' : '✗') + '</span><span>' + esc(q.q) + (q.g ? ' <span class="chip grave">Faute grave</span>' : '') + '</span></summary>' +
-      '<div class="rv-body">' + (q.img ? '<div class="qimg">' + renderImg(q.img) + '</div>' : '') +
+      '<div class="rv-body">' + (q.img ? '<div class="qimg' + (q.img.photo ? ' is-photo' : '') + '">' + renderImg(q.img) + '</div>' : '') +
       '<div><p>Ta réponse : <b>' + (given === null || given === undefined ? 'aucune (temps écoulé)' : 'ABC'[given] + ') ' + esc(q.a[given])) + '</b><br>Bonne réponse : <b>' + 'ABC'[q.c] + ') ' + esc(q.a[q.c]) + '</b></p><div class="explain">' + esc(q.e) + '</div></div></div></details>';
   }
   function partHead(p, extra) { return '<div class="part-head"><span class="part-ico">' + sign(PART_SIGN[p], 44) + '</span><h2>' + (p === 'Intro' ? '<small>Introduction</small>' : (p === 'S' ? '<small>Signalisation</small>' : '<small>Partie ' + p + '</small>')) + PARTS[p] + '</h2>' + (extra || '') + '</div>'; }
@@ -138,19 +137,10 @@
   function thumb(l) { return '<span class="thumb"><span class="thumb-sign">' + sign(PART_SIGN[l.part], 64) + '</span><span class="tag">' + (l.part === 'Intro' ? 'Intro' : l.part + l.num) + '</span></span>'; }
 
   function heroArt() {
-    return '<svg class="hero-art" viewBox="0 0 640 400" role="img" aria-label="Route belge vue du conducteur">' +
-      '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3ef"/><stop offset="1" stop-color="#dbe9f7"/></linearGradient><linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7480"/><stop offset="1" stop-color="#3a414b"/></linearGradient></defs>' +
-      '<rect width="640" height="400" fill="url(#sky)"/>' +
-      '<path d="M0 190 Q120 150 240 175 T470 165 T640 180 V230 H0z" fill="#7fae6a"/><path d="M0 215 Q160 190 320 205 T640 200 V400 H0z" fill="#93c47d"/>' +
-      '<g fill="#4f7d3c"><circle cx="70" cy="170" r="26"/><circle cx="105" cy="178" r="20"/><circle cx="560" cy="165" r="28"/><circle cx="600" cy="176" r="20"/></g>' +
-      '<g fill="#c9b79c"><rect x="150" y="150" width="46" height="38"/><path d="M144 152 l29 -22 29 22z" fill="#b5523b"/><rect x="460" y="146" width="56" height="44"/><path d="M454 148 l34 -24 34 24z" fill="#b5523b"/></g>' +
-      '<path d="M300 205 L340 205 L560 400 L80 400z" fill="url(#rd)"/>' +
-      '<path d="M318 210 L322 210 L330 250 L320 250z M314 268 L326 268 L336 320 L314 320z M308 345 L332 345 L340 400 L300 400z" fill="#f3f5f8"/>' +
-      '<path d="M300 205 L80 400 M340 205 L560 400" stroke="#f3f5f8" stroke-width="4"/>' +
-      '<g transform="translate(468 214)"><rect x="-2" y="20" width="5" height="70" fill="#7b828c"/><g transform="translate(-28 -30)">' + SIGNS.svg('B9', 58).replace('<svg', '<svg x="0" y="0"') + '</g></g>' +
-      '<g transform="translate(150 230)"><rect x="-2" y="18" width="5" height="70" fill="#7b828c"/><g transform="translate(-26 -26)">' + SIGNS.svg('C43:50', 54).replace('<svg', '<svg x="0" y="0"') + '</g></g>' +
-      '<g transform="translate(260 290)"><path d="M10 70 q0-30 26-36 h48 q26 6 26 36 v24 h-100z" fill="#1d4f9c"/><path d="M34 40 h52 l10 22 h-72z" fill="#cfe3f7"/><rect x="18" y="72" width="20" height="10" rx="3" fill="#ff5a4e"/><rect x="82" y="72" width="20" height="10" rx="3" fill="#ff5a4e"/><rect x="46" y="76" width="28" height="10" rx="2" fill="#fff"/><text x="60" y="84" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#c8102e">L</text><rect x="12" y="92" width="22" height="14" rx="4" fill="#222"/><rect x="86" y="92" width="22" height="14" rx="4" fill="#222"/></g>' +
-      '</svg>';
+    if (!window.PHOTOS) return '';
+    return '<div class="hero-visual" data-tilt>' + PHOTOS.img('hero', '(max-width: 860px) 100vw, 560px', 'hero-img', true) +
+      '<span class="hero-chip c1">' + sign('C43:120', 76) + '</span><span class="hero-chip c2">' + sign('F5', 58) + '</span>' +
+      '<small class="hero-credit">' + PHOTOS.credit('hero') + '</small></div>';
   }
 
   /* =====================================================================
@@ -305,25 +295,25 @@
     h += '<h1>Réussis ta théorie <span>du premier coup</span></h1>';
     h += '<p class="lead">Des cours clairs et illustrés, des centaines de questions corrigées et des examens blancs notés comme au centre d’examen : 50 questions, 15 secondes par question, 41/50 pour réussir.</p>';
     h += '<div class="actions"><a class="btn btn-yellow btn-lg" href="#inscription">Créer mon compte gratuit</a><a class="btn btn-ghost-light" href="#connexion">J’ai déjà un compte</a></div>';
-    h += '<ul class="pills"><li><b>' + nL + '</b> leçons</li><li><b>' + nQ + '+</b> questions</li><li><b>15 s</b> par question</li></ul>';
+    h += '<ul class="pills"><li><b data-count="' + nL + '">' + nL + '</b> leçons</li><li><b data-count="' + nQ + '" data-suffix="+">' + nQ + '+</b> questions</li><li><b>15 s</b> par question</li></ul>';
     h += '</div><div class="hero-pic">' + heroArt() + '</div></div></section>';
-    h += '<section class="land-sec"><h2>Tout ce qu’il faut pour la théorie</h2><div class="feat-grid">';
-    [['F49', 'Cours par chapitres', 'La voie publique, la priorité, la vitesse, le stationnement… expliqués simplement, avec schémas et panneaux.'],
+    h += '<section class="land-sec"><h2>Tout ce qu’il faut pour la théorie</h2><div class="feat-grid fx-auto">';
+    [['F49', 'Cours par chapitres', 'La voie publique, la priorité, la vitesse, le stationnement… expliqués simplement, avec de vraies photos et les panneaux officiels.'],
      ['D1a', 'Entraînement corrigé', 'Chaque réponse est expliquée tout de suite. Tes erreurs sont gardées pour les revoir.'],
      ['B5', 'Examens blancs officiels', '50 questions, 15 secondes, −1 par erreur, −5 par faute grave : exactement comme le jour J.'],
      ['A51', 'Tous les panneaux belges', 'Classés par famille, avec leur signification et un entraînement dédié.'],
      ['F5', 'Ton suivi personnel', 'Progression, scores, points faibles et compte à rebours jusqu’à ton examen.'],
      ['F19', 'Le salon des élèves', 'Pose tes questions aux autres élèves et au formateur, et utilise l’assistant à tout moment.']].forEach(function (f) {
-      h += '<article class="feat"><span class="feat-ico">' + sign(f[0], 52) + '</span><h3>' + f[1] + '</h3><p>' + f[2] + '</p></article>';
+      h += '<article class="feat" data-tilt><span class="feat-ico">' + sign(f[0], 52) + '</span><h3>' + f[1] + '</h3><p>' + f[2] + '</p></article>';
     });
     h += '</div></section>';
-    h += '<section class="land-sec steps-sec"><h2>Comment ça marche</h2><ol class="how">' +
+    h += '<section class="land-sec steps-sec"><h2>Comment ça marche</h2><ol class="how fx-auto">' +
       '<li><b>Crée ton compte</b><span>Gratuit, en une minute, avec ton adresse e-mail.</span></li>' +
       '<li><b>Suis les cours et entraîne-toi</b><span>Leçon après leçon, ta progression est enregistrée.</span></li>' +
       '<li><b>Passe des examens blancs</b><span>Quand tu réussis plusieurs fois 41/50, tu es prêt pour le centre d’examen.</span></li></ol></section>';
     h += '<section class="land-sec"><div class="sample"><div class="sample-text"><h2>Essaie une question</h2><p class="muted">Une question d’entraînement, comme dans les exercices.</p></div><div id="sample-q"></div></div></section>';
-    h += '<section class="land-sec facts-sec"><h2>L’examen théorique en bref</h2><div class="rules">' +
-      '<div><b>50</b><span>questions à choix multiple</span></div><div><b>15 s</b><span>maximum par question</span></div><div><b>41/50</b><span>pour réussir</span></div><div><b>−5</b><span>par faute grave</span></div></div>' +
+    h += '<section class="land-sec facts-sec"><h2>L’examen théorique en bref</h2><div class="rules fx-auto">' +
+      '<div><b data-count="50">50</b><span>questions à choix multiple</span></div><div><b>15 s</b><span>maximum par question</span></div><div><b>41/50</b><span>pour réussir</span></div><div><b>−5</b><span>par faute grave</span></div></div>' +
       '<p class="muted small">Dès 17 ans, dans un centre d’examen agréé. Détails et filières dans <a href="#demarches">Démarches</a>.</p></section>';
     h += '<section class="land-cta"><h2>Prêt à commencer ?</h2><p>L’inscription est gratuite pendant la phase de démonstration.</p><a class="btn btn-yellow btn-lg" href="#inscription">Créer mon compte gratuit</a></section>';
     view.innerHTML = h;
@@ -331,7 +321,7 @@
   }
   function sampleQuestion() {
     var box = $('#sample-q'); if (!box) return;
-    var q = { q: 'Je roule hors agglomération sur une route à deux bandes dans mon sens. La circulation est fluide et personne ne me suit. Je reste sur la bande de gauche', a: ['Oui', 'Seulement si je roule vite', 'Non, je reviens sur la bande de droite'], c: 2, img: { scene: { type: 'road', lanes: 2, lines: [{ at: 1, type: 'dashed' }], arrows: [{ x: 176, y: 110, dir: 'straight' }, { x: 224, y: 110, dir: 'straight' }], vehicles: [{ x: 224, y: 300, kind: 'car', color: '#1f6feb', label: 'Vous', me: true }] } }, e: 'Hors agglomération, tu circules sur la bande de droite. La bande de gauche sert à dépasser.' };
+    var q = { q: 'Je roule hors agglomération sur une route à deux bandes dans mon sens. La circulation est fluide et personne ne me suit. Je reste sur la bande de gauche', a: ['Oui', 'Seulement si je roule vite', 'Non, je reviens sur la bande de droite'], c: 2, img: { photo: 'autorouteBandes' }, e: 'Hors agglomération, tu circules sur la bande de droite. La bande de gauche sert à dépasser.' };
     box.innerHTML = qHTML(q, { foot: '<a class="btn btn-primary" href="#inscription" id="sample-next" hidden>Continuer avec un compte gratuit</a>' });
     $$('.ans', box).forEach(function (b) {
       b.onclick = function () {
@@ -543,18 +533,83 @@
     });
     view.innerHTML = h;
   }
+  /* Mots utiles pour rapprocher une question d'un passage du cours */
+  var STOPW = {};
+  ('les des une un le la de du et ou en au aux ce cet cette ces qui que quoi dont il elle ils elles tu te ton ta tes je me ma mon mes se sa son ses sur sous dans par pour avec sans ne pas plus moins est sont etre avoir peut peux doit dois faut si on lui leur leurs nous vous votre vos tout tous toute toutes quand comme mais donc car deja aussi tres bien quel quelle quels quelles oui non avant apres entre celui celle ceux cela ici fait faire').split(' ').forEach(function (w) { STOPW[w] = 1; });
+  function terms(t) {
+    var o = {};
+    String(t || '').replace(/<[^>]+>|\{\{[^}]*\}\}/g, ' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 2 && !STOPW[w]) o[w.replace(/(es|s|x)$/, '')] = 1; });
+    return o;
+  }
+  function overlap(x, y) { var n = 0; for (var k in x) if (y[k]) n++; return n; }
+  function readMin(html) { var w = String(html).replace(/<[^>]+>|\{\{[^}]*\}\}/g, ' ').split(/\s+/).filter(Boolean).length; return Math.max(2, Math.round(w / 170)); }
+  var UPDATED = 'décembre 2026';
+  function checkHTML(q, label) {
+    var im = q.img ? renderImg(q.img) : '';
+    var h = '<div class="qcheck" data-q="' + esc(q.id) + '"><p class="check-tag">' + (label || 'Vérifie que tu as compris') + '</p><div class="check-body' + (im ? '' : ' noimg') + '">';
+    if (im) h += '<div class="check-img' + (q.img.photo ? ' is-photo' : '') + '">' + im + '</div>';
+    h += '<div class="check-main"><p class="check-q">' + esc(q.q) + '</p><div class="check-ans">' + q.a.map(function (x, i) { return '<button type="button" data-i="' + i + '"><span class="k">' + 'ABC'[i] + '</span><span>' + esc(x) + '</span></button>'; }).join('') + '</div><div class="check-ex" aria-live="polite"></div></div></div></div>';
+    return h;
+  }
+  function wireChecks(root, id, nq) {
+    $$('.qcheck', root).forEach(function (box) {
+      var q = BYID[box.getAttribute('data-q')]; if (!q) return;
+      $$('.check-ans button', box).forEach(function (b) {
+        b.onclick = function () {
+          if (box.classList.contains('answered')) return;
+          var gi = +b.getAttribute('data-i'), ok = gi === q.c;
+          box.classList.add('answered', ok ? 'is-ok' : 'is-ko');
+          $$('.check-ans button', box).forEach(function (x) { var k = +x.getAttribute('data-i'); x.disabled = true; if (k === q.c) x.classList.add('good'); else if (k === gi) x.classList.add('bad'); });
+          $('.check-ex', box).innerHTML = '<b>' + (ok ? 'Exact.' : 'Pas tout à fait.') + '</b> ' + esc(q.e);
+          var mt = box.closest('.mini-test'); if (!mt) return;
+          var all = $$('.qcheck', mt), left = all.filter(function (x) { return !x.classList.contains('answered'); }).length;
+          if (left) return;
+          var good = all.filter(function (x) { return x.classList.contains('is-ok'); }).length, sc = $('.mt-score', mt);
+          sc.hidden = false;
+          sc.innerHTML = '<p><b class="mt-num">' + good + '/' + all.length + '</b> ' + (good === all.length ? 'Parfait : tu as compris l’essentiel de cette leçon.' : 'Relis les passages concernés, puis entraîne-toi sur toute la leçon.') + '</p><a class="btn btn-primary" href="#exercice-' + id + '">Faire les ' + nq + ' exercices de la leçon</a>';
+          if (good === all.length && window.FX) FX.confetti({ small: true, from: sc });
+        };
+      });
+    });
+  }
   function lessonPage(id) {
     var l = lesson(id); if (!l) return notFound();
-    var i = C.indexOf(l), prev = C[i - 1], next = C[i + 1], nq = questionsOf(id).length, done = !!S.lessons[id];
+    var i = C.indexOf(l), prev = C[i - 1], next = C[i + 1], qs = questionsOf(id), nq = qs.length, done = !!S.lessons[id];
     var side = '<aside class="toc"><p class="toc-t">' + PARTS[l.part] + '</p><ol>' + C.filter(function (x) { return x.part === l.part; }).map(function (x) { return '<li><a href="#lecon-' + x.id + '" class="' + (x.id === id ? 'on' : '') + (S.lessons[x.id] ? ' done' : '') + '">' + esc(x.title) + '</a></li>'; }).join('') + '</ol><a class="btn btn-red toc-btn" href="#exercice-' + id + '">Exercices (' + nq + ')</a></aside>';
-    var h = '<div class="lesson-layout">' + side + '<article class="read">';
+    /* L'essentiel : l'encadré « À retenir » est remonté en tête de leçon, en points */
+    var html = l.html, ess = '';
+    html = html.replace(/<div class="retenir"><h4>À retenir<\/h4>([\s\S]*?)<\/div>/, function (m, body) { ess = body; return ''; });
+    var items = ess ? ess.replace(/\.\s+(?=[A-ZÀ-ÖØ-Þ0-9«])/g, '.¶').split('¶').map(function (x) { return x.trim(); }).filter(Boolean) : [];
+    /* Une question de vérification après les passages importants */
+    var parts = expand(html).split(/(?=<h3>)/);
+    var pool = qs.filter(function (q) { return q.src !== 'sign'; }).map(function (q) { return { q: q, t: terms(q.q + ' ' + q.a[q.c] + ' ' + q.e) }; });
+    var used = {}, checks = 0, maxChecks = Math.min(4, Math.max(1, Math.ceil(parts.length / 2)));
+    var body = parts.map(function (sec, k) {
+      if (checks >= maxChecks || sec.replace(/<[^>]+>/g, '').length < 260) return sec;
+      var st = terms(sec), best = null;
+      pool.forEach(function (p) { if (used[p.q.id]) return; var sc = overlap(st, p.t); if (!best || sc > best.sc) best = { p: p, sc: sc }; });
+      if (!best || best.sc < 3) return sec;
+      used[best.p.q.id] = 1; checks++;
+      return sec + checkHTML(best.p.q);
+    }).join('');
+    var rest = seededShuffle(pool.filter(function (p) { return !used[p.q.id]; }).map(function (p) { return p.q; }), 'mt-' + id).slice(0, 3);
+    /* Les panneaux cités dans la leçon */
+    var codes = [], m, re = /\{\{(?:sign|signcap):([^|}]+)/g;
+    while ((m = re.exec(l.html))) if (codes.indexOf(m[1]) < 0 && SIGNS.has(m[1])) codes.push(m[1]);
+    var h = '<div class="lesson-layout">' + side + '<article class="read lesson">';
     h += '<p class="crumb"><a href="#cours">Cours</a> › ' + PARTS[l.part] + '</p>';
     h += '<header class="lesson-head"><span class="big">' + (l.part === 'Intro' ? sign(PART_SIGN.Intro, 56) : l.part + l.num) + '</span><div><h1>' + esc(l.title) + '</h1><p>' + esc(l.summary) + '</p></div></header>';
-    h += '<div class="content">' + expand(l.html) + '</div>';
+    h += '<ul class="lesson-meta"><li>' + (l.part === 'Intro' ? 'Introduction' : 'Partie ' + l.part + ' · leçon ' + l.num) + '</li><li>' + ICO.clock + readMin(l.html) + ' min de lecture</li><li>' + nq + ' questions</li><li>Mis à jour en ' + UPDATED + '</li></ul>';
+    if (items.length) h += '<section class="essentiel" aria-labelledby="ess-t"><h2 id="ess-t">L’essentiel</h2><ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+    h += '<div class="content">' + body + '</div>';
+    if (rest.length) h += '<section class="mini-test"><h2>Teste-toi sur cette leçon</h2><p class="muted">' + rest.length + ' questions, avec la correction tout de suite.</p>' + rest.map(function (q, n) { return checkHTML(q, 'Question ' + (n + 1) + ' sur ' + rest.length); }).join('') + '<div class="mt-score" hidden></div></section>';
+    if (codes.length >= 3) h += '<section class="recap"><h2>Les panneaux de cette leçon</h2><ul class="recap-grid">' + codes.map(function (c) { var inf = SIGNS.info(c); return '<li>' + sign(c, 56) + '<span><b>' + esc(inf.label) + '</b> ' + esc(inf.name) + '</span></li>'; }).join('') + '</ul></section>';
     h += '<div class="done-box"><label class="check big-check" for="l-done"><input type="checkbox" id="l-done"' + (done ? ' checked' : '') + '> <span>J’ai terminé cette leçon</span></label></div>';
-    h += '<div class="cta-box"><div><h3>Vérifie ce que tu as retenu</h3><p>' + nq + ' questions avec correction</p></div><a class="btn btn-yellow" href="#exercice-' + id + '">Faire les exercices</a></div>';
+    h += '<div class="cta-box"><div><h3>Entraîne-toi sur toute la leçon</h3><p>' + nq + ' questions avec correction</p></div><a class="btn btn-yellow" href="#exercice-' + id + '">Faire les exercices</a></div>';
+    h += '<p class="sources">Sources : Code de la route belge (arrêté royal du 1<sup>er</sup> décembre 1975, version en vigueur en ' + UPDATED + '), SPF Mobilité et Transports, Wallonie.be. Images : <a href="#credits">crédits</a>.</p>';
     h += '<nav class="lesson-nav">' + (prev ? '<a class="nav-card" href="#lecon-' + prev.id + '"><small>← Précédente</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nav-card next" href="#lecon-' + next.id + '"><small>Suivante →</small>' + esc(next.title) + '</a>' : '<a class="nav-card next" href="#examen"><small>Terminé →</small>Passer l’examen blanc</a>') + '</nav></article></div>';
     view.innerHTML = h;
+    wireChecks(view, id, nq);
     $('#l-done').onchange = function () { if (this.checked) { markLesson(id); toast('Leçon terminée. Bien joué !'); } else unmarkLesson(id); };
   }
 
@@ -636,13 +691,13 @@
     function draw() {
       var keys = Object.keys(CAT).filter(function (k) { var s = CAT[k]; if (s.pngOnly || !FAM[s.cat]) return false; if (term) return norm(s.name + ' ' + k + ' ' + (s.desc || '')).indexOf(norm(term)) >= 0; return s.cat === cur; });
       var h = '<div class="tabs" role="tablist">' + fams.map(function (f) { return '<button type="button" role="tab" data-c="' + f + '" aria-selected="' + (!term && f === cur) + '" class="' + (!term && f === cur ? 'on' : '') + '"><b>' + f + '</b> ' + FAM[f] + '</button>'; }).join('') + '</div>';
-      h += '<div class="catalog">' + keys.map(function (k) { var s = CAT[k]; return '<figure>' + SIGNS.svg(k, 96) + '<figcaption>' + esc(s.name) + '</figcaption><code>' + esc(k) + '</code>' + (s.desc ? '<p class="desc">' + esc(s.desc) + '</p>' : '') + '</figure>'; }).join('') + '</div>';
+      h += '<div class="catalog">' + keys.map(function (k) { var s = CAT[k]; return '<figure>' + SIGNS.render(k, 96) + '<figcaption>' + esc(s.name) + '</figcaption><code>' + esc(s.label) + '</code>' + (s.desc ? '<p class="desc">' + esc(s.desc) + '</p>' : '') + '</figure>'; }).join('') + '</div>';
       if (!keys.length) h += '<p class="muted">Aucun panneau ne correspond à « ' + esc(term) + ' ».</p>';
       $('#sg-list').innerHTML = h;
       $$('#sg-list .tabs button').forEach(function (b) { b.onclick = function () { cur = b.getAttribute('data-c'); term = ''; $('#sg-q').value = ''; try { sessionStorage.setItem('permis-fam', cur); } catch (e) { } draw(); }; });
     }
     var n = Object.keys(CAT).filter(function (k) { return !CAT[k].pngOnly; }).length;
-    view.innerHTML = pageHead('Les panneaux', n + ' panneaux belges classés par famille, avec leur code officiel.', 'A51') +
+    view.innerHTML = pageHead('Les panneaux', n + ' panneaux belges classés par famille : modèles officiels du Code de la route, avec leur code.', 'A51') +
       '<div class="sg-tools"><label class="search" for="sg-q"><span class="sr">Chercher un panneau</span><input id="sg-q" type="search" placeholder="Chercher : stationnement, C43, priorité…" autocomplete="off"></label><a class="btn btn-red" href="#exercice-panneaux">S’entraîner sur les panneaux</a></div><div id="sg-list"></div>';
     $('#sg-q').oninput = function () { term = this.value.trim(); draw(); };
     draw();
@@ -728,6 +783,7 @@
       answers.forEach(function (a) { h += reviewItem(BYID[a[0]], a[1], !!a[2]); });
       view.innerHTML = h + '</div>';
       $('#again').onclick = function () { runExam(timed, early); }; window.scrollTo(0, 0);
+      if (pass && window.FX) setTimeout(function () { FX.confetti(); }, 250);
     }
     show();
   }
@@ -948,18 +1004,27 @@
     ['Contrôle d’alcool : plus de délai de 15 minutes avant de souffler (depuis le 1er mai 2024).', 'Taux d’alcool entre 0,22 et 0,35 mg/l : interdiction de conduire de 12 heures (depuis le 1er juillet 2026).', 'Dépasser un cycliste : au moins 1 m en agglomération, 1,5 m hors agglomération.', 'Bruxelles : 30 km/h par défaut en agglomération (depuis 2021).', 'Couloir de secours obligatoire dans les embouteillages (depuis le 1er octobre 2020).', 'Théorie et pratique dans la même région (depuis le 1er janvier 2026).'].forEach(function (t) { h += '<li>' + t + '</li>'; });
     h += '</ul><h2>Ce qui changera le 1<sup>er</sup> juin 2027</h2><p>Le nouveau Code de la voie publique a été reporté au 1<sup>er</sup> juin 2027. Jusque-là, les règles de ce site restent valables. Changements annoncés :</p><ul>';
     ['Distance de 1 m avec les piétons (1,5 m hors agglomération).', 'Panne ou accident : feux de détresse obligatoires ; triangle à 100 m si ce n’est pas possible.', 'Fin du stationnement alterné semi-mensuel.', 'Arrêt interdit sur les bandes bus et les places pour personnes handicapées.', 'Distance de 2 secondes obligatoire au-dessus de 50 km/h.', 'Enfants à vélo sur le trottoir jusqu’à 11 ans.'].forEach(function (t) { h += '<li>' + t + '</li>'; });
-    h += '</ul><p>Les cours et les questions seront mis à jour avant l’entrée en vigueur du nouveau code.</p><p class="muted small">Sources : Wallonie.be, SPF Mobilité, codedelaroute.be, police.be. Les schémas et les panneaux sont des dessins originaux.</p></article>';
+    h += '</ul><p>Les cours et les questions seront mis à jour avant l’entrée en vigueur du nouveau code.</p><p class="muted small">Sources : Wallonie.be, SPF Mobilité, codedelaroute.be, police.be. Panneaux : modèles officiels. Photos : Wikimedia Commons, voir <a href="#credits">Crédits</a>.</p></article>';
     view.innerHTML = h;
   }
   function legal(which) {
     var main = esc(CFG.mainSite || '#'), contact = esc(CFG.contact || '#');
     var pages = {
-      mentions: ['Mentions légales', '<h2>Éditeur</h2><p>Le Permis Réussi est un service de <a href="' + main + '">COLIN H-TECH</a> (Belgique). Contact : <a href="' + contact + '">formulaire de contact</a>.</p><h2>Hébergement</h2><p>Site : GitHub Pages (GitHub, Inc.). Comptes et données des élèves : Supabase, serveurs situés dans l’Union européenne (Irlande). E-mails du service : Brevo.</p><h2>Contenus</h2><p>Les cours, les questions, les schémas et les panneaux dessinés sont la propriété de COLIN H-TECH. Toute reproduction sans autorisation est interdite. Les questions sont des questions d’entraînement originales : elles ne reproduisent pas les questions officielles de l’examen.</p>'],
+      mentions: ['Mentions légales', '<h2>Éditeur</h2><p>Le Permis Réussi est un service de <a href="' + main + '">COLIN H-TECH</a> (Belgique). Contact : <a href="' + contact + '">formulaire de contact</a>.</p><h2>Hébergement</h2><p>Site : GitHub Pages (GitHub, Inc.). Comptes et données des élèves : Supabase, serveurs situés dans l’Union européenne (Irlande). E-mails du service : Brevo.</p><h2>Contenus</h2><p>Les cours et les questions sont la propriété de COLIN H-TECH ; toute reproduction sans autorisation est interdite. Les panneaux reproduisent les modèles officiels du Code de la route (fichiers du domaine public, Wikimedia Commons). Les photos proviennent de Wikimedia Commons, sous licences libres : auteurs et licences sur la page <a href="#credits">Crédits</a>. Les questions sont des questions d’entraînement originales : elles ne reproduisent pas les questions officielles de l’examen.</p>'],
       confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Profil élève</b> : région et date d’examen visée (facultative).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le formateur.</li></ul><h2>Qui y a accès</h2><p>Toi seul vois ta progression et tes résultats, ainsi que le formateur de COLIN H-TECH pour t’accompagner. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Tu peux effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, famille de panneaux). Aucun cookie publicitaire.</p>'],
       conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Nous pouvons suspendre un compte en cas d’abus.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
     };
     var pg = pages[which];
     view.innerHTML = '<article class="read">' + pageHead(pg[0], 'Le Permis Réussi · ' + esc(CFG.edition || ''), 'F5') + pg[1] + '<p class="muted small">Dernière mise à jour : 30 novembre 2026.</p></article>';
+  }
+  function creditsPage() {
+    var h = '<article class="read">' + pageHead('Crédits photos et panneaux', 'D’où viennent les images du site.', 'F87');
+    h += '<h2>Les panneaux</h2><p>Les panneaux affichés sont les modèles officiels du Code de la route belge. Les fichiers viennent de <a href="https://commons.wikimedia.org/wiki/Category:Diagrams_of_road_signs_of_Belgium" target="_blank" rel="noopener">Wikimedia Commons</a> et sont dans le <b>domaine public</b>. Chaque image du catalogue renvoie à son fichier d’origine.</p>';
+    h += '<h2>Les photos</h2><p>Toutes les photos sont de vraies photos, publiées sur Wikimedia Commons par leurs auteurs sous licence libre. Elles sont affichées sans modification, avec le nom de l’auteur et la licence.</p><ul class="credits">';
+    var P = window.PHOTOS ? PHOTOS.list : {};
+    Object.keys(P).forEach(function (k) { h += '<li>' + PHOTOS.img(k, '120px', 'credit-thumb') + '<span><b>' + esc(P[k][5]) + '</b><br>' + PHOTOS.credit(k) + '</span></li>'; });
+    h += '</ul><p class="muted small">Un auteur souhaite une correction ou le retrait d’une photo ? Écris-nous via le <a href="' + esc(CFG.contact || '#') + '">formulaire de contact</a>.</p></article>';
+    view.innerHTML = h;
   }
   function notFound() { view.innerHTML = '<div class="read"><h1>Page introuvable</h1><p><a href="#' + (S.user ? 'tableau-de-bord' : 'accueil') + '">Retour à l’accueil</a></p></div>'; }
 
@@ -979,7 +1044,7 @@
     }, Promise.resolve()).then(function () { buildBank(); S.contentLoaded = true; });
     return contentP;
   }
-  var PUBLIC = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1, 'nouveau-mot-de-passe': 1, demarches: 1, nouveautes: 1, mentions: 1, confidentialite: 1, conditions: 1 };
+  var PUBLIC = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1, 'nouveau-mot-de-passe': 1, demarches: 1, nouveautes: 1, mentions: 1, confidentialite: 1, conditions: 1, credits: 1 };
   var GUEST_ONLY = { accueil: 1, connexion: 1, inscription: 1, 'mot-de-passe-oublie': 1 };
   function go(name) { if (location.hash === '#' + name) route(); else location.hash = '#' + name; }
   function cleanup() { clearInterval(timerId); keyHandler = null; closeChat(); document.body.classList.remove('focus', 'in-exam'); }
@@ -1005,6 +1070,7 @@
     else if (name === 'demarches') demarches();
     else if (name === 'nouveautes' || name === 'mises-a-jour') nouveautes();
     else if (name === 'mentions' || name === 'confidentialite' || name === 'conditions') legal(name);
+    else if (name === 'credits') creditsPage();
     else if (name === 'tableau-de-bord') dashboard();
     else if (name === 'cours') coursList();
     else if (base === 'lecon') lessonPage(name.slice(6));
