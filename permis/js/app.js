@@ -61,34 +61,95 @@
      Lecture audio des questions (voix française du navigateur), au choix
      ===================================================================== */
   var TTS = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, VOICE = null;
+  /* Voix la plus naturelle disponible : voix « Natural » d'Edge (dont Charline et Gérard, belges),
+     voix Google, voix « Premium / Enhanced » d'Apple, puis les autres voix françaises */
+  function vScore(v) {
+    var n = v.name || '', sc = /fr[-_]BE/i.test(v.lang) ? 3 : (/fr[-_]FR/i.test(v.lang) ? 2 : 1);
+    if (/natural|neural/i.test(n)) sc += 20; else if (/online/i.test(n)) sc += 15;
+    if (/premium|enhanced|amélior|siri/i.test(n)) sc += 12;
+    if (/google/i.test(n)) sc += 10;
+    if (v.localService === false) sc += 2;
+    if (/hortense|julie|paul|espeak|compact/i.test(n)) sc -= 6;
+    return sc;
+  }
+  function frVoices() { if (!TTS) return []; return (TTS.getVoices() || []).filter(function (v) { return /^fr/i.test(v.lang); }).sort(function (x, y) { return vScore(y) - vScore(x); }); }
+  function niceVoice(v) {
+    var n = v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*(French|Français).*$/i, '').replace(/\s*Online\s*\(Natural\)/i, ' (naturelle)').replace(/\s*\(Natural\)/i, ' (naturelle)');
+    return n + (/BE/i.test(v.lang) ? ' – Belgique' : (/CA/i.test(v.lang) ? ' – Canada' : (/CH/i.test(v.lang) ? ' – Suisse' : '')));
+  }
+  function voiceOptions() { return frVoices().map(function (v) { return '<option value="' + esc(v.name) + '"' + (VOICE && v.name === VOICE.name ? ' selected' : '') + '>' + esc(niceVoice(v)) + '</option>'; }).join(''); }
+  function voiceSel() { return frVoices().length > 1 ? '<label class="voice-sel"><span class="sr">Voix de lecture</span><select id="voice-sel" title="Voix de lecture">' + voiceOptions() + '</select></label>' : ''; }
   function pickVoice() {
-    if (!TTS) return; var v = TTS.getVoices() || [];
-    VOICE = v.filter(function (x) { return /^fr[-_]BE/i.test(x.lang); })[0] || v.filter(function (x) { return /^fr[-_]FR/i.test(x.lang); })[0] || v.filter(function (x) { return /^fr/i.test(x.lang); })[0] || null;
+    if (!TTS) return; var list = frVoices(), want = store('permis-voix');
+    VOICE = (want && list.filter(function (v) { return v.name === want; })[0]) || list[0] || null;
+    var sel = document.getElementById('voice-sel'); if (sel) sel.innerHTML = voiceOptions();
   }
   if (TTS) { pickVoice(); if (TTS.addEventListener) TTS.addEventListener('voiceschanged', pickVoice); else TTS.onvoiceschanged = pickVoice; }
+  function naturalVoice() { return !!(VOICE && vScore(VOICE) >= 10); }
   function audioOn() { if (!TTS) return false; var v = store('permis-audio'); return v === null ? true : !!v; }
-  function sayText(q, n) {
-    var t = (n ? 'Question ' + n + '. ' : '') + q.q + ' ? ' + q.a.map(function (x, i) { return 'Réponse ' + 'ABC'[i] + ' : ' + x + '.'; }).join(' ');
-    return t.replace(/[«»]/g, '').replace(/(\d)\s?km\/h/g, '$1 kilomètres heure').replace(/(\d)\s?mg\/l/g, '$1 milligramme par litre').replace(/(\d)\s?g\/l/g, '$1 gramme par litre')
+  function sayClean(t) {
+    return String(t).replace(/[«»]/g, '').replace(/(\d)\s?km\/h/g, '$1 kilomètres heure').replace(/(\d)\s?mg\/l/g, '$1 milligramme par litre').replace(/(\d)\s?g\/l/g, '$1 gramme par litre')
       .replace(/tr\/min/g, 'tours par minute').replace(/(\d+)\/(\d+)/g, '$1 sur $2').replace(/(\d)\s?h\b/g, '$1 heures').replace(/(\d)\s?cm\b/g, '$1 centimètres').replace(/(\d)\s?mm\b/g, '$1 millimètres')
-      .replace(/(\d)\s?m\b/g, '$1 mètres').replace(/(\d)\s?t\b/g, '$1 tonnes').replace(/(\d)\s?kg\b/g, '$1 kilos').replace(/\b1er\b/g, 'premier').replace(/\b(\d+)e\b/g, '$1ème').replace(/\bMMA\b/g, 'M M A').replace(/\s+/g, ' ');
+      .replace(/(\d)\s?m\b/g, '$1 mètres').replace(/(\d)\s?t\b/g, '$1 tonnes').replace(/(\d)\s?kg\b/g, '$1 kilos').replace(/\b1er\b/g, 'premier').replace(/\b(\d+)e\b/g, '$1ème').replace(/\bMMA\b/g, 'M M A').replace(/\s+/g, ' ').trim();
   }
-  function hush() { if (TTS) TTS.cancel(); }
-  function speak(q, n, done) {
-    var fired = false; function fin() { if (fired) return; fired = true; if (done) done(); }
-    if (!TTS) return fin();
-    TTS.cancel();
-    var u = new SpeechSynthesisUtterance(sayText(q, n));
-    u.lang = VOICE ? VOICE.lang : 'fr-BE'; if (VOICE) u.voice = VOICE; u.rate = 1;
-    u.onend = fin; u.onerror = fin;
-    TTS.speak(u);
-    setTimeout(fin, 30000);
+  /* La question puis chaque réponse, en phrases courtes (certaines voix coupent les longs textes) */
+  function sayParts(q, n) {
+    var parts = [sayClean((n ? 'Question ' + n + '. ' : '') + q.q + (q.a && q.a.length ? ' ?' : '.'))];
+    (q.a || []).forEach(function (x, i) { parts.push(sayClean('Réponse ' + 'ABC'[i] + ' : ' + x + '.')); });
+    return parts;
+  }
+  /* iPhone, iPad : la première lecture doit partir d'un geste ; on « débloque » la voix au premier toucher */
+  if (TTS) {
+    var unlockTTS = function () {
+      document.removeEventListener('pointerdown', unlockTTS, true); document.removeEventListener('keydown', unlockTTS, true);
+      try { if (!TTS.speaking) { var u0 = new SpeechSynthesisUtterance(' '); u0.volume = 0; TTS.speak(u0); } } catch (e) {}
+    };
+    document.addEventListener('pointerdown', unlockTTS, true); document.addEventListener('keydown', unlockTTS, true);
+  }
+  var UTT = [], speakSeq = 0;
+  function speakingUI(on) { $$('#listen, #audio-tg').forEach(function (b) { b.classList.toggle('is-speaking', !!on); }); var l = $('#listen span'); if (l) l.textContent = on ? 'Lecture…' : 'Écouter'; }
+  function audioHint() {
+    var foot = $('.qfoot'); if (!foot || $('.audio-hint')) return;
+    var p = document.createElement('p'); p.className = 'audio-hint'; p.setAttribute('role', 'status');
+    p.textContent = 'Pas de son ? Monte le volume de ton appareil (et coupe le mode silencieux), puis touche « Écouter ».';
+    foot.parentNode.insertBefore(p, foot);
+  }
+  function hush() { speakSeq++; if (TTS) TTS.cancel(); speakingUI(false); }
+  function speak(q, n, done, onState) {
+    var seq = ++speakSeq, fired = false, started = false, chk = 0, safety = 0;
+    function fin(ok) {
+      if (fired) return; fired = true; clearTimeout(chk); clearTimeout(safety);
+      if (seq === speakSeq) speakingUI(false);
+      if (!ok && seq === speakSeq) audioHint();
+      if (onState) onState(ok ? (started ? 'ok' : 'silent') : 'fail');
+      if (done) done();
+    }
+    if (!TTS) return fin(false);
+    if (!VOICE) pickVoice();
+    var parts = sayParts(q, n);
+    function go() {
+      if (seq !== speakSeq) return fin(true);
+      try { TTS.resume(); } catch (e) {}
+      UTT = parts.map(function (txt, i) {
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = VOICE ? VOICE.lang : 'fr-FR'; if (VOICE) u.voice = VOICE; u.rate = 1;
+        u.onstart = function () { if (!started) { started = true; if (seq === speakSeq) speakingUI(true); if (onState) onState('start'); } };
+        u.onerror = function (e) { var er = e && e.error; fin(er === 'interrupted' || er === 'canceled' ? true : started); };
+        if (i === parts.length - 1) u.onend = function () { fin(true); };
+        return u;
+      });
+      UTT.forEach(function (u) { TTS.speak(u); });
+      chk = setTimeout(function () { if (!started) fin(false); }, 2500);
+      safety = setTimeout(function () { fin(true); }, 45000);
+    }
+    if (TTS.speaking || TTS.pending) { TTS.cancel(); setTimeout(go, 90); } else go();
   }
   function audioBtn() { var on = audioOn(); return TTS ? '<button class="audio-tg' + (on ? ' on' : '') + '" id="audio-tg" type="button" aria-pressed="' + on + '" title="Lecture audio des questions">' + (on ? ICO.sound : ICO.mute) + '<span>' + (on ? 'Audio activé' : 'Audio coupé') + '</span></button>' : ''; }
   function wireAudio(q, n) {
     var tg = $('#audio-tg'), ls = $('#listen');
     if (tg) tg.onclick = function () { var on = !audioOn(); store('permis-audio', on); tg.outerHTML = audioBtn(); wireAudio(q, n); if (on) speak(q, n); else hush(); };
     if (ls) ls.onclick = function () { speak(q, n); };
+    var vs = $('#voice-sel'); if (vs) vs.onchange = function () { store('permis-voix', vs.value); pickVoice(); if (audioOn()) speak(q, n); };
   }
 
   /* =====================================================================
@@ -685,7 +746,7 @@
     document.body.classList.add('focus');
     function show() {
       var q = list[idx], answered = false;
-      view.innerHTML = '<div class="runner"><div class="run-head"><a class="back" href="' + back + '">← Retour</a><h1>' + esc(title) + '</h1><span class="count">' + (idx + 1) + ' / ' + list.length + '</span>' + audioBtn() + '</div><div class="bar"><i style="width:' + pct(idx, list.length) + '%"></i></div>' +
+      view.innerHTML = '<div class="runner"><div class="run-head"><a class="back" href="' + back + '">← Retour</a><h1>' + esc(title) + '</h1><span class="count">' + (idx + 1) + ' / ' + list.length + '</span>' + audioBtn() + voiceSel() + '</div><div class="bar"><i style="width:' + pct(idx, list.length) + '%"></i></div>' +
         qHTML(q, { showGrave: true, listen: true, foot: '<span class="muted hint">Touches A, B, C</span><button class="btn btn-primary" id="next" type="button" hidden>' + (idx + 1 < list.length ? 'Question suivante' : 'Voir le résultat') + '</button>' }) + '</div>';
       window.scrollTo(0, 0); fit();
       wireAudio(q, idx + 1); if (audioOn()) speak(q, idx + 1);
@@ -764,7 +825,7 @@
     h += '<div class="info">Une seule réponse par question, sans retour en arrière. Choisis ta réponse puis valide (touches A, B, C puis Entrée). Si le temps est écoulé, la réponse choisie est validée ; sans réponse, la question compte comme une erreur. Les fautes graves ne sont pas signalées pendant l’examen.</div>';
     h += '<label class="toggle" for="timed"><input type="checkbox" id="timed"' + (timed ? ' checked' : '') + '> Chronomètre de ' + QTIME + ' secondes par question (comme à l’examen)</label>';
     h += '<label class="toggle" for="early"><input type="checkbox" id="early"' + (early ? ' checked' : '') + '> Arrêter dès que 41/50 n’est plus possible</label>';
-    h += TTS ? '<label class="toggle" for="audio"><input type="checkbox" id="audio"' + (audioOn() ? ' checked' : '') + '> Lecture audio des questions et des réponses (avec la lecture, le chronomètre démarre quand la question a été lue)</label>' : '<p class="muted small">La lecture audio n’est pas disponible dans ce navigateur.</p>';
+    h += TTS ? '<label class="toggle" for="audio"><input type="checkbox" id="audio"' + (audioOn() ? ' checked' : '') + '> Lecture audio des questions et des réponses (avec la lecture, le chronomètre démarre quand la question a été lue)</label><p class="audio-test">' + voiceSel() + '<button class="btn btn-ghost" id="test-audio" type="button">' + ICO.sound + ' Tester la voix</button> <span id="test-audio-msg" role="status"></span></p>' + (naturalVoice() ? '' : '<p class="muted small">Pour une voix plus naturelle, ouvre le site avec Microsoft Edge (voix « naturelles », dont des voix belges) ou Google Chrome.</p>') : '<p class="muted small">La lecture audio n’est pas disponible dans ce navigateur.</p>';
     h += '<div class="actions"><button class="btn btn-red btn-lg" id="start" type="button">Commencer l’examen</button></div>';
     if (st.exams.length) {
       h += '<h2>Tes derniers examens</h2><div class="tbl-wrap"><table class="tbl"><tr><th>Date</th><th>Score</th><th>Fautes graves</th><th>Résultat</th></tr>';
@@ -775,6 +836,15 @@
     $('#timed').onchange = function () { store('permis-reussi-chrono', this.checked); };
     $('#early').onchange = function () { store('permis-reussi-arret', this.checked); };
     $('#start').onclick = function () { if ($('#audio')) store('permis-audio', $('#audio').checked); runExam($('#timed').checked, $('#early').checked); };
+    if ($('#voice-sel')) $('#voice-sel').onchange = function () { store('permis-voix', this.value); pickVoice(); $('#test-audio').click(); };
+    if ($('#test-audio')) $('#test-audio').onclick = function () {
+      var m = $('#test-audio-msg'); m.textContent = 'Lecture en cours…';
+      speak({ q: 'Bonjour. Voici la voix qui lira les questions pendant tes exercices et tes examens blancs', a: [] }, 0, null, function (st) {
+        if (st === 'start') m.textContent = 'Une voix lit en ce moment. Si tu n’entends rien, monte le volume de ton appareil.';
+        else if (st === 'fail') m.textContent = 'Le son ne démarre pas dans ce navigateur. Essaie avec Chrome, Edge ou Safari à jour.';
+        else if (st === 'ok') m.textContent = 'Test terminé : la voix a bien lu la phrase.';
+      });
+    };
   }
   function runExam(timed, early) {
     var list = buildExam(), answers = [], idx = 0, pen = 0, graves = 0, lostAt = 0, t0 = Date.now();
@@ -782,7 +852,7 @@
     function show() {
       clearInterval(timerId);
       var q = list[idx], sel = null, left = QTIME;
-      view.innerHTML = '<div class="exam"><div class="ehead"><span class="num">Question <b>' + (idx + 1) + '</b>/' + NQ + '</span>' + audioBtn() + (timed ? '<div class="timer" id="timer" role="progressbar" aria-label="Temps restant" aria-valuemin="0" aria-valuemax="' + QTIME + '" aria-valuenow="' + QTIME + '"><i style="width:100%"></i></div><span class="tleft" id="tleft">' + QTIME + ' s</span>' : '<div class="timer static"><i style="width:' + pct(idx, NQ) + '%"></i></div>') + '<button class="btn btn-quit" id="quit" type="button">Arrêter</button></div>' +
+      view.innerHTML = '<div class="exam"><div class="ehead"><span class="num">Question <b>' + (idx + 1) + '</b>/' + NQ + '</span>' + audioBtn() + voiceSel() + (timed ? '<div class="timer" id="timer" role="progressbar" aria-label="Temps restant" aria-valuemin="0" aria-valuemax="' + QTIME + '" aria-valuenow="' + QTIME + '"><i style="width:100%"></i></div><span class="tleft" id="tleft">' + QTIME + ' s</span>' : '<div class="timer static"><i style="width:' + pct(idx, NQ) + '%"></i></div>') + '<button class="btn btn-quit" id="quit" type="button">Arrêter</button></div>' +
         qHTML(q, { listen: true, foot: '<span class="muted hint">Touches A, B, C · Entrée pour valider</span><button class="btn btn-primary" id="validate" type="button" disabled>Valider</button>' }) + '</div>';
       window.scrollTo(0, 0); fit();
       function choose(i) { sel = i; $$('.ans').forEach(function (b) { b.classList.toggle('sel', +b.getAttribute('data-i') === i); }); $('#validate').disabled = false; }

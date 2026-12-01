@@ -408,3 +408,13 @@ img.sign { object-fit: contain; height: auto; max-width: 100%; }
 .qimg .listen { z-index: 2; }
 .qimg .listen:hover { background: #fff; }
 @media (max-width: 520px) { .audio-tg span { display: none; } .audio-tg { padding: 6px 9px; } }
+.listen.is-speaking, .audio-tg.is-speaking { border-color: var(--blue); color: var(--blue); }
+@media (prefers-reduced-motion: no-preference) { .listen.is-speaking svg, .audio-tg.is-speaking svg { animation: fx-pulse 1s ease-in-out infinite; } }
+@keyframes fx-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.audio-hint { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--amber-soft); border: 1px solid var(--amber); font-size: .9rem; }
+.audio-test { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 14px; }
+.audio-test .btn svg { width: 18px; height: 18px; vertical-align: -3px; }
+#test-audio-msg { font-size: .92rem; color: var(--ink-2); }
+.voice-sel select { font: 600 .85rem var(--f-body); padding: 5px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); max-width: 15rem; }
+.exam .ehead .voice-sel select { max-width: 12rem; }
+@media (max-width: 520px) { .runner .voice-sel, .exam .ehead .voice-sel { display: none; } }
