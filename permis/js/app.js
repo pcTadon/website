@@ -491,7 +491,7 @@
     if (digits.length < 8 || digits.length > 15 || !/^\+?[0-9][0-9 .\/()-]{6,22}$/.test(tel)) { formMsg(f, 'Entre un numéro de téléphone valide, par exemple 0470 12 34 56.', 'err'); return null; }
     return { gender: g.value, phone: tel, job: job ? job.slice(0, 80) : null };
   }
-  function needsFiche() { return !!(S.user && S.student && (!S.student.gender || !S.student.phone)); }
+  function needsFiche() { return !!(S.user && S.student && !(S.profile && S.profile.is_admin) && (!S.student.gender || !S.student.phone)); }
   function saveFiche(fi) {
     var upd = Object.assign({ updated_at: new Date().toISOString() }, fi);
     var q = S.student && S.student.user_id ? sb.from('permis_students').update(upd).eq('user_id', S.user.id) : sb.from('permis_students').insert(Object.assign({ region: (S.student && S.student.region) || 'wallonie' }, fi));
