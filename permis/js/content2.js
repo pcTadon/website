@@ -68,7 +68,7 @@ window.COURSE.push(
   quiz: [
     { q: 'Arrêté dans un embouteillage, je peux écrire un message sur mon GSM tenu en main', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'gsm' }, e: 'Seulement à l\'arrêt réglementaire ou en stationnement, pas dans la circulation.' },
     { q: 'L\'utilisation d\'un kit mains libres en conduisant est', a: ['Interdite', 'Autorisée mais déconseillée', 'Obligatoire'], c: 1, img: { photo: 'gsm' }, e: 'Autorisée, mais elle diminue ton attention.' },
-    { q: 'Rouler anormalement lentement sans raison', a: ['Est une infraction', 'Est toujours permis'], c: 0, img: { photo: 'embouteillage' }, e: 'Tu gênes la circulation : c\'est une infraction.' },
+    { q: 'Rouler anormalement lentement sans raison', a: ['Est une infraction', 'Est toujours permis'], c: 0, img: { photo: 'embouteillage2' }, e: 'Tu gênes la circulation : c\'est une infraction.' },
     { q: 'Des cavaliers arrivent de ma droite à un carrefour sans signalisation', a: ['Je leur cède le passage', 'Ils doivent me laisser passer'], c: 0, img: { photo: 'prioDroite' }, e: 'Les cavaliers sont des conducteurs et ont la priorité de droite comme les autres.' }
   ]
 },
@@ -173,10 +173,10 @@ window.COURSE.push(
   quiz: [
     { q: 'Brouillard : la visibilité est de 70 m. Le feu de brouillard arrière est', a: ['Interdit', 'Autorisé', 'Obligatoire'], c: 2, img: { photo: 'antibrouillardArriere' }, e: 'Visibilité inférieure à 100 m par brouillard : obligatoire.' },
     { q: 'Je suis une voiture à 40 m la nuit, hors agglomération. J\'utilise', a: ['Les feux de route', 'Les feux de croisement'], c: 1, img: { photo: 'antibrouillardAvant' }, e: 'Feux de route interdits à moins de 50 m derrière un véhicule.' },
-    { q: 'Je croise un piéton la nuit avec mes feux de route', a: ['Je les garde', 'Je passe en feux de croisement'], c: 1, img: { photo: 'antibrouillardAvant' }, e: 'On éteint les feux de route en croisant n\'importe quel usager.' },
+    { q: 'Je croise un piéton la nuit avec mes feux de route', a: ['Je les garde', 'Je passe en feux de croisement'], c: 1, img: { photo: 'routeCampagne' }, e: 'On éteint les feux de route en croisant n\'importe quel usager.' },
     { q: 'Je peux klaxonner pour faire démarrer le conducteur qui tarde au feu vert', a: ['Oui', 'Non'], c: 1, img: { photo: 'feuVert' }, e: 'Le klaxon sert à éviter un accident (ou à prévenir d\'un dépassement hors agglomération).' },
     { q: 'Les feux de brouillard avant sont', a: ['Obligatoires par brouillard', 'Facultatifs', 'Interdits'], c: 1, img: { photo: 'antibrouillardArriere' }, e: 'Ils ne sont jamais obligatoires.' },
-    { q: 'Je peux allumer mes feux de détresse pour m\'arrêter en double file « juste une minute »', a: ['Oui', 'Non'], c: 1, img: { photo: 'triangle' }, e: 'Les feux de détresse ne rendent pas un arrêt interdit autorisé.' }
+    { q: 'Je peux allumer mes feux de détresse pour m\'arrêter en double file « juste une minute »', a: ['Oui', 'Non'], c: 1, img: { photo: 'embouteillage' }, e: 'Les feux de détresse ne rendent pas un arrêt interdit autorisé.' }
   ]
 },
 {
@@ -219,7 +219,7 @@ window.COURSE.push(
     { q: 'En Wallonie, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 1, g: true, img: { signs: ['C43:90'] }, e: '90 km/h.' },
     { q: 'Je roule à 127 km/h sur autoroute. Je risque un retrait immédiat du permis', a: ['Oui', 'Non'], c: 1, img: { signs: ['C43:120'] }, e: 'Sur autoroute, retrait immédiat au-delà de 30 km/h de trop (donc plus de 150 km/h).' },
     { q: 'Je roule à 72 km/h en agglomération (limite 50). Je risque un retrait immédiat', a: ['Oui', 'Non'], c: 0, img: { photo: 'radar' }, e: 'En agglomération, retrait immédiat au-delà de 20 km/h de trop.' },
-    { q: 'Avec mon permis depuis moins de 2 ans, je suis limité à 110 km/h sur autoroute', a: ['Vrai', 'Faux'], c: 1, img: { signs: ['C43:120'] }, e: 'Il n\'existe pas de limite spéciale pour les jeunes conducteurs en Belgique.' },
+    { q: 'Avec mon permis depuis moins de 2 ans, je suis limité à 110 km/h sur autoroute', a: ['Vrai', 'Faux'], c: 1, img: { photo: 'radar2' }, e: 'Il n\'existe pas de limite spéciale pour les jeunes conducteurs en Belgique.' },
     { q: 'Ce panneau est valable', a: ['Jusqu\'au prochain carrefour', 'Pendant 1 km', 'Jusqu\'à un panneau de fin'], c: 0, img: { signs: ['C43:70'] }, e: 'Un panneau d\'interdiction vaut jusqu\'au prochain carrefour.' },
     { q: 'Le remorquage avec une corde se fait à', a: ['25 km/h maximum', '50 km/h maximum'], c: 0, g: true, img: { photo: 'camion' }, e: '25 km/h maximum.' }
   ]
@@ -262,8 +262,8 @@ window.COURSE.push(
     { q: 'À 50 km/h, en une seconde, je parcours environ', a: ['5 m', '10 m', '15 m'], c: 2, img: { signs: ['C43:50'] }, e: '(50 ÷ 10) × 3 = 15 m.' },
     { q: 'Le temps de réaction, c\'est le temps entre', a: ['Voir le danger et commencer à freiner', 'Commencer à freiner et l\'arrêt', 'Voir le danger et l\'arrêt'], c: 0, img: { photo: 'hero' }, e: 'Réaction : je vois → je freine.' },
     { q: 'À 90 km/h sur route sèche, ma distance de sécurité est d\'environ', a: ['25 m', '45 m', '90 m'], c: 1, img: { signs: ['C43:90'] }, e: 'Moitié de la vitesse : 45 m (environ 2 secondes).' },
-    { q: 'Si je roule deux fois plus vite, ma distance de freinage est', a: ['2 fois plus longue', '4 fois plus longue', 'La même'], c: 1, img: { photo: 'autorouteBandes' }, e: 'Elle augmente avec le carré de la vitesse.' },
-    { q: 'Quelle distance est la plus longue ?', a: ['La distance de freinage', 'La distance d\'arrêt'], c: 1, img: { photo: 'embouteillage' }, e: 'Distance d\'arrêt = réaction + freinage.' }
+    { q: 'Si je roule deux fois plus vite, ma distance de freinage est', a: ['2 fois plus longue', '4 fois plus longue', 'La même'], c: 1, img: { photo: 'ring2' }, e: 'Elle augmente avec le carré de la vitesse.' },
+    { q: 'Quelle distance est la plus longue ?', a: ['La distance de freinage', 'La distance d\'arrêt'], c: 1, img: { photo: 'autorouteNuit' }, e: 'Distance d\'arrêt = réaction + freinage.' }
   ]
 }
 );

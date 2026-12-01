@@ -11,7 +11,8 @@
     'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr',
     'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.fr',
     'CC BY-SA 2.5': 'https://creativecommons.org/licenses/by-sa/2.5/deed.fr',
-    'Licence Art Libre': 'https://artlibre.org/licence/lal/'
+    'Licence Art Libre': 'https://artlibre.org/licence/lal/',
+    'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/deed.fr'
   };
   /* clé : [chemin Commons, largeur, hauteur, auteur, licence, description] */
   var P = {
@@ -59,7 +60,21 @@
     zonePietonne: ['6/60/Charleroi_rue_Dampremy.jpg', 5184, 3456, 'Andrzej Otrębski', 'CC BY-SA 4.0', 'Zone piétonne rue de Dampremy à Charleroi'],
     rueCyclable: ['a/a6/Reinpadstraat_in_Genk.jpg', 1254, 732, 'Ifs58', 'CC BY-SA 4.0', 'Rue cyclable à Genk'],
     police: ['f/f0/Police_car_in_Antwerp.jpg', 2156, 1204, 'bert76', 'CC BY-SA 3.0', 'Voiture de police à Anvers'],
-    moto: ['f/f0/Yellow_Yamaha_MT-07_(side-view).jpg', 1808, 1431, 'Trougnouf', 'CC BY 4.0', 'Moto']
+    moto: ['f/f0/Yellow_Yamaha_MT-07_(side-view).jpg', 1808, 1431, 'Trougnouf', 'CC BY 4.0', 'Moto'],
+    extincteur: ['3/32/Fire_extinguisher_2.jpg', 1936, 2592, 'connortk', 'CC BY-SA 3.0', 'Extincteur'],
+    pompiers: ['2/28/20120629_liege04.JPG', 3872, 2592, 'Jean Housen', 'CC BY-SA 3.0', 'Véhicules de pompiers en intervention à Liège'],
+    policeVan: ['0/0d/PolicecarKENO.jpg', 2754, 1959, 'JEVS97', 'CC BY-SA 4.0', 'Camionnette de police'],
+    policeMinibus: ['e/ef/Politieauto_in_Oostende.JPG', 2288, 1712, 'Vitaly Volkov', 'CC BY 2.5', 'Véhicule de police à Ostende'],
+    ring: ['f/f1/A3-Ring-StevensWoluwe.jpg', 1601, 1201, 'Vascer', 'CC BY-SA 3.0', 'Le ring de Bruxelles à Woluwe'],
+    ring2: ['9/99/E40E19BruxellesSign.jpg', 1394, 1046, 'MPD01605', 'CC BY-SA 3.0', 'Panneaux de direction sur l’autoroute près de Bruxelles'],
+    autorouteNuit: ['9/9f/R0_from_Vlasmarktdreef_(DSC_2354).jpg', 5862, 3943, 'Trougnouf (Benoit Brummer)', 'CC BY 4.0', 'Le ring de Bruxelles (R0) à la tombée de la nuit'],
+    carrefour2: ['1/1e/Ichtegem_-_De_Reiger_1.jpg', 2304, 1728, 'LimoWreck', 'CC BY 2.5', 'Carrefour avec passage pour piétons à Ichtegem'],
+    carrefour3: ['0/09/Leuven_002.jpg', 1600, 1200, 'Michiel1972', 'CC BY-SA 4.0', 'Carrefour à Louvain'],
+    routeCampagne: ['3/31/20130511_palenge09.JPG', 3872, 2592, 'Jean Housen', 'CC BY-SA 3.0', 'Route de campagne à Palenge'],
+    carrefourRural: ['f/fa/20151103_nandrin29.jpg', 3872, 2592, 'Jean Housen', 'CC BY-SA 4.0', 'Carrefour sur une route de campagne à Nandrin'],
+    rueStationnement: ['0/0c/Rue_Paul_Lancsweert.jpg', 3024, 4032, 'Mgaet', 'CC BY-SA 4.0', 'Rue avec des voitures stationnées'],
+    radar2: ['b/bf/Speedcam_exiting_Martelange.jpg', 4000, 2580, 'Hejnjahns', 'CC BY-SA 4.0', 'Radar de vitesse à la sortie de Martelange'],
+    embouteillage2: ['5/53/Woerden-Maubeuge_-_panoramio.jpg', 2048, 1536, 'Edo de Roo', 'CC BY 3.0', 'Embouteillage sur l’autoroute']
   };
   var STEPS = [330, 500, 960, 1280, 1920];
   function enc(s) { return encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }); }
