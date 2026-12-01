@@ -344,7 +344,7 @@
   /* Panneau principal + panneau(x) additionnel(s) en dessous */
   function stack(codes, size) {
     size = size || 80;
-    return '<div class="sign-stack">' + codes.map(function (c) { return render(c, /^M/.test(c) ? size : size); }).join('') + '</div>';
+    return '<div class="sign-stack">' + codes.map(function (c) { return render(c, /^M/.test(c) ? Math.round(size * 0.75) : size); }).join('') + '</div>';
   }
   function has(code) { return !!fileOf(code); }
   window.SIGNS = { render: render, svg: render, stack: stack, url: url, commons: commons, info: info, has: has, fail: fail, catalogue: S, files: F };
