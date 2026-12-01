@@ -254,11 +254,12 @@
   var S = { ready: false, user: null, profile: null, student: null, lessons: {}, results: [], recovery: false, after: null, loadedFor: null, contentLoaded: false };
   window.PERMIS_STATE = S;
 
+  var SITE = 'permis'; // inscriptions séparées par site (table site_members)
   function errText(e) {
     var m = (e && (e.message || e.error_description || e.msg)) || String(e || '');
     if (/banned/i.test(m)) return 'Ce compte a été bloqué par le gestionnaire du site. Si tu penses que c’est une erreur, écris-lui via la page contact.';
     if (/Invalid login credentials/i.test(m)) return 'E-mail ou mot de passe incorrect.';
-    if (/already registered|already been registered|User already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse. Connecte-toi, ou utilise « Mot de passe oublié ».';
+    if (/already registered|already been registered|User already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse, ici ou sur un autre site COLIN H-TECH. Connecte-toi avec ton mot de passe : si tu n’es pas encore inscrit au Permis Réussi, il te sera proposé de t’inscrire.';
     if (/Email not confirmed/i.test(m)) return 'Confirme d’abord ton adresse e-mail grâce au lien reçu.';
     if (/Password should be at least|weak password|Password is known/i.test(m)) return 'Choisis un mot de passe plus solide (au moins 8 caractères, avec des lettres et des chiffres).';
     if (/rate limit|only request this after|too many/i.test(m)) return 'Trop de tentatives. Patiente une minute avant de réessayer.';
@@ -283,6 +284,21 @@
   function loadUserData() {
     var uid = S.user.id;
     S.loadedFor = uid;
+    if (!sb) return Promise.resolve();
+    return sb.rpc('site_ping', { p_site: SITE, p_away: false }).then(function (r) {
+      var st = r && !r.error ? r.data : 'ok';
+      if (st === 'banned' || st === 'gone') { S.member = false; kicked(st); return; }
+      S.member = st !== 'none';
+      if (S.member) return loadMemberData(uid);
+      // Compte d'un autre site COLIN H-TECH : la page d'inscription au Permis Réussi s'affichera
+      S.student = null; S.lessons = {}; S.results = [];
+      return sb.from('profiles').select('id, display_name, is_admin').eq('id', uid).maybeSingle().then(function (x) {
+        var meta = S.user.user_metadata || {};
+        S.profile = x.data || { id: uid, display_name: meta.display_name || (S.user.email || '').split('@')[0], is_admin: false };
+      });
+    }, function () { S.member = true; return loadMemberData(uid); });
+  }
+  function loadMemberData(uid) {
     return flushQueue().then(function () {
       return Promise.all([
         sb.from('profiles').select('id, display_name, is_admin').eq('id', uid).maybeSingle(),
@@ -341,21 +357,26 @@
   var pingTimer = 0;
   function ping() {
     if (!sb || !S.user) return;
-    sb.rpc('permis_ping', { p_away: false }).then(function (r) { if (r && !r.error && (r.data === 'banned' || r.data === 'gone')) kicked(r.data); }, function () { });
+    sb.rpc('site_ping', { p_site: SITE, p_away: false }).then(function (r) {
+      if (!r || r.error) return;
+      if (r.data === 'banned' || r.data === 'gone') kicked(r.data); else if (r.data === 'none') kicked('removed');
+    }, function () { });
   }
   function pingAway() {
     if (!S.user || !S.token || !CFG.supabase || !window.fetch) return;
     try {
-      fetch(CFG.supabase.url + '/rest/v1/rpc/permis_ping', { method: 'POST', keepalive: true, headers: { apikey: CFG.supabase.key, Authorization: 'Bearer ' + S.token, 'Content-Type': 'application/json' }, body: '{"p_away":true}' }).catch(function () { });
+      fetch(CFG.supabase.url + '/rest/v1/rpc/site_ping', { method: 'POST', keepalive: true, headers: { apikey: CFG.supabase.key, Authorization: 'Bearer ' + S.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_site: SITE, p_away: true }) }).catch(function () { });
     } catch (e) { }
   }
-  function startPresence() { clearInterval(pingTimer); pingTimer = 0; if (!S.user || !sb) return; ping(); pingTimer = setInterval(function () { if (!document.hidden) ping(); }, 60000); }
+  function startPresence() { clearInterval(pingTimer); pingTimer = 0; if (!S.user || !sb || S.member === false) return; ping(); pingTimer = setInterval(function () { if (!document.hidden) ping(); }, 60000); }
   function stopPresence() { clearInterval(pingTimer); pingTimer = 0; }
   document.addEventListener('visibilitychange', function () { if (!S.user || !pingTimer) return; if (document.hidden) pingAway(); else ping(); });
   window.addEventListener('pagehide', function () { if (S.user && pingTimer) pingAway(); });
   function kicked(kind) {
     stopPresence();
-    S.kick = kind === 'banned' ? 'Ton compte a été bloqué par le gestionnaire du site. Si tu penses que c’est une erreur, écris-lui via la page contact.' : 'Ton compte a été supprimé. Tu peux en recréer un quand tu veux, en repartant de zéro.';
+    S.kick = kind === 'banned' ? 'Ton accès au Permis Réussi a été bloqué par le gestionnaire du site. Si tu penses que c’est une erreur, écris-lui via la page contact.'
+      : kind === 'removed' ? 'Ton inscription au Permis Réussi a été supprimée. Tu peux te réinscrire quand tu veux, en repartant de zéro.'
+      : 'Ton compte a été supprimé. Tu peux en recréer un quand tu veux, en repartant de zéro.';
     sb.auth.signOut({ scope: 'local' });
   }
 
@@ -408,7 +429,7 @@
   document.addEventListener('click', function (e) { var d = $('.acct-menu[open]'); if (d && (!d.contains(e.target) || e.target.closest('a,button[data-logout]'))) d.removeAttribute('open'); });
   function logout() {
     if (!sb) return;
-    sb.auth.signOut().then(function () { toast('Tu es déconnecté. À bientôt !'); });
+    sb.auth.signOut({ scope: 'local' }).then(function () { toast('Tu es déconnecté. À bientôt !'); });
   }
 
   /* =====================================================================
@@ -509,6 +530,40 @@
       saveFiche(fi).then(function (err) { busy(f, false); if (err) return formMsg(f, errText(err), 'err'); toast('Fiche enregistrée. Merci !'); go(target || 'tableau-de-bord'); });
     };
   }
+  /* Inscription au Permis Réussi avec un compte créé sur un autre site COLIN H-TECH */
+  function joinView(target) {
+    var minD = todayISO();
+    var body = '<form class="form" id="f-join" novalidate>' +
+      '<p>Tu es connecté avec <b>' + esc(S.user.email || '') + '</b>, un compte créé sur un autre site COLIN H-TECH. Ton inscription au Permis Réussi est séparée : complète-la pour commencer.</p>' +
+      ficheFields('jn', {}) +
+      '<div class="fld-row"><label class="fld" for="jn-region"><span>Région de l’examen</span><select id="jn-region"><option value="wallonie">Wallonie</option><option value="bruxelles">Bruxelles</option><option value="flandre">Flandre</option></select></label>' +
+      '<label class="fld" for="jn-date"><span>Date d’examen visée <em>(facultatif)</em></span><input id="jn-date" type="date" min="' + minD + '"></label></div>' +
+      '<label class="check" for="jn-ok"><input id="jn-ok" type="checkbox" required> <span>J’accepte les <a href="#conditions" target="_blank">conditions d’utilisation</a> et la <a href="#confidentialite" target="_blank">politique de confidentialité</a>.</span></label>' +
+      '<p class="form-msg" aria-live="polite"></p><button class="btn btn-yellow btn-block" type="submit">M’inscrire au Permis Réussi</button>' +
+      '<p class="alt">Ce n’est pas ton compte ? <a href="#accueil" id="jn-out">Se déconnecter</a></p></form>';
+    view.innerHTML = authShell('Inscription au Permis Réussi', 'Gratuit pendant la phase de démonstration.', body, ASIDE);
+    var f = $('#f-join');
+    $('#jn-out').onclick = function (e) { e.preventDefault(); sb.auth.signOut({ scope: 'local' }); };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var fi = readFiche('jn', f); if (!fi) return;
+      var region = $('#jn-region').value, date = $('#jn-date').value;
+      if (date && date < minD) return formMsg(f, 'La date d’examen doit être dans le futur.', 'err');
+      if (!$('#jn-ok').checked) return formMsg(f, 'Accepte les conditions pour t’inscrire.', 'err');
+      busy(f, true, 'Inscription…');
+      store('permis-reussi-inscription', { region: region, goal_date: date || null, gender: fi.gender, phone: fi.phone, job: fi.job });
+      sb.rpc('site_join', { p_site: SITE }).then(function (r) {
+        if (r.error) { busy(f, false); return formMsg(f, errText(r.error), 'err'); }
+        if (r.data === 'banned') { busy(f, false); kicked('banned'); return; }
+        loadUserData().then(function () {
+          busy(f, false);
+          if (!S.member) return formMsg(f, 'L’inscription n’a pas pu être enregistrée. Réessaie dans un instant.', 'err');
+          renderHeader(); startPresence(); toast('Bienvenue sur Le Permis Réussi !');
+          go(target && !GUEST_ONLY[target] && !PUBLIC[target] ? target : 'tableau-de-bord');
+        });
+      }, function (err) { busy(f, false); formMsg(f, errText(err), 'err'); });
+    };
+  }
   function signupView() {
     var minD = todayISO();
     var body = '<form class="form" id="f-signup" novalidate>' +
@@ -537,7 +592,7 @@
       formMsg(f, ''); busy(f, true, 'Création du compte…');
       store('permis-reussi-inscription', { region: region, goal_date: date || null, gender: fi.gender, phone: fi.phone, job: fi.job });
       S.after = 'tableau-de-bord';
-      sb.auth.signUp({ email: mail, password: pw, options: { data: { display_name: name, gender: fi.gender, phone: fi.phone, job: fi.job || '' }, emailRedirectTo: CFG.siteUrl } }).then(function (r) {
+      sb.auth.signUp({ email: mail, password: pw, options: { data: { display_name: name, gender: fi.gender, phone: fi.phone, job: fi.job || '', site: SITE }, emailRedirectTo: CFG.siteUrl } }).then(function (r) {
         busy(f, false);
         if (r.error) return formMsg(f, errText(r.error), 'err');
         if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return formMsg(f, errText({ message: 'already registered' }), 'err');
@@ -1136,8 +1191,8 @@
   var ADM = { filter: 'tous', q: '', sel: {}, rows: [], info: {}, log: [], timer: 0, skew: 0, loaded: false };
   var DAY = 86400000, IDLE_DAYS = 30;
   var FILTERS = [['tous', 'Tous'], ['enligne', 'En ligne'], ['actifs', 'Actifs (7 j)'], ['inactifs', 'Inactifs + 30 j'], ['bloques', 'Bloqués'], ['fiche', 'Fiche incomplète']];
-  var EMPTY = { tous: 'Aucun compte pour l’instant. Partage le lien du site : ' + esc(CFG.siteUrl || ''), enligne: 'Personne n’est en ligne en ce moment.', actifs: 'Personne n’a utilisé le site ces 7 derniers jours.', inactifs: 'Aucun compte inactif depuis plus de 30 jours.', bloques: 'Aucun compte bloqué.', fiche: 'Toutes les fiches sont complètes.' };
-  var LOG_LBL = { bloquer: 'Compte bloqué', debloquer: 'Compte débloqué', supprimer: 'Compte supprimé', modifier: 'Fiche modifiée' };
+  var EMPTY = { tous: 'Aucun inscrit pour l’instant. Partage le lien du site : ' + esc(CFG.siteUrl || ''), enligne: 'Personne n’est en ligne en ce moment.', actifs: 'Personne n’a utilisé le site ces 7 derniers jours.', inactifs: 'Aucun compte inactif depuis plus de 30 jours.', bloques: 'Aucun compte bloqué.', fiche: 'Toutes les fiches sont complètes.' };
+  var LOG_LBL = { bloquer: 'Accès bloqué', debloquer: 'Accès rétabli', supprimer: 'Inscription supprimée', modifier: 'Fiche modifiée' };
   function admNow() { return Date.now() + ADM.skew; }
   function idleDays(x) { return Math.max(0, Math.floor((admNow() - new Date(x.last_active).getTime()) / DAY)); }
   function isIdle(x) { return !x.is_admin && idleDays(x) >= IDLE_DAYS; }
@@ -1174,7 +1229,7 @@
 
   function gestionnaire() {
     if (!S.profile || !S.profile.is_admin) return notFound();
-    view.innerHTML = pageHead('Gestionnaire du site', 'Tous les comptes, qui est en ligne, et toutes les actions sur les comptes.', 'F5') +
+    view.innerHTML = pageHead('Gestionnaire du site', 'Les inscrits du Permis Réussi, qui est en ligne, et toutes les actions sur leurs inscriptions.', 'F5') +
       '<div class="tiles adm-tiles" id="adm-tiles"></div>' +
       '<div class="adm-bar"><label class="search adm-search"><span class="sr-only">Rechercher un compte</span><input id="adm-q" type="search" autocomplete="off" placeholder="Rechercher : nom, e-mail, téléphone, métier" value="' + esc(ADM.q) + '"></label>' +
       '<div class="adm-tools"><span class="muted small" id="adm-sync" aria-live="polite"></span><button type="button" class="btn btn-ghost btn-sm" id="adm-refresh">Actualiser</button><button type="button" class="btn btn-ghost btn-sm" id="adm-csv">Exporter (CSV)</button></div></div>' +
@@ -1182,7 +1237,7 @@
       '<div class="adm-bulk" id="adm-bulk" hidden></div>' +
       '<div class="adm-list" id="adm-list"><p class="muted">Chargement des comptes…</p></div>' +
       '<div class="acc-grid adm-foot"><section class="panel" id="adm-mailbox"></section><section class="panel"><h2>Journal des actions</h2><div id="adm-log"><p class="muted small">Chargement…</p></div></section></div>' +
-      '<p class="muted small adm-more">Les messages du salon se modèrent directement dans <a href="#salon">le salon</a>. Les avis clients, le forum et les signalements du site principal se gèrent dans <a href="' + esc((CFG.mainSite || '../') + 'admin.html') + '">l’administration COLIN H-TECH</a>.</p>' +
+      '<p class="muted small adm-more">Chaque site a ses propres inscrits : bloquer ou supprimer quelqu’un ici ne touche pas son inscription sur COLIN H-TECH. Les membres de COLIN H-TECH, les avis et le forum se gèrent dans <a href="' + esc((CFG.mainSite || '../') + 'admin.html') + '">l’administration COLIN H-TECH</a>. Les messages du salon se modèrent directement dans <a href="#salon">le salon</a>.</p>' +
       '<dialog class="adm-dlg" id="adm-dlg" aria-labelledby="adm-dlg-title"></dialog>';
     var qi = $('#adm-q'), tq = 0;
     qi.oninput = function () { clearTimeout(tq); tq = setTimeout(function () { ADM.q = qi.value.trim(); admDraw(); }, 120); };
@@ -1210,8 +1265,8 @@
     var sync = $('#adm-sync'); if (manual && sync) sync.textContent = 'Actualisation…';
     return Promise.all([
       sb.rpc('permis_admin_students'),
-      sb.rpc('permis_admin_info'),
-      sb.from('permis_admin_log').select('at, action, target_email, target_name, details').order('at', { ascending: false }).limit(25)
+      sb.rpc('site_admin_info', { p_site: SITE }),
+      sb.from('site_admin_log').select('at, action, target_email, target_name, details').eq('site', SITE).order('at', { ascending: false }).limit(25)
     ]).then(function (r) {
       if (!$('#adm-list')) return;
       if (r[0].error) {
@@ -1237,7 +1292,7 @@
     var rows = ADM.rows, cnt = {}, ex = 0, pass = 0;
     FILTERS.forEach(function (f) { cnt[f[0]] = rows.filter(function (x) { return admMatch(x, f[0]); }).length; });
     rows.forEach(function (x) { ex += x.exams; pass += x.exams_passed; });
-    $('#adm-tiles').innerHTML = admTile(rows.length, rows.length > 1 ? 'comptes' : 'compte', 'inscrits au total') +
+    $('#adm-tiles').innerHTML = admTile(rows.length, rows.length > 1 ? 'inscrits' : 'inscrit', 'au Permis Réussi') +
       admTile(cnt.enligne, 'en ligne', 'en ce moment', cnt.enligne ? 'is-live' : '') +
       admTile(cnt.inactifs, cnt.inactifs > 1 ? 'inactifs' : 'inactif', 'depuis plus de 30 jours', cnt.inactifs ? 'is-warn' : '') +
       admTile(ex, ex > 1 ? 'examens blancs' : 'examen blanc', ex ? pct(pass, ex) + ' % réussis' : 'aucun pour l’instant');
@@ -1263,7 +1318,8 @@
   function admRow(x) {
     var touch = canTouch(x), sel = !!ADM.sel[x.user_id], idle = idleDays(x);
     var chips = (x.is_admin ? '<span class="chip ok">Gestionnaire</span>' : '') + (x.banned ? '<span class="chip grave">Bloqué</span>' : '') +
-      (!x.is_admin && !x.has_fiche ? '<span class="chip" title="Le compte existe, mais la fiche élève n’a pas encore été créée : elle le sera à sa prochaine connexion.">Sans fiche</span>' : '') +
+      (!x.is_admin && !x.has_fiche ? '<span class="chip" title="La fiche élève n’a pas encore été créée : elle le sera à sa prochaine connexion.">Sans fiche</span>' : '') +
+      (x.other_sites && x.other_sites.length ? '<span class="chip" title="Inscription séparée : ce qui est fait ici ne la touche pas.">Aussi sur ' + esc(x.other_sites.join(', ')) + '</span>' : '') +
       (!x.is_admin && x.has_fiche && (!x.gender || !x.phone) ? '<span class="chip" title="Genre ou téléphone manquant : la fiche lui sera demandée à sa prochaine visite.">Fiche incomplète</span>' : '') +
       (isIdle(x) && !x.banned ? '<span class="chip warn">Inactif ' + idle + ' j</span>' : '');
     var fiche = [x.gender ? (GENDERS[x.gender] || x.gender) : '', x.job || ''].filter(Boolean).join(' · ');
@@ -1307,9 +1363,9 @@
     if (!todo.length) return;
     if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = (ban ? 'Confirmer le blocage (' : 'Confirmer le déblocage (') + todo.length + ')'; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = ban ? 'Bloquer' : 'Débloquer'; } }, 5000); return; }
     b.disabled = true;
-    admSeq(todo, function (x) { return sb.rpc('permis_admin_ban', { p_user: x.user_id, p_ban: ban }); }).then(function (res) {
+    admSeq(todo, function (x) { return sb.rpc('site_admin_ban', { p_site: SITE, p_user: x.user_id, p_ban: ban }); }).then(function (res) {
       res.ok.forEach(function (x) { x.banned = ban; if (ban) x.online = false; });
-      toast(res.ok.length ? plural(res.ok.length, ban ? 'compte bloqué' : 'compte débloqué', ban ? 'comptes bloqués' : 'comptes débloqués') + '.' : 'Aucun compte modifié.', res.fail.length ? 'warn' : '');
+      toast(res.ok.length ? plural(res.ok.length, ban ? 'accès bloqué' : 'accès rétabli', ban ? 'accès bloqués' : 'accès rétablis') + '.' : 'Aucune inscription modifiée.', res.fail.length ? 'warn' : '');
       ADM.sel = {}; admDraw(); admLoad();
     });
   }
@@ -1346,21 +1402,22 @@
       '<div><dt>Genre</dt><dd>' + (x.gender ? esc(GENDERS[x.gender] || x.gender) : '<span class="muted">non indiqué</span>') + '</dd></div>' +
       '<div><dt>Métier</dt><dd>' + (x.job ? esc(x.job) : '<span class="muted">non indiqué</span>') + '</dd></div>' +
       '<div><dt>Région</dt><dd>' + (REGIONS[x.region] || '<span class="muted">–</span>') + (x.goal_date ? ' · examen visé le ' + fmtDate(x.goal_date) : '') + '</dd></div>' +
-      '<div><dt>Inscrit le</dt><dd>' + fmtDate(x.signed_up, true) + '</dd></div>' +
-      '<div><dt>Dernière connexion</dt><dd>' + (x.last_sign_in ? fmtDate(x.last_sign_in, true) : '–') + '</dd></div>' +
+      '<div><dt>Inscrit au Permis Réussi le</dt><dd>' + fmtDate(x.signed_up, true) + '</dd></div>' +
+      '<div><dt>Autres sites</dt><dd>' + (x.other_sites && x.other_sites.length ? esc(x.other_sites.join(', ')) + ' <span class="muted">(inscription séparée)</span>' : '<span class="muted">aucun</span>') + '</dd></div>' +
+      '<div><dt>Dernière connexion (tous sites)</dt><dd>' + (x.last_sign_in ? fmtDate(x.last_sign_in, true) : '–') + '</dd></div>' +
       '<div><dt>Dernière activité</dt><dd>' + fmtDate(x.last_active, true) + (idleDays(x) >= 1 ? ' (' + plural(idleDays(x), 'jour', 'jours') + ')' : '') + '</dd></div>' +
       '<div><dt>Progression</dt><dd>' + x.lessons + '/' + C.length + ' leçons · ' + plural(x.series, 'série', 'séries') + ' · ' + plural(x.exams, 'examen blanc', 'examens blancs') + (x.exams ? ' (' + x.exams_passed + ' réussi' + (x.exams_passed > 1 ? 's' : '') + ', meilleur ' + x.best + '/50)' : '') + '</dd></div>' +
       '<div><dt>Salon</dt><dd>' + plural(x.messages, 'message', 'messages') + '</dd></div></dl>';
     h += '<details class="adm-sub" id="adm-hist-d"><summary>Derniers résultats</summary><div id="adm-hist"><p class="muted small">Chargement…</p></div></details>';
     h += '<details class="adm-sub"><summary>Modifier la fiche</summary><form class="form" id="adm-edit" novalidate>' +
-      '<label class="fld" for="ae-name"><span>Pseudo</span><input id="ae-name" minlength="2" maxlength="40" value="' + esc(x.display_name) + '"></label>' +
+      '<label class="fld" for="ae-name"><span>Pseudo <em>(le même sur tous les sites)</em></span><input id="ae-name" minlength="2" maxlength="40" value="' + esc(x.display_name) + '"></label>' +
       ficheFields('ae', x) +
       '<div class="fld-row"><label class="fld" for="ae-region"><span>Région de l’examen</span><select id="ae-region">' + Object.keys(REGIONS).map(function (k) { return '<option value="' + k + '"' + ((x.region || 'wallonie') === k ? ' selected' : '') + '>' + REGIONS[k] + '</option>'; }).join('') + '</select></label>' +
       '<label class="fld" for="ae-date"><span>Date d’examen visée</span><input id="ae-date" type="date" value="' + esc(x.goal_date || '') + '"></label></div>' +
       '<p class="form-msg" aria-live="polite"></p><button class="btn btn-primary btn-sm" type="submit">Enregistrer la fiche</button></form></details>';
     if (touch) {
       h += '<div class="adm-actions"><button type="button" class="btn btn-ghost btn-sm" data-act="reset">Envoyer un lien pour changer le mot de passe</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-act="' + (x.banned ? 'unban' : 'ban') + '">' + (x.banned ? 'Débloquer le compte' : 'Bloquer le compte') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="' + (x.banned ? 'unban' : 'ban') + '">' + (x.banned ? 'Rétablir l’accès' : 'Bloquer l’accès au Permis Réussi') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm danger" data-act="del">' + ICO.trash + 'Supprimer définitivement</button></div>';
     } else {
       h += '<p class="muted small">' + (x.user_id === S.user.id ? 'C’est ton compte : il ne peut pas être bloqué ni supprimé d’ici.' : 'Compte gestionnaire : il ne peut pas être bloqué ni supprimé d’ici.') + '</p>';
@@ -1394,18 +1451,18 @@
           sb.auth.resetPasswordForEmail(x.email, { redirectTo: CFG.siteUrl }).then(function (r) {
             b.disabled = false;
             if (r.error) { msg.className = 'form-msg err'; msg.textContent = errText(r.error); return; }
-            msg.className = 'form-msg ok'; msg.textContent = 'Lien envoyé à ' + x.email + '.';
+            msg.className = 'form-msg ok'; msg.textContent = 'Lien envoyé à ' + x.email + '. Le mot de passe est le même sur tous les sites où la personne est inscrite.';
           });
           return;
         }
         var ban = act === 'ban';
-        if (ban && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Confirmer : bloquer ' + x.display_name; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Bloquer le compte'; } }, 5000); return; }
+        if (ban && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Confirmer : bloquer ' + x.display_name; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Bloquer l’accès au Permis Réussi'; } }, 5000); return; }
         b.disabled = true;
-        sb.rpc('permis_admin_ban', { p_user: x.user_id, p_ban: ban }).then(function (r) {
+        sb.rpc('site_admin_ban', { p_site: SITE, p_user: x.user_id, p_ban: ban }).then(function (r) {
           b.disabled = false;
           if (r.error) { msg.className = 'form-msg err'; msg.textContent = r.error.message || errText(r.error); return; }
           x.banned = ban; if (ban) x.online = false;
-          admDraw(); admOpen(x.user_id, ban ? 'Compte bloqué : la personne est déconnectée et ne peut plus se connecter.' : 'Compte débloqué : la personne peut de nouveau se connecter.'); admLoad();
+          admDraw(); admOpen(x.user_id, ban ? 'Accès bloqué : la personne est déconnectée du Permis Réussi et ne peut plus y entrer. Son inscription sur les autres sites n’est pas touchée.' : 'Accès rétabli : la personne peut de nouveau utiliser Le Permis Réussi.'); admLoad();
         });
       };
     });
@@ -1428,9 +1485,9 @@
   function admConfirmDelete(list) {
     list = list.filter(canTouch); if (!list.length) return;
     var many = list.length > 1, auto = !!ADM.info.mail_auto;
-    var h = '<h2 id="adm-dlg-title">' + (many ? 'Supprimer définitivement ' + list.length + ' comptes' : 'Supprimer définitivement le compte de ' + esc(list[0].display_name)) + '</h2>' +
+    var h = '<h2 id="adm-dlg-title">' + (many ? 'Supprimer définitivement ' + list.length + ' inscriptions' : 'Supprimer définitivement l’inscription de ' + esc(list[0].display_name)) + '</h2>' +
       '<ul class="adm-dl">' + list.map(function (x) { return '<li><b>' + esc(x.display_name) + '</b> <span class="muted">' + esc(x.email) + '</span>' + (isIdle(x) ? ' <span class="chip warn">inactif ' + idleDays(x) + ' j</span>' : '') + '</li>'; }).join('') + '</ul>' +
-      '<div class="attention"><p><b>C’est irréversible.</b> Le compte est effacé partout, sur le site du permis comme sur le site principal : connexion, profil, fiche, progression, résultats, messages du salon et du forum. Pour revenir, la personne devra recréer un compte en partant de zéro.</p></div>' +
+      '<div class="attention"><p><b>C’est irréversible.</b> Tout ce qui concerne Le Permis Réussi est effacé : inscription, fiche, progression, résultats et messages du salon. Son inscription sur COLIN H-TECH n’est pas touchée ; si elle n’est inscrite sur aucun autre site, son compte est supprimé entièrement. Pour revenir, la personne devra se réinscrire en partant de zéro.</p></div>' +
       '<label class="check" for="adm-notify"><input id="adm-notify" type="checkbox" checked> <span>Prévenir par e-mail ' + (auto ? '<em class="muted">(envoi automatique)</em>' : '<em class="muted">(le message sera prêt dans ta messagerie)</em>') + '</span></label>' +
       '<label class="fld" for="adm-confirm"><span>Pour confirmer, écris <b>SUPPRIMER</b></span><input id="adm-confirm" autocomplete="off" spellcheck="false"></label>' +
       '<div class="adm-dlg-actions"><button type="button" class="btn btn-ghost" data-close>Annuler</button><button type="button" class="btn btn-red" id="adm-go" disabled>' + ICO.trash + 'Supprimer définitivement</button></div>' +
@@ -1443,7 +1500,7 @@
       var notify = $('#adm-notify').checked;
       go.disabled = true; inp.disabled = true; $$('[data-close]', d).forEach(function (b) { b.disabled = true; });
       ADM.busy = true;
-      admSeq(list, function (x) { return sb.rpc('permis_admin_delete', { p_user: x.user_id, p_notify: notify }); }, function (i, n) { msg.className = 'form-msg'; msg.textContent = 'Suppression ' + (i + 1) + ' sur ' + n + '…'; }).then(function (res) {
+      admSeq(list, function (x) { return sb.rpc('site_admin_delete', { p_site: SITE, p_user: x.user_id, p_notify: notify }); }, function (i, n) { msg.className = 'form-msg'; msg.textContent = 'Suppression ' + (i + 1) + ' sur ' + n + '…'; }).then(function (res) {
         ADM.busy = false;
         var gone = {}; res.ok.forEach(function (x) { gone[x.user_id] = 1; delete ADM.sel[x.user_id]; });
         ADM.rows = ADM.rows.filter(function (x) { return !gone[x.user_id]; });
@@ -1455,7 +1512,10 @@
   }
   function admDeleted(done, fail, notify) {
     var mailed = done.filter(function (m) { return m.mailed; }), todo = notify ? done.filter(function (m) { return !m.mailed; }) : [];
-    var h = '<h2 id="adm-dlg-title">' + (done.length ? plural(done.length, 'compte supprimé', 'comptes supprimés') : 'Aucun compte supprimé') + '</h2>';
+    var whole = done.filter(function (m) { return m.account_deleted; }).length;
+    var h = '<h2 id="adm-dlg-title">' + (done.length ? plural(done.length, 'inscription supprimée', 'inscriptions supprimées') : 'Aucune inscription supprimée') + '</h2>';
+    if (done.length) h += '<p class="muted">' + (whole === done.length ? (done.length > 1 ? 'Ces personnes n’étaient inscrites sur aucun autre site : leurs comptes sont supprimés entièrement.' : 'Cette personne n’était inscrite sur aucun autre site : son compte est supprimé entièrement.')
+      : whole ? plural(whole, 'compte supprimé entièrement', 'comptes supprimés entièrement') + ' ; les autres restent inscrits sur leurs autres sites.' : (done.length > 1 ? 'Ces personnes restent inscrites sur leurs autres sites.' : 'Cette personne reste inscrite sur ses autres sites.')) + '</p>';
     if (fail.length) h += '<div class="form-msg err">' + fail.map(function (f) { return esc(f[0].display_name) + ' : ' + esc((f[1] && f[1].message) || errText(f[1])); }).join('<br>') + '</div>';
     if (mailed.length) h += '<p class="form-msg ok">E-mail envoyé automatiquement à ' + plural(mailed.length, 'personne', 'personnes') + '.</p>';
     if (todo.length) h += admMailPrep(todo);
@@ -1474,7 +1534,7 @@
     var hello = list.length === 1 ? 'Bonjour ' + list[0].name + ',' : 'Bonjour,';
     var why = allIdle ? 'Ton compte Le Permis Réussi n’a pas été utilisé depuis plus d’un mois. Comme prévu dans nos conditions d’utilisation, il a été supprimé définitivement, avec ta progression et tes résultats.'
       : 'Ton compte Le Permis Réussi a été supprimé définitivement par le gestionnaire du site, avec ta progression et tes résultats.';
-    return { subject: 'Ton compte Le Permis Réussi a été supprimé', body: hello + '\n\n' + why + '\n\nTu peux recréer un compte gratuitement quand tu veux, en repartant de zéro :\n' + (CFG.siteUrl || '') + '#inscription\n\nBonne route,\nLe gestionnaire du site – COLIN H-TECH' };
+    return { subject: 'Ton compte Le Permis Réussi a été supprimé', body: hello + '\n\n' + why + '\n\nTu peux te réinscrire gratuitement quand tu veux, en repartant de zéro :\n' + (CFG.siteUrl || '') + '#inscription\n\nBonne route,\nLe gestionnaire du site – Le Permis Réussi' };
   }
   function admMailPrep(list) {
     var t = mailText(list), enc = encodeURIComponent, addr = function (m) { return String(m.email).replace(/[^\w.!#$%&'*+\/=?^`{|}~@-]/g, ''); }, links = [];
@@ -1554,8 +1614,8 @@
     var main = esc(CFG.mainSite || '#'), contact = esc(CFG.contact || '#');
     var pages = {
       mentions: ['Mentions légales', '<h2>Éditeur</h2><p>Le Permis Réussi est un service de <a href="' + main + '">COLIN H-TECH</a> (Belgique). Contact : <a href="' + contact + '">formulaire de contact</a>.</p><h2>Hébergement</h2><p>Site : GitHub Pages (GitHub, Inc.). Comptes et données des élèves : Supabase, serveurs situés dans l’Union européenne (Irlande). E-mails du service : Brevo.</p><h2>Contenus</h2><p>Les cours et les questions sont la propriété de COLIN H-TECH ; toute reproduction sans autorisation est interdite. Les panneaux reproduisent les modèles officiels du Code de la route (fichiers du domaine public, Wikimedia Commons). Les photos proviennent de Wikimedia Commons, sous licences libres : auteurs et licences sur la page <a href="#credits">Crédits</a>. Les questions sont des questions d’entraînement originales : elles ne reproduisent pas les questions officielles de l’examen.</p>'],
-      confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève et à ton suivi par le gestionnaire du site.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Fiche élève</b> : genre, numéro de téléphone, métier (facultatif), région et date d’examen visée (facultative).</li><li><b>Activité</b> : date de ta dernière visite et présence en ligne (page ouverte ou non).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le gestionnaire du site.</li></ul><h2>À quoi elles servent</h2><p>Ta fiche et ton activité permettent au gestionnaire du site (COLIN H-TECH) de suivre ta préparation et de te contacter au sujet de ta formation (par e-mail, téléphone ou WhatsApp). Elles ne servent à rien d’autre.</p><h2>Qui y a accès</h2><p>Toi seul vois ta fiche, ta progression et tes résultats, ainsi que le gestionnaire du site. Les autres élèves ne voient que ton pseudo et tes messages dans le salon. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Un compte inutilisé pendant plus d’un mois peut être supprimé définitivement, avec toutes ses données ; tu en es prévenu par e-mail et tu peux recréer un compte à tout moment. Tu peux corriger ta fiche et effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, voix, famille de panneaux). Aucun cookie publicitaire.</p>'],
-      conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Le gestionnaire du site peut bloquer ou supprimer un compte en cas d’abus.</p><h2>Comptes inactifs</h2><p>Un compte qui n’est pas utilisé pendant plus d’un mois peut être supprimé définitivement, avec sa progression et ses résultats. Tu en es prévenu par e-mail, et tu peux recréer un compte gratuitement à tout moment, en repartant de zéro.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
+      confidentialite: ['Confidentialité', '<p>Nous collectons uniquement ce qui est nécessaire au fonctionnement de ton espace élève et à ton suivi par le gestionnaire du site.</p><h2>Données enregistrées</h2><ul><li><b>Compte</b> : adresse e-mail, mot de passe (chiffré, jamais visible), pseudo.</li><li><b>Fiche élève</b> : genre, numéro de téléphone, métier (facultatif), région et date d’examen visée (facultative).</li><li><b>Activité</b> : date de ta dernière visite et présence en ligne (page ouverte ou non).</li><li><b>Progression</b> : leçons terminées, résultats des exercices et des examens blancs.</li><li><b>Salon</b> : tes messages, visibles par les élèves connectés et le gestionnaire du site.</li></ul><h2>À quoi elles servent</h2><p>Ta fiche et ton activité permettent au gestionnaire du site (COLIN H-TECH) de suivre ta préparation et de te contacter au sujet de ta formation (par e-mail, téléphone ou WhatsApp). Elles ne servent à rien d’autre.</p><h2>Une inscription par site</h2><p>Ton inscription au Permis Réussi est séparée de celle des autres sites COLIN H-TECH : elle peut être bloquée ou supprimée sans toucher aux autres, et inversement. Si tu utilises la même adresse e-mail sur plusieurs de ces sites, ton mot de passe et ton pseudo y sont les mêmes.</p><h2>Qui y a accès</h2><p>Toi seul vois ta fiche, ta progression et tes résultats, ainsi que le gestionnaire du site. Les autres élèves ne voient que ton pseudo et tes messages dans le salon. Tes données ne sont ni vendues ni utilisées pour de la publicité.</p><h2>Conservation et droits</h2><p>Tes données sont conservées tant que ton compte existe. Un compte inutilisé pendant plus d’un mois peut être supprimé définitivement, avec toutes ses données ; tu en es prévenu par e-mail et tu peux recréer un compte à tout moment. Tu peux corriger ta fiche et effacer ta progression depuis « Mon compte », et demander la suppression de ton compte via la <a href="' + contact + '">page contact</a> (sous 30 jours). Conformément au RGPD, tu peux aussi demander l’accès à tes données ou leur rectification.</p><h2>Stockage local</h2><p>Le site garde sur ton appareil ta session de connexion et quelques préférences (chronomètre, voix, famille de panneaux). Aucun cookie publicitaire.</p>'],
+      conditions: ['Conditions d’utilisation', '<h2>Le service</h2><p>Le Permis Réussi est une plateforme d’entraînement à l’examen théorique du permis B en Belgique, en version de démonstration jusqu’à son ouverture complète en 2027. L’accès est gratuit pendant cette phase ; les fonctions peuvent évoluer.</p><h2>Ton compte</h2><p>Ton compte est personnel. Garde ton mot de passe secret. Le gestionnaire du site peut bloquer ou supprimer ton inscription en cas d’abus ; tes inscriptions sur les autres sites COLIN H-TECH ne sont pas concernées.</p><h2>Comptes inactifs</h2><p>Un compte qui n’est pas utilisé pendant plus d’un mois peut être supprimé définitivement, avec sa progression et ses résultats. Tu en es prévenu par e-mail, et tu peux recréer un compte gratuitement à tout moment, en repartant de zéro.</p><h2>Le salon</h2><p>Reste respectueux, pas de publicité ni de données personnelles. Le formateur peut masquer ou supprimer un message.</p><h2>Limites</h2><p>Les contenus sont rédigés avec soin d’après le code de la route belge, mais seuls les textes officiels font foi. Le site ne remplace pas une auto-école ni l’examen officiel.</p>']
     };
     var pg = pages[which];
     view.innerHTML = '<article class="read">' + pageHead(pg[0], 'Le Permis Réussi · ' + esc(CFG.edition || ''), 'F5') + pg[1] + '<p class="muted small">Dernière mise à jour : 1er décembre 2026.</p></article>';
@@ -1603,6 +1663,7 @@
     if (S.recovery && name !== 'nouveau-mot-de-passe') { go('nouveau-mot-de-passe'); return; }
     if (!S.user && !PUBLIC[name]) { S.after = name; go('connexion'); return; }
     if (S.user && GUEST_ONLY[name]) { var to = S.after && !GUEST_ONLY[S.after] ? S.after : 'tableau-de-bord'; S.after = null; go(to); return; }
+    if (S.user && S.member === false && !PUBLIC[name]) { cleanup(); setNav(''); joinView(name); window.scrollTo(0, 0); return; }
     if (needsFiche() && !PUBLIC[name] && name !== 'compte') { cleanup(); setNav(''); completeProfile(name); window.scrollTo(0, 0); return; }
     document.body.classList.toggle('page-landing', name === 'accueil');
     setNav(name.indexOf('lecon-') === 0 ? 'cours' : (name.indexOf('exercice-') === 0 ? 'entrainement' : name));
@@ -1656,7 +1717,7 @@
         if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
           var changed = setUser(session);
           if (S.user && (changed || S.loadedFor !== S.user.id)) {
-            loadUserData().then(function () { S.ready = true; renderHeader(); startPresence(); if (event === 'SIGNED_IN' && GUEST_ONLY[(location.hash || '').replace(/^#/, '') || 'accueil'] ) { var to = S.after && !GUEST_ONLY[S.after] ? S.after : 'tableau-de-bord'; S.after = null; go(to); } else route(); });
+            loadUserData().then(function () { if (!S.user || S.kick) return; S.ready = true; renderHeader(); startPresence(); if (event === 'SIGNED_IN' && GUEST_ONLY[(location.hash || '').replace(/^#/, '') || 'accueil'] ) { var to = S.after && !GUEST_ONLY[S.after] ? S.after : 'tableau-de-bord'; S.after = null; go(to); } else route(); });
           } else if (!S.ready || event === 'INITIAL_SESSION') { S.ready = true; renderHeader(); if (S.user && !pingTimer) startPresence(); route(); }
           return;
         }
