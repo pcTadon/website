@@ -21,10 +21,10 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>On croise par la droite. Obstacle de mon côté = je laisse passer celui qui vient en face.</div>
 `,
   quiz: [
-    { q: 'Des voitures sont stationnées de mon côté. Une voiture arrive en face. Qui doit céder le passage ?', a: ['Moi', 'La voiture d’en face'], c: 0, g: true, img: { photo: 'carrefourVillage' }, e: 'L\'obstacle est de ton côté : tu laisses passer celui qui vient en face.' },
+    { q: 'Des voitures sont stationnées de mon côté. Une voiture arrive en face. Qui doit céder le passage ?', a: ['Moi', 'La voiture d’en face'], c: 0, g: true, img: { signs: ['A7a'] }, e: 'L\'obstacle est de ton côté : tu laisses passer celui qui vient en face.' },
     { q: 'Ce panneau signifie', a: ['J\'ai la priorité sur ceux qui viennent en face', 'Je cède le passage à ceux qui viennent en face', 'Circulation dans les deux sens'], c: 1, img: { signs: ['B19'] }, e: 'B19 : céder le passage aux conducteurs venant en sens inverse.' },
     { q: 'Ce panneau signifie', a: ['J\'ai la priorité sur ceux qui viennent en face', 'Sens unique', 'Je dois céder le passage'], c: 0, img: { signs: ['B21'] }, e: 'B21 : priorité par rapport aux conducteurs venant en sens inverse.' },
-    { q: 'Route trop étroite pour croiser. Je peux utiliser l\'accotement de plain-pied', a: ['Oui, sans mettre en danger ceux qui y circulent', 'Non, jamais'], c: 0, img: { signs: ['B19'] }, e: 'C\'est permis pour l\'accotement de plain-pied, jamais pour l\'accotement en saillie.' }
+    { q: 'Route trop étroite pour croiser. Je peux utiliser l\'accotement de plain-pied', a: ['Oui, sans mettre en danger ceux qui y circulent', 'Non, jamais'], c: 0, img: { signs: ['B21'] }, e: 'C\'est permis pour l\'accotement de plain-pied, jamais pour l\'accotement en saillie.' }
   ]
 },
 {
@@ -67,7 +67,7 @@ window.COURSE.push(
 `,
   quiz: [
     { q: 'Pour dépasser, je commence par', a: ['Mettre le clignotant', 'Regarder dans le rétroviseur', 'Accélérer'], c: 1, img: { photo: 'camionDepasse' }, e: 'D\'abord les rétroviseurs (et l\'angle mort), ensuite le clignotant.' },
-    { q: 'La voiture devant moi a mis son clignotant gauche et s\'est placée à gauche. Je la dépasse', a: ['Par la gauche', 'Par la droite', 'Je ne peux pas la dépasser'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Exception : on dépasse par la droite un véhicule qui s\'est porté à gauche pour tourner à gauche.' },
+    { q: 'La voiture devant moi a mis son clignotant gauche et s\'est placée à gauche. Je la dépasse', a: ['Par la gauche', 'Par la droite', 'Je ne peux pas la dépasser'], c: 1, img: { photo: 'zebraVille' }, e: 'Exception : on dépasse par la droite un véhicule qui s\'est porté à gauche pour tourner à gauche.' },
     { q: 'Un tram roule devant moi. Normalement, je le dépasse', a: ['Par la gauche', 'Par la droite'], c: 1, img: { photo: 'tram' }, e: 'Les trams se dépassent par la droite.' },
     { q: 'Quand une voiture me dépasse, je', a: ['Accélère', 'Garde ma vitesse et serre à droite', 'Freine fort'], c: 1, img: { photo: 'camionDepasse' }, e: 'Ne pas accélérer quand on est dépassé.' },
     { q: 'Une voiture est stationnée devant moi. La contourner, c\'est un dépassement', a: ['Vrai', 'Faux'], c: 1, img: { photo: 'carrefourVillage' }, e: 'On ne dépasse que des véhicules en mouvement. Un véhicule à l\'arrêt se contourne.' }
@@ -192,7 +192,7 @@ window.COURSE.push(
     { q: 'Le feu est vert, mais le carrefour est encombré. Je', a: ['M\'engage quand même', 'Attends avant le carrefour'], c: 1, img: { photo: 'feuVert' }, e: 'Ne t\'engage pas si tu ne peux pas dégager le carrefour.' },
     { q: 'Feu rouge avec flèche verte vers la droite. Je veux tourner à droite', a: ['J\'attends le vert', 'Je tourne en cédant le passage aux autres usagers', 'Je tourne, j\'ai priorité'], c: 1, g: true, img: { photo: 'flecheVerte' }, e: 'La flèche verte autorise à tourner dans sa direction, mais tu cèdes le passage aux usagers qui viennent d’autres directions et aux piétons.' },
     { q: 'Le feu orange clignote. Qui a la priorité ?', a: ['Moi', 'On applique les panneaux de priorité'], c: 1, img: { photo: 'feuOrange' }, e: 'Le feu orange clignotant ne règle pas la priorité : les panneaux s\'appliquent.' },
-    { q: 'Les feux sont en panne et il n\'y a aucun panneau. Je', a: ['Applique la priorité de droite', 'Ai priorité si je suis sur la route la plus large'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Sans feux ni panneaux ni agent : priorité de droite.' },
+    { q: 'Les feux sont en panne et il n\'y a aucun panneau. Je', a: ['Applique la priorité de droite', 'Ai priorité si je suis sur la route la plus large'], c: 0, img: { signs: ['A33'] }, e: 'Sans feux ni panneaux ni agent : priorité de droite.' },
     { q: 'Feu rouge. Je m\'arrête', a: ['À la ligne d\'arrêt', 'Juste à côté du feu, après la ligne'], c: 0, g: true, img: { photo: 'feuRouge' }, e: 'La ligne d\'arrêt indique où s\'arrêter.' },
     { q: 'Passage à niveau : le feu blanc lunaire clignote', a: ['Je peux passer', 'Je dois m\'arrêter'], c: 0, img: { photo: 'feuxPN' }, e: 'Feu blanc lunaire = passage autorisé.' }
   ]
@@ -260,12 +260,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Sans signalisation : priorité au conducteur de droite, quelle que soit sa direction. Exceptions : manœuvres, chemins de terre, trams.</div>
 `,
   quiz: [
-    { q: 'Carrefour sans signalisation. Une voiture arrive de ma droite et tourne à droite. J’ai la priorité', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'prioDroite' }, e: 'Elle vient de droite : elle a la priorité, quelle que soit sa direction.' },
-    { q: 'Une voiture sort d’un chemin de terre à ma droite. J’ai la priorité', a: ['Oui', 'Non'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Celui qui sort d\'un chemin de terre doit céder le passage à tous.' },
+    { q: 'Carrefour sans signalisation. Une voiture arrive de ma droite et tourne à droite. J’ai la priorité', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'rueCyclable' }, e: 'Elle vient de droite : elle a la priorité, quelle que soit sa direction.' },
+    { q: 'Une voiture sort d’un chemin de terre à ma droite. J’ai la priorité', a: ['Oui', 'Non'], c: 0, img: { photo: 'zebraVille' }, e: 'Celui qui sort d\'un chemin de terre doit céder le passage à tous.' },
     { q: 'Une voiture sort d’un parking à ma droite. Qui a la priorité ?', a: ['Moi', 'La voiture qui sort du parking'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Quitter un parking est une manœuvre : il doit céder le passage.' },
-    { q: 'Le bus vient de ma droite à un carrefour sans signalisation. Je', a: ['Lui cède le passage', 'Passe : les bus n\'ont pas la priorité'], c: 0, img: { photo: 'prioDroite' }, e: 'Le bus vient de droite : priorité de droite.' },
+    { q: 'Le bus vient de ma droite à un carrefour sans signalisation. Je', a: ['Lui cède le passage', 'Passe : les bus n\'ont pas la priorité'], c: 0, img: { photo: 'rueCyclable' }, e: 'Le bus vient de droite : priorité de droite.' },
     { q: 'Je sors d\'une voie sans issue. Je perds la priorité de droite', a: ['Oui', 'Non'], c: 1, img: { photo: 'prioDroite' }, e: 'Ce n\'est pas une manœuvre.' },
-    { q: 'Carrefour sans signalisation. Une voiture arrive de ma droite, une autre de ma gauche. Je dois céder le passage', a: ['À celle de droite seulement', 'À celle de gauche seulement', 'Aux deux'], c: 0, img: { photo: 'prioDroite' }, e: 'Sans signalisation, tu cèdes le passage seulement à celui qui vient de droite. Celui qui vient de gauche doit te céder le passage.' }
+    { q: 'Carrefour sans signalisation. Une voiture arrive de ma droite, une autre de ma gauche. Je dois céder le passage', a: ['À celle de droite seulement', 'À celle de gauche seulement', 'Aux deux'], c: 0, img: { photo: 'zebraVille' }, e: 'Sans signalisation, tu cèdes le passage seulement à celui qui vient de droite. Celui qui vient de gauche doit te céder le passage.' }
   ]
 },
 {
@@ -296,12 +296,12 @@ window.COURSE.push(
 <div class="retenir"><h4>À retenir</h4>Rétro, clignotant, placement. À gauche : laisser passer ceux d'en face. En tournant : piétons et cyclistes d'abord.</div>
 `,
   quiz: [
-    { q: 'Je tourne à gauche. Une voiture vient en face et va tout droit', a: ['J\'ai la priorité', 'Je la laisse passer'], c: 1, g: true, img: { photo: 'carrefourVillage' }, e: 'En tournant à gauche, tu cèdes le passage à ceux qui viennent en face.' },
-    { q: 'Je tourne à droite ; la voiture d’en face tourne à gauche. Qui passe en premier ?', a: ['Moi', 'La voiture d’en face'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Celui qui tourne à gauche doit céder le passage à celui d\'en face.' },
-    { q: 'Je veux tourner à gauche sur une chaussée à sens unique. Je me place', a: ['Au milieu', 'Le plus à gauche possible'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Sur une chaussée à sens unique : le plus à gauche possible.' },
-    { q: 'La direction est obligatoire. Je dois quand même mettre mon clignotant', a: ['Oui', 'Non'], c: 0, img: { photo: 'carrefourVillage' }, e: 'Le clignotant est obligatoire à chaque changement de direction.' },
-    { q: 'Avant de tourner, je commence par', a: ['Mettre le clignotant', 'Regarder dans les rétroviseurs', 'Freiner'], c: 1, img: { photo: 'carrefourVillage' }, e: 'Rétroviseurs, clignotant, puis freiner/se placer.' },
-    { q: 'Carrefour sans signalisation. Je tourne à gauche. Une voiture rouge vient d’en face et va tout droit ; une voiture bleue arrive de ma droite. Dans quel ordre passe-t-on ?', a: ['La rouge, la bleue, moi', 'La bleue, moi, la rouge', 'Moi, la rouge, la bleue'], c: 0, img: { photo: 'carrefourVillage' }, e: 'La rouge passe d’abord : la bleue arrive à sa gauche. La bleue passe ensuite : elle vient de ta droite. Toi, tu tournes à gauche : tu passes en dernier.' }
+    { q: 'Je tourne à gauche. Une voiture vient en face et va tout droit', a: ['J\'ai la priorité', 'Je la laisse passer'], c: 1, g: true, img: { photo: 'rondPoint' }, e: 'En tournant à gauche, tu cèdes le passage à ceux qui viennent en face.' },
+    { q: 'Je tourne à droite ; la voiture d’en face tourne à gauche. Qui passe en premier ?', a: ['Moi', 'La voiture d’en face'], c: 0, img: { photo: 'rondPoint' }, e: 'Celui qui tourne à gauche doit céder le passage à celui d\'en face.' },
+    { q: 'Je veux tourner à gauche sur une chaussée à sens unique. Je me place', a: ['Au milieu', 'Le plus à gauche possible'], c: 1, img: { signs: ['F19'] }, e: 'Sur une chaussée à sens unique : le plus à gauche possible.' },
+    { q: 'La direction est obligatoire. Je dois quand même mettre mon clignotant', a: ['Oui', 'Non'], c: 0, img: { signs: ['D1b'] }, e: 'Le clignotant est obligatoire à chaque changement de direction.' },
+    { q: 'Avant de tourner, je commence par', a: ['Mettre le clignotant', 'Regarder dans les rétroviseurs', 'Freiner'], c: 1, img: { photo: 'prioDroite' }, e: 'Rétroviseurs, clignotant, puis freiner/se placer.' },
+    { q: 'Carrefour sans signalisation. Je tourne à gauche. Une voiture rouge vient d’en face et va tout droit ; une voiture bleue arrive de ma droite. Dans quel ordre passe-t-on ?', a: ['La rouge, la bleue, moi', 'La bleue, moi, la rouge', 'Moi, la rouge, la bleue'], c: 0, img: { photo: 'rondPoint' }, e: 'La rouge passe d’abord : la bleue arrive à sa gauche. La bleue passe ensuite : elle vient de ta droite. Toi, tu tournes à gauche : tu passes en dernier.' }
   ]
 },
 {
