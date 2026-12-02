@@ -524,3 +524,53 @@ html:has(.adm-dlg[open]) { overflow: hidden; }
 .adm-msg { margin: 8px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); white-space: pre-wrap; font: inherit; font-size: .92rem; }
 @media (prefers-reduced-motion: reduce) { .presence.on::before { animation: none; } }
 .adm-more { margin-top: 14px; }
+
+/* =====================================================================
+   Gabarit de leçon (révision décembre 2026)
+   ===================================================================== */
+.lesson .content .chapo { font-size: 1.08rem; color: var(--ink); margin: .2em 0 1.1em; }
+/* Je dois / Je peux / Interdit */
+.regles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 18px 0 22px; }
+.regle { --c: var(--blue); background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 12px 14px 8px; box-shadow: var(--shadow); }
+.regle h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; font-family: var(--f-display); font-size: 1.2rem; line-height: 1.1; color: var(--c); }
+.regle h4::before { content: "→"; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--surface); font: 700 .95rem/1 var(--f-body); }
+.regle ul { margin: 0; padding-left: 1.1em; }
+.regle li { margin: 5px 0; }
+.regle.peut { --c: var(--green); }
+.regle.peut h4::before { content: "✓"; }
+.regle.interdit { --c: var(--red); }
+.regle.interdit h4::before { content: "✕"; }
+/* Piège à l'examen */
+.piege { background: var(--amber-soft); border: 1px solid var(--amber); border-left: 6px solid var(--amber); border-radius: 12px; padding: 12px 16px; margin: 20px 0; }
+.piege h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; font-family: var(--f-display); font-size: 1.15rem; }
+.piege h4::before { content: "!"; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--amber); color: #16202c; font: 700 1rem/1 var(--f-body); }
+.piege p { margin: 0; }
+.piege p + p { margin-top: 6px; }
+/* Faute grave */
+.fg { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--red); color: #fff; font-size: .78rem; font-weight: 700; vertical-align: 2px; white-space: nowrap; }
+/* Tableaux comparatifs : en-têtes avec panneaux officiels */
+.tbl th img.sign { width: auto; height: auto; max-width: 30px; max-height: 30px; vertical-align: -8px; margin: 0 6px 0 0; }
+.tbl.cmp th { white-space: nowrap; }
+.tbl.cmp td:not(:first-child) { font-variant-numeric: tabular-nums; }
+.tbl .num { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; }
+.tbl td small { display: block; color: var(--ink-2); font-size: .82rem; line-height: 1.35; margin-top: 2px; }
+/* Base légale */
+.base { margin: 28px 0 0; padding: 12px 16px; border: 1px dashed var(--line); border-radius: 12px; font-size: .9rem; line-height: 1.55; color: var(--ink-2); }
+.base b { color: var(--ink); margin-right: 4px; }
+.base a { color: var(--ink-2); }
+/* Tableaux lisibles sur téléphone : chaque ligne devient une fiche */
+@media (max-width: 680px) {
+  .lesson .tbl-wrap:has(.tbl.stack) { overflow: visible; }
+  .tbl.stack { min-width: 0; border: 0; background: none; font-size: .95rem; }
+  .tbl.stack tr:first-child { display: none; }
+  .tbl.stack tr { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; padding: 4px 14px; box-shadow: var(--shadow); }
+  .tbl.stack td { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 10px; align-items: baseline; border: 0; border-top: 1px dashed var(--line); padding: 8px 0; }
+  .tbl.stack td::before { content: attr(data-label); font-size: .84rem; font-weight: 700; color: var(--ink-2); }
+  .tbl.stack td[data-label=""] { display: block; }
+  .tbl.stack td[data-label=""]::before { content: none; }
+  .tbl.stack td:first-child { display: block; border-top: 0; font-family: var(--f-display); font-weight: 700; font-size: 1.12rem; padding: 9px 0 7px; }
+  .tbl.stack td:first-child::before { content: none; }
+}
+@media (max-width: 680px) {
+  .tbl.stack td > small { grid-column: 2; margin-top: -4px; }
+}

@@ -181,47 +181,77 @@ window.COURSE.push(
 },
 {
   id: 'd12-vitesse', part: 'D', num: 12, title: 'La vitesse maximale',
-  summary: 'Les limites de vitesse par type de route et par région, et les sanctions.',
+  summary: 'Les limites de vitesse selon la route et la région, le panneau C43 et les sanctions.',
+  base: ['art:10', 'art:11', 'art:21', 'art:22bis', 'art:22quater', 'art:22sexies', 'art:22septies', 'art:22novies', 'art:22undecies', 'art:49', 'art:68', 'loi:29', 'loi:38', 'loi:55'],
   html: `
+<p class="chapo">La vitesse maximale dépend de l'endroit où tu roules (en agglomération, hors agglomération ou sur autoroute) et de la région. C'est un plafond, pas un objectif.</p>
 <h3>Adapter sa vitesse</h3>
-<p>La vitesse maximale n'est pas une vitesse à atteindre. Tu dois toujours adapter ta vitesse à la visibilité, à la météo, à la circulation, à l'état de la route et à ton chargement. Tu dois pouvoir t'arrêter devant un obstacle prévisible.</p>
-<h3>Les vitesses maximales en Belgique (voiture)</h3>
-<table class="tbl">
-<tr><th>Où ?</th><th>Wallonie</th><th>Flandre</th><th>Bruxelles</th></tr>
-<tr><td>Agglomération</td><td>50</td><td>50</td><td><strong>30</strong> (par défaut)</td></tr>
-<tr><td>Hors agglomération (route normale)</td><td><strong>90</strong></td><td><strong>70</strong></td><td>–</td></tr>
-<tr><td>Route à 2×2 bandes au moins, séparées par un terre-plein</td><td>120</td><td>120</td><td>–</td></tr>
-<tr><td>Autoroute</td><td>120 (min 70)</td><td>120 (min 70)</td><td>120 (min 70)</td></tr>
-<tr><td>Zone 30 / abords d'école</td><td colspan="3">30</td></tr>
-<tr><td>Rue cyclable</td><td colspan="3">30</td></tr>
-<tr><td>Zone résidentielle / de rencontre</td><td colspan="3">20</td></tr>
-<tr><td>Zone piétonne / rue réservée aux jeux</td><td colspan="3">allure du pas</td></tr>
-<tr><td>Remorquage avec attache de fortune</td><td colspan="3">25</td></tr>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>adapter ma vitesse aux autres usagers, surtout les plus vulnérables, à la météo, à la visibilité, à la densité de la circulation, à l'état de la route et au chargement ;</li>
+    <li>pouvoir m'arrêter à tout moment devant un obstacle prévisible ;</li>
+    <li>garder une distance de sécurité suffisante avec le véhicule qui me précède ;</li>
+    <li>prévenir avec mes feux stop avant de ralentir fortement.</li>
+  </ul></div>
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li>dépasser la vitesse maximale, même un court instant pour doubler ;</li>
+    <li>gêner les autres en roulant anormalement lentement sans raison valable ;</li>
+    <li>freiner brusquement sans raison de sécurité ;</li>
+    <li>pousser un autre conducteur à rouler trop vite.</li>
+  </ul></div>
+</div>
+<h3>Les limites selon la route et la région</h3>
+<p>Ces vitesses valent pour une voiture quand aucun panneau n'indique autre chose.</p>
+<table class="tbl cmp">
+<tr><th>Type de route</th><th>Wallonie</th><th>Flandre</th><th>Bruxelles</th></tr>
+<tr><td>{{signsm:F1}}En agglomération</td><td class="num">50</td><td class="num">50</td><td class="num">30</td></tr>
+<tr><td>{{signsm:F3}}Hors agglomération</td><td class="num">90</td><td><span class="num">70</span><small>90 seulement si un panneau C43 l'indique</small></td><td class="num">70</td></tr>
+<tr><td>Route à 2×2 bandes ou plus, sens séparés par un terre-plein ou une glissière</td><td class="num">120</td><td class="num">120</td><td class="num">120</td></tr>
+<tr><td>Route à 2×2 bandes ou plus, sens séparés seulement par un marquage</td><td class="num">90</td><td><span class="num">70</span><small>90 si un panneau C43 l'indique</small></td><td class="num">70</td></tr>
+<tr><td>Chaussée à voie centrale, hors agglomération</td><td class="num">70</td><td class="num">70</td><td class="num">70</td></tr>
+<tr><td>{{signsm:F5}}Autoroute</td><td colspan="3"><span class="num">120</span> au maximum, <span class="num">70</span> au minimum</td></tr>
 </table>
-<div class="info">Les panneaux priment toujours : un panneau C43 peut autoriser plus (par ex. 70 km/h en agglomération) ou moins.</div>
-<h3>Le panneau de limitation</h3>
-<div class="sign-row">{{signcap:C43:50|Limitation}}{{signcap:C45:50|Fin de limitation}}{{signcap:C46|Fin de toutes les interdictions}}</div>
+<h3>Les zones à vitesse réduite</h3>
+<table class="tbl">
+<tr><th>Zone</th><th>Vitesse maximale (partout en Belgique)</th></tr>
+<tr><td>{{signsm:F4a}}Zone 30, y compris aux abords des écoles</td><td><span class="num">30</span></td></tr>
+<tr><td>{{signsm:F111}}Zone cyclable</td><td><span class="num">30</span><small>Interdit de dépasser les cyclistes.</small></td></tr>
+<tr><td>{{signsm:F12a}}Zone résidentielle, zone de rencontre</td><td><span class="num">20</span></td></tr>
+<tr><td>{{signsm:F103}}Zone piétonne, rue réservée au jeu, rue scolaire</td><td>Au pas, et seulement si ton véhicule est autorisé à y entrer</td></tr>
+</table>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Hors agglomération, la limite n'est pas la même partout : <strong>90 km/h en Wallonie</strong>, mais <strong>70 km/h en Flandre et à Bruxelles</strong>. En agglomération, c'est <strong>30 km/h à Bruxelles</strong>.</p>
+<p>Il n'existe <strong>aucune limite spéciale</strong> pour les nouveaux conducteurs, ni avec un permis provisoire.</p>
+</div>
+<h3>Le panneau de limitation de vitesse</h3>
+<div class="sign-row">{{signcap:C43:50|C43 : limitation de vitesse}}{{signcap:C45:50|C45 : fin de la limitation}}{{signcap:C46|C46 : fin de toutes les interdictions locales}}</div>
 <ul>
-  <li>Le panneau C43 vaut <strong>jusqu'au prochain carrefour</strong> (il est répété après chaque carrefour), sauf s'il est placé dans un panneau <strong>« ZONE »</strong> : alors il vaut dans toute la zone.</li>
-  <li>Placé <strong>au-dessus du panneau d'agglomération</strong>, il vaut pour <strong>toute l'agglomération</strong>.</li>
-  <li>Un panneau additionnel peut limiter le panneau à une bande ou à une sortie (flèche).</li>
+  <li>Le C43 vaut <strong>du panneau jusqu'au prochain carrefour inclus</strong>. Il s'arrête aussi au C43 suivant, ou à l'entrée ou à la sortie d'une agglomération, d'une zone résidentielle, d'une zone de rencontre ou d'une zone piétonne.</li>
+  <li>Placé dans un panneau « ZONE », il vaut dans <strong>toute la zone</strong>, jusqu'au panneau de fin de zone.</li>
+  <li>Un C43 <strong>« 30 » placé au-dessus du panneau d'agglomération</strong> vaut dans <strong>toutes les rues de l'agglomération</strong>.</li>
+  <li>Le C43 peut <strong>imposer moins</strong> ou <strong>autoriser plus</strong> que la limite générale, par exemple 70 km/h sur une grande avenue en agglomération.</li>
+  <li>Avec un panneau additionnel qui indique une masse, il ne vise que les véhicules plus lourds que cette masse.</li>
 </ul>
-<h3>Les sanctions pour excès de vitesse</h3>
+<h3>Remorquer un véhicule en panne</h3>
+<p>Avec une attache de fortune (corde, sangle), tu peux remorquer un véhicule en panne <strong>seulement jusqu'au lieu de réparation</strong>, à <strong>25 km/h au maximum</strong>. C'est <strong>interdit sur autoroute</strong>.</p>
+<h3>Les sanctions</h3>
 <table class="tbl">
-<tr><th>Excès de plus de...</th><th>Agglomération, zone 30, abords d'école, zone résidentielle</th><th>Autres routes et autoroute</th></tr>
-<tr><td><strong>Retrait immédiat</strong> du permis (décidé par le parquet)</td><td>20 km/h</td><td>30 km/h</td></tr>
-<tr><td><strong>Déchéance</strong> possible par le juge (8 jours à 5 ans)</td><td>30 km/h</td><td>40 km/h</td></tr>
+<tr><th>Excès de vitesse de plus de…</th><th>En agglomération, zone 30, abords d'école, zone résidentielle ou de rencontre</th><th>Ailleurs (hors agglomération, autoroute)</th></tr>
+<tr><td><strong>Retrait immédiat du permis</strong> possible, ordonné par le procureur du Roi ou un officier de police judiciaire</td><td class="num">+20 km/h</td><td class="num">+30 km/h</td></tr>
+<tr><td><strong>Déchéance du droit de conduire</strong> possible, prononcée par le juge</td><td class="num">+20 km/h</td><td class="num">+30 km/h</td></tr>
+<tr><td><strong>Déchéance de 8 jours à 5 ans</strong>, en principe obligatoire : le juge doit se justifier s'il ne la prononce pas</td><td class="num">+30 km/h</td><td class="num">+40 km/h</td></tr>
 </table>
-<div class="retenir"><h4>À retenir</h4>50 en agglomération (30 à Bruxelles), 90 hors agglomération en Wallonie, 70 en Flandre, 120 sur autoroute. Pas de limite spéciale pour les jeunes conducteurs.</div>
+<p>Ces sanctions s'ajoutent à l'amende. La leçon I32 explique les infractions et les sanctions.</p>
+<div class="retenir"><h4>À retenir</h4>En agglomération : 50 km/h en Wallonie et en Flandre, 30 km/h à Bruxelles. Hors agglomération : 90 km/h en Wallonie, 70 km/h en Flandre et à Bruxelles. Sur autoroute : 120 km/h au maximum et 70 km/h au minimum. Zone 30 et zone cyclable : 30 km/h ; zone résidentielle ou de rencontre : 20 km/h. Un panneau C43 remplace la limite générale. Aucune limite spéciale pour les nouveaux conducteurs.</div>
 `,
   quiz: [
-    { q: 'En Flandre, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 0, img: { signs: ['C43:70'] }, e: '70 km/h en Flandre, 90 km/h en Wallonie.' },
-    { q: 'En Wallonie, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 1, g: true, img: { signs: ['C43:90'] }, e: '90 km/h.' },
-    { q: 'Je roule à 127 km/h sur autoroute. Je risque un retrait immédiat du permis', a: ['Oui', 'Non'], c: 1, img: { signs: ['C43:120'] }, e: 'Sur autoroute, retrait immédiat au-delà de 30 km/h de trop (donc plus de 150 km/h).' },
-    { q: 'Je roule à 72 km/h en agglomération (limite 50). Je risque un retrait immédiat', a: ['Oui', 'Non'], c: 0, img: { photo: 'radar' }, e: 'En agglomération, retrait immédiat au-delà de 20 km/h de trop.' },
+    { q: 'En Flandre, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 0, img: { signs: ['C43:70'] }, e: 'Hors agglomération : 70 km/h en Flandre (et à Bruxelles), 90 km/h en Wallonie.' },
+    { q: 'En Wallonie, hors agglomération, sur une route normale, la vitesse maximale est', a: ['70 km/h', '90 km/h', '120 km/h'], c: 1, g: true, img: { signs: ['C43:90'] }, e: 'Hors agglomération en Wallonie : 90 km/h (70 km/h en Flandre et à Bruxelles).' },
+    { q: 'Je roule à 127 km/h sur autoroute. Je risque un retrait immédiat du permis', a: ['Oui', 'Non'], c: 1, img: { signs: ['C43:120'] }, e: 'Sur autoroute, le retrait immédiat est possible au-delà de 30 km/h de trop, donc à plus de 150 km/h. À 127 km/h, c’est une infraction, sans retrait immédiat.' },
+    { q: 'Je roule à 72 km/h en agglomération (limite 50). Je risque un retrait immédiat', a: ['Oui', 'Non'], c: 0, img: { photo: 'radar' }, e: 'En agglomération, le retrait immédiat est possible au-delà de 20 km/h de trop : ici, 22 km/h de trop.' },
     { q: 'Avec mon permis depuis moins de 2 ans, je suis limité à 110 km/h sur autoroute', a: ['Vrai', 'Faux'], c: 1, img: { photo: 'radar2' }, e: 'Il n\'existe pas de limite spéciale pour les jeunes conducteurs en Belgique.' },
-    { q: 'Ce panneau est valable', a: ['Jusqu\'au prochain carrefour', 'Pendant 1 km', 'Jusqu\'à un panneau de fin'], c: 0, img: { signs: ['C43:70'] }, e: 'Un panneau d\'interdiction vaut jusqu\'au prochain carrefour.' },
-    { q: 'Le remorquage avec une corde se fait à', a: ['25 km/h maximum', '50 km/h maximum'], c: 0, g: true, img: { photo: 'camion' }, e: '25 km/h maximum.' }
+    { q: 'Ce panneau est valable', a: ['Jusqu\'au prochain carrefour', 'Pendant 1 km', 'Jusqu\'à un panneau de fin'], c: 0, img: { signs: ['C43:70'] }, e: 'Le C43 vaut jusqu’au prochain carrefour inclus, sauf s’il est placé dans un panneau « ZONE ».' },
+    { q: 'Le remorquage avec une corde se fait à', a: ['25 km/h maximum', '50 km/h maximum'], c: 0, g: true, img: { photo: 'camion' }, e: 'Avec une attache de fortune (corde, sangle) : 25 km/h maximum, seulement jusqu’au lieu de réparation, et jamais sur autoroute.' }
   ]
 },
 {

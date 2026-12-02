@@ -178,13 +178,50 @@
   }
   function questionsOf(ch) { return BANK.filter(function (q) { return q.ch === ch; }); }
 
+  /* Base légale : liens vers le texte officiel consolidé (codedelaroute.be) */
+  var CODE_URL = 'https://www.codedelaroute.be/fr/reglementation/1975120109~hra8v386pu', LOI_URL = 'https://www.codedelaroute.be/fr/reglementation/1968031601~invynqx4tj';
+  var ART_IDS = {"1":"rgppxd5uxd","2":"ugbqbbunmj","3":"tpocbemlln","4":"dnpkhepoab","5":"lcpx84u5ey","6":"c5dt5pkwaz","7":"yumrhkxhul","8":"9sx4xikbzk","9":"um51jthakn","10":"lj6uebxxi7","11":"pcwb5s3qpd","12":"o8jnpzpdda","13":"4ptofkeiqv","14":"3mttvee6hj","15":"mg2amk0cfl","16":"cmkztstawj","17":"6hxotehopv","18":"erbbk3jvfn","19":"96so4qt3uv","20":"yhowmipagr","21":"koe1mmxrxy","22":"th29jmkqia","23":"zo9seludgm","24":"czsvsx9u53","25":"rezwohdwyq","26":"z69awai72y","27":"gngyktn35i","28":"ymtvv8axvw","29":"atzzhdsixs","30":"8ysqrps1xx","31":"qzsamlyxwc","32":"53kvf1piws","33":"obmk16qstw","34":"xj2itjih34","35":"cvd1rs4jws","36":"eky0pngruh","37":"mcm74cm6ef","38":"hraq64qavl","39":"hujdsldnvn","40":"camovihlqs","41":"txq8hgdoav","42":"yxyiui6ybu","43":"pgpoqeioed","44":"kmoyshplpb","45":"jgbxcbf03n","46":"r8axpqw8zp","47":"abu6gufshs","48":"7dinmdxcwg","49":"k7mo3kpio8","50":"ha2ik7vsgd","51":"eie5yu93vl","52":"zdy5m6w6af","53":"obtsuzmbao","55":"fyzfygp2y7","59":"meiuhapbyb","61":"mg2xcgfomk","62":"p9cuz77gbo","63":"lw8ttdtedl","64":"pjeuapwtrv","65":"d8quazowfa","66":"pkpwiowbbk","67":"lqk1sji5wn","68":"twlfl0bocy","69":"bqkj7289ow","70":"eilcifaa1y","71":"q9a8xnjft5","72":"uubflmlajy","73":"ggo4hbemcf","74":"bogok2zg5p","75":"wfdunvea3o","76":"9abqsaiamn","77":"ccbtfct3ms","78":"g0av2wjbk1","79":"qrrpwmcb3m","80":"3elotbehid","81":"jmplderqfs","7bis":"n2db0xnvqr","7ter":"8go3h9duzn","12bis":"u9awbgqjkf","22bis":"wvtzxgfrw0","22ter":"ydjkotxwcj","22quater":"ehc0piwand","22quinquies":"mayc5kyvob","22sexies":"ofiq7svk08","22septies":"8o5h8vaoeo","22octies":"xba1p4hmjx","22novies":"hah4d5gjlc","22decies":"m95ijbz7c5","22undecies":"ks2op4dncm","27bis":"rojsviduq2","27ter":"ql8lahbxqd","27quater":"g8aykzmlzy","30bis":"iruq8skkjr","32bis":"9jvgikai9p","34bis":"t7fkzvhxcw","39bis":"nkvw7bn1rs","40bis":"qfvzkldx1e","40ter":"4itjx2cb4l","43bis":"avydbrpnhy","43ter":"papeerxoaw","45bis":"bsflrkzkv2","47bis":"xjcgui8bti","48bis":"zmdrgtsa6f"};
+  function artLink(n, label) { var id = ART_IDS[String(n).replace(/\..*$/, '')]; return '<a href="' + CODE_URL + (id ? '#' + id : '') + '" target="_blank" rel="noopener">' + (label || 'art. ' + n) + '</a>'; }
+  function baseHTML(list) {
+    var code = [], loi = [], other = [];
+    list.forEach(function (x) {
+      var m = String(x).match(/^(art|loi):(.+)$/);
+      if (!m) other.push(x);
+      else if (m[1] === 'art') code.push(artLink(m[2], m[2]));
+      else loi.push('<a href="' + LOI_URL + '" target="_blank" rel="noopener">' + m[2] + '</a>');
+    });
+    var out = [];
+    if (code.length) out.push('Code de la route, art. ' + code.join(', '));
+    if (loi.length) out.push('loi du 16 mars 1968, art. ' + loi.join(', '));
+    return '<section class="base" aria-label="Base légale"><b>Base légale</b>' + out.concat(other).join(' · ') + '.</section>';
+  }
+  /* Tableaux : chaque cellule reçoit le nom de sa colonne (affichage en fiches sur téléphone) */
+  function stackTables(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.content table.tbl'), function (t) {
+      var rows = t.rows; if (!rows.length || !rows[0].querySelector('th')) return;
+      var labels = [];
+      Array.prototype.forEach.call(rows[0].cells, function (c) { for (var k = 0; k < (c.colSpan || 1); k++) labels.push(c.textContent.replace(/\s+/g, ' ').trim()); });
+      if (labels.length < 3) return;
+      t.classList.add('stack');
+      for (var r = 1; r < rows.length; r++) {
+        var col = 0;
+        Array.prototype.forEach.call(rows[r].cells, function (c) {
+          var span = c.colSpan || 1;
+          if (col > 0) c.setAttribute('data-label', span >= labels.length - 1 ? '' : labels.slice(col, col + span).join(' · '));
+          col += span;
+        });
+      }
+    });
+  }
   function expand(html) {
     return html
       .replace(/\{\{photo:([\w-]+)(?:\|([^}]*))?\}\}/g, function (m, k, cap) { return window.PHOTOS ? PHOTOS.figure(k, cap || '') : ''; })
       .replace(/\{\{(?:scene|agent):[^}]*\}\}/g, '')
       .replace(/\{\{signcap:([^|}]+)\|([^}]+)\}\}/g, function (m, code, cap) { return '<figure>' + sign(code) + '<figcaption>' + cap + '</figcaption></figure>'; })
       .replace(/\{\{sign:([^}]+)\}\}/g, function (m, code) { return sign(code, 64); })
-      .replace(/<table class="tbl">/g, '<div class="tbl-wrap"><table class="tbl">').replace(/<\/table>/g, '</table></div>');
+      .replace(/\{\{signsm:([^}]+)\}\}/g, function (m, code) { return sign(code, 30); })
+      .replace(/\{\{art:([^|}]+)(?:\|([^}]*))?\}\}/g, function (m, n, lab) { return artLink(n, lab); })
+      .replace(/<table class="tbl([^"]*)">/g, '<div class="tbl-wrap"><table class="tbl$1">').replace(/<\/table>/g, '</table></div>');
   }
   function renderImg(img) {
     if (!img || typeof img === 'string') return '';
@@ -821,13 +858,15 @@
     h += '<ul class="lesson-meta"><li>' + (l.part === 'Intro' ? 'Introduction' : 'Partie ' + l.part + ' · leçon ' + l.num) + '</li><li>' + ICO.clock + readMin(l.html) + ' min de lecture</li><li>' + nq + ' questions</li><li>Mis à jour en ' + UPDATED + '</li></ul>';
     if (items.length) h += '<section class="essentiel" aria-labelledby="ess-t"><h2 id="ess-t">L’essentiel</h2><ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
     h += '<div class="content">' + body + '</div>';
+    if (l.base && l.base.length) h += baseHTML(l.base);
     if (rest.length) h += '<section class="mini-test"><h2>Teste-toi sur cette leçon</h2><p class="muted">' + rest.length + ' questions, avec la correction tout de suite.</p>' + rest.map(function (q, n) { return checkHTML(q, 'Question ' + (n + 1) + ' sur ' + rest.length); }).join('') + '<div class="mt-score" hidden></div></section>';
     if (codes.length >= 3) h += '<section class="recap"><h2>Les panneaux de cette leçon</h2><ul class="recap-grid">' + codes.map(function (c) { var inf = SIGNS.info(c); return '<li>' + sign(c, 56) + '<span><b>' + esc(inf.label) + '</b> ' + esc(inf.name) + '</span></li>'; }).join('') + '</ul></section>';
     h += '<div class="done-box"><label class="check big-check" for="l-done"><input type="checkbox" id="l-done"' + (done ? ' checked' : '') + '> <span>J’ai terminé cette leçon</span></label></div>';
     h += '<div class="cta-box"><div><h3>Entraîne-toi sur toute la leçon</h3><p>' + nq + ' questions avec correction</p></div><a class="btn btn-yellow" href="#exercice-' + id + '">Faire les exercices</a></div>';
-    h += '<p class="sources">Sources : Code de la route belge (arrêté royal du 1<sup>er</sup> décembre 1975, version en vigueur en ' + UPDATED + '), SPF Mobilité et Transports, Wallonie.be. Images : <a href="#credits">crédits</a>.</p>';
+    h += '<p class="sources">Sources : <a href="' + CODE_URL + '" target="_blank" rel="noopener">Code de la route belge</a> (arrêté royal du 1<sup>er</sup> décembre 1975, texte consolidé à jour au 30 octobre 2026), loi du 16 mars 1968, SPF Mobilité et Transports, Wallonie.be. Le nouveau Code de la voie publique s’appliquera à partir du 1<sup>er</sup> juin 2027 : ce cours sera mis à jour avant cette date. Images : <a href="#credits">crédits</a>.</p>';
     h += '<nav class="lesson-nav">' + (prev ? '<a class="nav-card" href="#lecon-' + prev.id + '"><small>← Précédente</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nav-card next" href="#lecon-' + next.id + '"><small>Suivante →</small>' + esc(next.title) + '</a>' : '<a class="nav-card next" href="#examen"><small>Terminé →</small>Passer l’examen blanc</a>') + '</nav></article></div>';
     view.innerHTML = h;
+    stackTables(view);
     wireChecks(view, id, nq);
     $('#l-done').onchange = function () { if (this.checked) { markLesson(id); toast('Leçon terminée. Bien joué !'); } else unmarkLesson(id); };
   }
