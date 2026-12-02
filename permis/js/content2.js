@@ -2,29 +2,42 @@
 window.COURSE.push(
 {
   id: 'b7-pietons', part: 'B', num: 7, title: 'Les piétons',
-  summary: 'Trottoir, passage pour piétons et comportement à adopter.',
+  summary: 'Où marchent les piétons, le passage pour piétons et les distances à respecter.',
+  base: ['art:17', 'art:19', 'art:24', 'art:40', 'art:41', 'art:42'],
   html: `
+<p class="chapo">Le piéton est l'usager le plus vulnérable. Le Code impose au conducteur de ne jamais le mettre en danger, et de lui céder le passage dans de nombreuses situations.</p>
 <h3>Où marchent les piétons ?</h3>
-<p>Les piétons utilisent le <strong>trottoir</strong>, l'<strong>accotement</strong> ou les espaces qui leur sont réservés. S'il n'y en a pas, ou s'ils sont <strong>impraticables</strong> (travaux, neige...), ils peuvent marcher sur la <strong>chaussée</strong>. Dans ce cas, tu dois les respecter et ne pas les mettre en danger.</p>
+<p>Sur le trottoir, l'accotement ou les espaces qui leur sont réservés. S'il n'y en a pas, ou s'ils sont impraticables (travaux, neige…), ils peuvent marcher sur la chaussée, le plus près possible du bord.</p>
 <h3>Le passage pour piétons</h3>
-<div class="sign-row">{{signcap:A21|Annonce (150 m)}}{{signcap:F49|Passage pour piétons}}</div>
-{{photo:zebra|Passage pour piétons : ralentis et laisse passer les piétons qui traversent ou qui s’apprêtent à traverser.}}
-<ul>
-  <li>Tu dois <strong>céder le passage</strong> au piéton qui est <strong>engagé</strong> sur le passage <strong>ou qui s'apprête à s'y engager</strong>.</li>
-  <li>Approche le passage à une <strong>vitesse modérée</strong>, prêt à t'arrêter.</li>
-  <li>Il est interdit de <strong>dépasser</strong> un véhicule à 4 roues ou plus à l'approche d'un passage pour piétons qui n'est pas réglé par des feux ou un agent.</li>
-  <li>Il est interdit de <strong>s'arrêter et de stationner</strong> sur le passage et à moins de <strong>5 m avant</strong> celui-ci.</li>
-</ul>
-<h3>Quand tu tournes</h3>
-<p>Quand tu tournes à droite ou à gauche, tu dois laisser passer les <strong>piétons qui traversent</strong> la chaussée dans laquelle tu entres, même s'il n'y a pas de passage marqué.</p>
+<div class="sign-row">{{signcap:A21|A21 : passage pour piétons annoncé}}{{signcap:F49|F49 : passage pour piétons}}</div>
+{{photo:zebra|Passage pour piétons : ralentis et laisse passer les piétons qui traversent ou qui s'apprêtent à traverser.}}
+<table class="tbl">
+<tr><th>Passage…</th><th>Ce que je dois faire</th></tr>
+<tr><td><strong>sans feux ni agent</strong></td><td>M'approcher à allure modérée et <strong>céder le passage</strong> aux piétons engagés ou sur le point de s'engager.</td></tr>
+<tr><td><strong>avec feux ou agent</strong></td><td>Même quand c'est vert pour moi, laisser les piétons engagés terminer leur traversée. Quand c'est fermé pour moi, m'arrêter <strong>avant</strong> le passage.</td></tr>
+</table>
+<div class="regles">
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li><strong>dépasser</strong> un véhicule (autre qu'un vélo) qui s'approche ou s'arrête devant un passage pour piétons ou pour cyclistes sans feux ni agent ;</li>
+    <li>m'engager sur le passage si le trafic risque de m'y immobiliser ;</li>
+    <li>m'arrêter ou stationner sur le passage et <strong>à moins de 5 m avant</strong>.</li>
+  </ul></div>
+  <div class="regle doit"><h4>Je dois aussi</h4><ul>
+    <li>quand je <strong>tourne</strong>, céder le passage aux piétons qui traversent la rue dans laquelle j'entre, même sans passage marqué ;</li>
+    <li>laisser au moins <strong>1 m</strong> entre ma voiture et un piéton qui marche sur la chaussée (<strong>1,5 m</strong> hors agglomération), sinon rouler au pas ;</li>
+    <li>longer à <strong>1 m</strong> au moins un obstacle que les piétons contournent par la chaussée, sinon au pas.</li>
+  </ul></div>
+</div>
 <h3>Les usagers vulnérables</h3>
 <ul>
-  <li><strong>Enfants</strong> et <strong>personnes âgées</strong> : redouble de prudence. Tu ne dois pas forcément t'arrêter, mais tu dois être prêt à le faire.</li>
-  <li>Une personne avec une <strong>canne blanche</strong> ou un <strong>chien guide</strong> : laisse-la traverser.</li>
-  <li><strong>Groupes</strong> (colonnes de piétons, cortèges, colonnes militaires) : il est interdit de <strong>couper</strong> le groupe.</li>
-  <li>Il n'y a <strong>pas d'âge minimum</strong> pour circuler seul à pied.</li>
+  <li>Avec des <strong>enfants</strong>, des <strong>personnes âgées</strong> ou des <strong>personnes handicapées</strong> (canne blanche ou jaune, chaise roulante), redouble de prudence : ralentis et arrête-toi au besoin.</li>
+  <li>Il est interdit de <strong>couper</strong> un cortège, un groupe de piétons, une procession, une colonne militaire ou une course cycliste.</li>
+  <li>Il n'y a pas d'âge minimum pour circuler seul à pied.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Piéton engagé <strong>ou qui va s'engager</strong> sur le passage = je lui cède le passage. Pas d'arrêt à moins de 5 m avant le passage.</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Un piéton qui <strong>attend au bord</strong> du passage, prêt à traverser, est « sur le point de s'engager » : tu dois déjà lui céder le passage.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Au passage pour piétons sans feux : allure modérée et priorité au piéton engagé ou prêt à s'engager. Interdit de dépasser un véhicule qui s'arrête devant le passage. Pas d'arrêt ni de stationnement à moins de 5 m avant. En tournant, je laisse passer les piétons qui traversent. Un piéton sur la chaussée : 1 m d'écart, 1,5 m hors agglomération.</div>
 `,
   quiz: [
     { q: 'Un piéton attend au bord du passage pour piétons, prêt à traverser. Je dois le laisser passer', a: ['Oui', 'Non, il n\'est pas encore engagé'], c: 0, g: true, img: { photo: 'zebra' }, e: 'Tu cèdes le passage au piéton engagé ou qui s\'apprête à s\'engager.' },
@@ -36,34 +49,42 @@ window.COURSE.push(
 },
 {
   id: 'b8-conducteurs', part: 'B', num: 8, title: 'Les conducteurs',
-  summary: 'Être maître de son véhicule : état physique, attention, GSM et comportement.',
+  summary: 'Être maître de son véhicule : état physique, téléphone et écrans, calme et animaux.',
+  base: ['art:8', 'art:10', 'art:50'],
   html: `
+<p class="chapo">Le Code demande d'abord une chose au conducteur : être à tout moment maître de son véhicule. État physique, attention et calme en font partie.</p>
 <h3>Être maître de son véhicule</h3>
-<p>Tout conducteur doit être <strong>en état de conduire</strong>, avoir les <strong>qualités physiques</strong> nécessaires et les connaissances requises. Il doit pouvoir faire à tout moment les manœuvres nécessaires et garder son véhicule sous contrôle.</p>
+<p>Tout conducteur doit être <strong>en état de conduire</strong>, avoir les qualités physiques nécessaires, les connaissances et l'habileté requises, et garder <strong>constamment le contrôle</strong> de son véhicule.</p>
 <ul>
-  <li><strong>Fatigue</strong> : elle allonge ton temps de réaction. Fais une pause toutes les 2 heures.</li>
-  <li><strong>Médicaments</strong> : certains rendent somnolent. Lis la notice (pictogramme triangle).</li>
-  <li><strong>Blessure</strong> (bras dans le plâtre...) : si tu ne peux pas manœuvrer correctement, tu ne peux pas conduire.</li>
+  <li><strong>Fatigue</strong> : elle allonge ton temps de réaction. Fais une pause toutes les 2 heures environ.</li>
+  <li><strong>Médicaments</strong> : certains rendent somnolent. Le pictogramme en triangle sur la boîte avertit d'un effet sur la conduite : lis la notice.</li>
+  <li><strong>Blessure</strong> (bras dans le plâtre…) : si tu ne peux pas manœuvrer correctement, tu ne conduis pas.</li>
 </ul>
-<h3>Le GSM et les distractions</h3>
+<h3>Le téléphone et les écrans</h3>
+<div class="regles">
+  <div class="regle interdit"><h4>Interdit en roulant</h4><ul>
+    <li><strong>utiliser, tenir en main ou manipuler</strong> un appareil électronique mobile avec un écran : GSM, GPS, tablette… ;</li>
+    <li>cela vaut aussi <strong>arrêté à un feu ou dans un embouteillage</strong>.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Permis</h4><ul>
+    <li>l'appareil <strong>fixé dans un support</strong> prévu pour cela, ou un kit mains libres (cela reste une distraction) ;</li>
+    <li>tout manipuler quand le véhicule est <strong>à l'arrêt ou en stationnement</strong> au sens du Code (pas dans la circulation).</li>
+  </ul></div>
+</div>
+<p>Le GSM tenu en main au volant est une infraction du 3<sup>e</sup> degré.</p>
+<h3>Conduire calmement et quitter son véhicule</h3>
 <ul>
-  <li>Il est <strong>interdit de tenir son GSM en main</strong> en conduisant (téléphoner, écrire, lire...), même arrêté à un feu ou dans un embouteillage.</li>
-  <li>C'est permis seulement quand le véhicule est <strong>à l'arrêt réglementaire ou en stationnement</strong>.</li>
-  <li>Un GSM fixé sur un <strong>support</strong> ou un <strong>kit mains libres</strong> est autorisé, mais reste une distraction dangereuse.</li>
-  <li>Le GSM tenu en main au volant est une infraction du <strong>3<sup>e</sup> degré</strong>.</li>
-</ul>
-<h3>Conduire calmement</h3>
-<ul>
-  <li>Rouler <strong>anormalement lentement</strong> sans raison est aussi une infraction : tu gênes les autres.</li>
-  <li>Il est interdit de faire tourner le moteur inutilement à l'arrêt (accélérations au point mort).</li>
-  <li>Les <strong>courses</strong> sur la voie publique sont interdites.</li>
+  <li>Rouler anormalement lentement sans raison, ou freiner brusquement sans nécessité, est une infraction : tu gênes les autres.</li>
+  <li>Il est interdit d'accélérer à répétition au point mort. Ne laisse pas tourner le moteur à l'arrêt sans nécessité.</li>
+  <li>Avant de quitter ta voiture, prends les précautions pour éviter un accident ou un vol : frein de stationnement, et antivol s'il y en a un.</li>
+  <li>Les courses et concours de vitesse sur la voie publique sont interdits.</li>
 </ul>
 <h3>Les animaux et les cavaliers</h3>
 <ul>
-  <li>Près d'animaux, ralentis ; arrête-toi s'ils ont peur.</li>
-  <li>Un cavalier doit avoir au moins <strong>14 ans</strong> pour circuler seul. Les cavaliers sont des <strong>conducteurs</strong> : ils suivent les mêmes règles de priorité que les autres.</li>
+  <li>Près d'animaux de trait, de charge, de monture ou de bétail, ralentis ; arrête-toi s'ils montrent des signes de peur.</li>
+  <li>Un cavalier doit avoir au moins <strong>14 ans</strong>. Les cavaliers sont des conducteurs : la priorité de droite s'applique à eux comme aux autres.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>GSM en main au volant : interdit, sauf à l'arrêt ou en stationnement. Il n'y a pas d'âge maximum pour conduire, mais il faut être en état de le faire.</div>
+<div class="retenir"><h4>À retenir</h4>Le conducteur doit être en état de conduire et garder le contrôle de son véhicule. Interdit de tenir ou manipuler un appareil à écran en roulant, même à l'arrêt dans un bouchon, sauf s'il est fixé dans un support. Pas d'accélérations au point mort. Près des animaux, ralentis et arrête-toi s'ils ont peur.</div>
 `,
   quiz: [
     { q: 'Arrêté dans un embouteillage, je peux écrire un message sur mon GSM tenu en main', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'gsm' }, e: 'Seulement à l\'arrêt réglementaire ou en stationnement, pas dans la circulation.' },
@@ -74,25 +95,40 @@ window.COURSE.push(
 },
 {
   id: 'c9-mma', part: 'C', num: 9, title: 'La MMA et la masse en charge',
-  summary: 'Comprendre les masses d\'un véhicule et ce que permet le permis B.',
+  summary: 'Comprendre la MMA et la masse en charge, ce que permet le permis B et les panneaux de masse.',
+  base: ['art:2', 'art:68', 'arrêté royal du 23 mars 1998 relatif au permis de conduire'],
   html: `
+<p class="chapo">Deux masses figurent dans le Code : celle que ton véhicule peut atteindre au maximum, et celle qu'il a réellement à un moment donné. Elles décident de ce que tu peux conduire avec le permis B et des panneaux qui te concernent.</p>
 <h3>Les deux masses à connaître</h3>
 <table class="tbl">
 <tr><th>Terme</th><th>Ce que c'est</th></tr>
-<tr><td><strong>MMA</strong> – masse maximale autorisée</td><td>Le poids <strong>maximum</strong> que le véhicule peut peser, chargement compris. Elle est fixée et indiquée sur le certificat d'immatriculation.</td></tr>
-<tr><td><strong>Masse en charge (MEC)</strong></td><td>Le poids <strong>réel</strong> du véhicule à un moment donné : véhicule + conducteur + passagers + chargement.</td></tr>
+<tr><td><strong>MMA</strong>, masse maximale autorisée</td><td>Le poids maximum que le véhicule peut atteindre, chargement compris. Elle est fixée par le constructeur et indiquée sur le certificat d'immatriculation.</td></tr>
+<tr><td><strong>Masse en charge</strong></td><td>Le poids réel du véhicule à un moment donné : véhicule, conducteur, passagers et chargement.</td></tr>
 </table>
-<div class="attention">La masse en charge ne peut <strong>jamais dépasser</strong> la MMA.</div>
-<h3>Le permis B</h3>
-<ul>
-  <li>Véhicules avec une <strong>MMA de 3 500 kg maximum</strong>. Au-delà, pour transporter des choses, il faut un permis <strong>C</strong> (ou C1).</li>
-  <li>Maximum <strong>8 places passagers</strong> en plus du conducteur. Au-delà, il faut un permis <strong>D</strong> (ou D1).</li>
-  <li>Remorque : MMA de <strong>750 kg</strong> au maximum, ou plus si la MMA totale de l'ensemble ne dépasse pas <strong>3 500 kg</strong>. Avec une formation complémentaire (code <strong>96</strong>), l'ensemble peut aller jusqu'à 4 250 kg.</li>
-</ul>
+<p>La masse en charge ne peut <strong>jamais dépasser la MMA</strong>.</p>
+<h3>Ce que permet le permis B</h3>
+<div class="regles">
+  <div class="regle peut"><h4>Je peux conduire</h4><ul>
+    <li>un véhicule de <strong>3 500 kg de MMA</strong> au maximum ;</li>
+    <li>avec <strong>8 places passagers</strong> au maximum en plus de la mienne ;</li>
+    <li>avec une remorque de <strong>750 kg de MMA</strong> au maximum, ou plus lourde si l'ensemble ne dépasse pas <strong>3 500 kg</strong> de MMA ;</li>
+    <li>avec la formation complémentaire (code 96), un ensemble jusqu'à <strong>4 250 kg</strong>.</li>
+  </ul></div>
+  <div class="regle interdit"><h4>Il me faut un autre permis</h4><ul>
+    <li>au-delà de 3 500 kg de MMA pour transporter des choses : permis C1 ou C ;</li>
+    <li>au-delà de 8 passagers : permis D1 ou D.</li>
+  </ul></div>
+</div>
 <h3>Les panneaux liés à la masse</h3>
-<div class="sign-row">{{signcap:C21:5,5|Interdit si masse en charge &gt; 5,5 t}}{{signcap:C23|Interdit aux véhicules de transport de choses &gt; 3,5 t}}</div>
-<p>Le panneau <strong>C21</strong> vise la <strong>masse en charge</strong> (le poids réel). Le panneau <strong>C23</strong> vise les véhicules destinés au transport de choses dont la <strong>MMA</strong> dépasse 3,5 t (ou la masse indiquée sur un panneau additionnel).</p>
-<div class="retenir"><h4>À retenir</h4>MMA = maximum autorisé. Masse en charge = poids réel. Masse en charge ≤ MMA. Permis B = MMA 3 500 kg.</div>
+<div class="sign-row">{{signcap:C21:5,5|C21 : interdit si la masse en charge dépasse 5,5 t}}{{signcap:C23|C23 : interdit aux véhicules de transport de choses de plus de 3,5 t}}</div>
+<ul>
+  <li>Le <strong>C21</strong> vise la <strong>masse en charge</strong>, le poids réel au moment où tu passes.</li>
+  <li>Le <strong>C23</strong> vise les véhicules conçus pour transporter des choses dont la <strong>MMA</strong> dépasse 3,5 t, ou la masse indiquée sur un panneau additionnel.</li>
+</ul>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Un camion de 12 t de MMA qui roule à vide (5 t) peut passer un C21 « 5,5 t » : c'est le poids <strong>réel</strong> qui compte. Mais il ne peut pas passer un C23 : là, c'est la <strong>MMA</strong> qui compte.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>MMA : le maximum autorisé, sur le certificat d'immatriculation. Masse en charge : le poids réel, jamais plus que la MMA. Permis B : 3 500 kg de MMA et 8 passagers. Remorque de 750 kg, ou ensemble de 3 500 kg (4 250 kg avec le code 96). C21 : masse en charge ; C23 : MMA.</div>
 `,
   quiz: [
     { q: 'La masse en charge, c\'est', a: ['Le poids maximum autorisé', 'Le poids réel du véhicule chargé', 'Le poids du véhicule vide'], c: 1, img: { signs: ['C21:5,5'] }, e: 'Masse en charge = poids réel à ce moment-là.' },
@@ -103,72 +139,94 @@ window.COURSE.push(
 },
 {
   id: 'c10-chargement', part: 'C', num: 10, title: 'Chargement, passagers et ceinture',
-  summary: 'Bien charger sa voiture, transporter des passagers et des enfants en sécurité.',
+  summary: 'Bien charger sa voiture, la ceinture et le transport des enfants en sécurité.',
+  base: ['art:35', 'art:44', 'art:45', 'art:46', 'art:47', 'art:51'],
   html: `
+<p class="chapo">Un chargement mal arrimé, un passager mal attaché ou un enfant sans siège adapté transforment un simple freinage en accident grave. Le Code fixe des règles précises.</p>
 <h3>Le chargement</h3>
-<ul>
-  <li>Le chargement doit être <strong>bien arrimé</strong> : il ne peut pas tomber, traîner, faire du bruit ou soulever de la poussière.</li>
-  <li>Il ne peut <strong>jamais dépasser l'avant</strong> du véhicule.</li>
-  <li>Il peut dépasser l'<strong>arrière</strong> d'au maximum <strong>1 m</strong> (3 m pour une pièce indivisible).</li>
-  <li>S'il dépasse l'arrière de <strong>plus d'1 m</strong>, il doit être signalé par un <strong>panneau carré de 50 cm à bandes rouges et blanches</strong> (rétroréfléchissant).</li>
-  <li>Largeur maximale : <strong>2,55 m</strong>. Hauteur maximale : <strong>4 m</strong>.</li>
-  <li>Le conducteur doit garder une bonne visibilité et sa liberté de mouvement : au moins <strong>55 cm</strong> de largeur pour le conducteur et <strong>40 cm</strong> par passager avant.</li>
-</ul>
-<div class="info">Si ton chargement tombe sur la route et que tu ne peux pas l'enlever tout de suite, signale-le avec le <strong>triangle de danger</strong>.</div>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>arrimer le chargement pour qu'il ne puisse pas tomber, traîner, faire du bruit ou soulever de la poussière ;</li>
+    <li>garder une bonne visibilité et ma liberté de mouvement : au moins <strong>55 cm</strong> de largeur pour moi et <strong>40 cm</strong> pour chaque personne assise à côté de moi ;</li>
+    <li>signaler un chargement qui dépasse l'arrière de <strong>plus d'1 m</strong> par un panneau carré de 50 cm à bandes rouges et blanches ; la nuit, ajouter un feu rouge vers l'arrière et un catadioptre orange de chaque côté ;</li>
+    <li>signaler avec le triangle de danger un chargement tombé que je ne peux pas relever tout de suite.</li>
+  </ul></div>
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li>un chargement qui dépasse <strong>l'avant</strong> du véhicule ;</li>
+    <li>un dépassement à l'arrière de plus d'<strong>1 m</strong> (3 m pour une longue pièce indivisible) ;</li>
+    <li>une largeur de plus de <strong>2,55 m</strong> ou une hauteur de plus de <strong>4 m</strong>, chargement compris ;</li>
+    <li>plus d'occupants que de places équipées d'une ceinture ou d'un siège enfant homologué.</li>
+  </ul></div>
+</div>
 <h3>La ceinture de sécurité</h3>
-<ul>
-  <li>Obligatoire à <strong>toutes les places équipées</strong>, à l'avant comme à l'arrière.</li>
-  <li>Exceptions : le conducteur qui fait une <strong>marche arrière</strong>, et les personnes avec un certificat médical de dispense. Les <strong>femmes enceintes ne sont pas dispensées</strong>.</li>
-</ul>
+<p>Elle est <strong>obligatoire à toutes les places équipées</strong>, à l'avant comme à l'arrière. Seuls en sont dispensés : le conducteur qui fait une <strong>marche arrière</strong>, le chauffeur de taxi qui transporte un client, et les personnes qui ont obtenu une <strong>dérogation officielle pour raison médicale grave</strong>. Les femmes enceintes ne sont pas dispensées.</p>
 <h3>Transporter des enfants</h3>
-<ul>
-  <li>Un enfant de <strong>moins de 1,35 m</strong> doit être attaché dans un <strong>système de retenue adapté</strong> (siège, rehausseur) à sa taille et à son poids.</li>
-  <li>Un siège <strong>dos à la route</strong> à l'avant : seulement si l'<strong>airbag frontal est désactivé</strong>.</li>
-  <li>Un enfant de moins de 1,35 m sans système de retenue ne peut pas s'asseoir à l'avant. Exception : quand tu transportes <strong>occasionnellement</strong> les enfants d'une autre personne et qu'il n'y a pas assez de sièges, un enfant de 3 ans ou plus peut s'asseoir à l'arrière avec la ceinture.</li>
-  <li>À partir de <strong>1,35 m</strong>, l'enfant utilise la ceinture normale (à l'avant ou à l'arrière).</li>
-</ul>
+<table class="tbl">
+<tr><th>Enfant</th><th>Règle</th></tr>
+<tr><td>Moins de <strong>1,35 m</strong> (et moins de 18 ans)</td><td>Dans un <strong>dispositif de retenue adapté</strong> à sa taille et à son poids (siège, rehausseur).</td></tr>
+<tr><td>Siège bébé <strong>dos à la route</strong> à l'avant</td><td>Seulement si l'<strong>airbag frontal</strong> du passager est désactivé.</td></tr>
+<tr><td>Transport occasionnel, sur une courte distance, sans assez de sièges enfants</td><td>Un enfant de <strong>3 ans ou plus</strong> peut voyager <strong>à l'arrière</strong> avec la ceinture normale. Pas si c'est un parent de l'enfant qui conduit.</td></tr>
+<tr><td>À partir de 1,35 m</td><td>La ceinture normale, à l'avant ou à l'arrière.</td></tr>
+</table>
+<p>Aux places sans ceinture, on ne transporte pas d'enfant de moins de 3 ans ; à l'avant, aucun enfant de moins de 1,35 m.</p>
 <h3>Le siège et l'appuie-tête</h3>
 <ul>
-  <li>Règle d'abord le <strong>siège</strong>, puis les rétroviseurs, puis attache ta ceinture.</li>
-  <li>Le siège est bien réglé si ta <strong>jambe reste légèrement fléchie</strong> quand l'embrayage est enfoncé à fond.</li>
-  <li>Le <strong>haut de l'appuie-tête</strong> doit être au niveau du <strong>sommet du crâne</strong>, le plus près possible de la tête.</li>
+  <li>Règle d'abord le siège, puis les rétroviseurs, puis attache ta ceinture.</li>
+  <li>Le siège est bien réglé si ta jambe reste légèrement fléchie quand l'embrayage est enfoncé à fond.</li>
+  <li>Le haut de l'appuie-tête doit être au niveau du sommet du crâne, le plus près possible de la tête.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Chargement : jamais devant, max 1 m derrière (panneau rouge et blanc au-delà). Ceinture partout. Enfant &lt; 1,35 m = siège adapté.</div>
+<div class="retenir"><h4>À retenir</h4>Chargement : jamais devant, au maximum 1 m derrière, signalé par un panneau rouge et blanc au-delà d'1 m. Ceinture obligatoire à toutes les places équipées, sauf en marche arrière ou avec une dérogation médicale. Enfant de moins d'1,35 m : siège adapté. Siège dos à la route à l'avant : airbag désactivé.</div>
 `,
   quiz: [
     { q: 'Mon chargement dépasse l\'arrière de 1,5 m. Je dois le signaler avec', a: ['Un chiffon rouge', 'Un panneau carré à bandes rouges et blanches', 'Le triangle de danger'], c: 1, img: { photo: 'coffreToit' }, e: 'Au-delà d\'1 m : panneau carré de 50 cm, rouge et blanc, rétroréfléchissant.' },
     { q: 'Le chargement peut dépasser l\'avant de la voiture', a: ['Oui, de 1 m', 'Non, jamais'], c: 1, img: { photo: 'coffreToit' }, e: 'Jamais vers l\'avant.' },
     { q: 'Un enfant de 1,30 m doit voyager', a: ['Avec la ceinture normale', 'Dans un système de retenue adapté', 'Sans rien à l\'arrière'], c: 1, g: true, img: { photo: 'siegeEnfant' }, e: 'En dessous de 1,35 m : système de retenue adapté.' },
     { q: 'Je place un siège bébé dos à la route à l\'avant', a: ['C\'est interdit', 'C\'est permis si l\'airbag est désactivé', 'C\'est toujours permis'], c: 1, g: true, img: { photo: 'siegeEnfant' }, e: 'L\'airbag pourrait écraser le bébé contre le dossier.' },
-    { q: 'Une femme enceinte est dispensée de la ceinture', a: ['Oui', 'Non'], c: 1, img: { photo: 'ceinture' }, e: 'Elle doit la porter (sauf certificat médical).' }
+    { q: 'Une femme enceinte est dispensée de la ceinture', a: ['Oui', 'Non'], c: 1, img: { photo: 'ceinture' }, e: 'Elle doit la porter, sauf si elle a obtenu une dérogation officielle pour raison médicale grave.' }
   ]
 },
 {
   id: 'c11-feux', part: 'C', num: 11, title: 'Les feux et le klaxon',
-  summary: 'Quels feux utiliser, quand et comment ; l\'usage de l\'avertisseur sonore.',
+  summary: 'Quels feux utiliser, quand les éteindre, les clignotants et l’usage du klaxon.',
+  base: ['art:30', 'art:31', 'art:32bis', 'art:33'],
   html: `
-<h3>Les différents feux</h3>
+<p class="chapo">Les feux servent à deux choses : voir et être vu. Le Code dit précisément lesquels allumer, quand, et quand les éteindre pour ne pas éblouir les autres.</p>
+<h3>Quand allumer ses feux ?</h3>
+<p>Entre la <strong>tombée et le lever du jour</strong>, et chaque fois que tu ne vois plus distinctement jusqu'à environ <strong>200 m</strong> (brouillard, pluie, neige, tunnel).</p>
 <table class="tbl">
-<tr><th>Feux</th><th>Quand les utiliser ?</th></tr>
-<tr><td><strong>Feux de position</strong></td><td>Pour <strong>s'arrêter ou stationner</strong> la nuit dans une rue <strong>sans éclairage</strong> (sur la chaussée ou l'accotement). En agglomération, un <strong>feu de stationnement</strong> (côté circulation) peut les remplacer.</td></tr>
-<tr><td><strong>Feux de croisement</strong></td><td>La nuit et quand la visibilité est inférieure à <strong>200 m</strong>. Autorisés aussi en plein jour.</td></tr>
-<tr><td><strong>Feux de route</strong> (« pleins phares »)</td><td>La nuit, sur une route peu éclairée. <strong>Interdits</strong> : quand tu croises un usager (même un piéton), quand tu suis un véhicule à moins de <strong>50 m</strong>, et quand la visibilité est réduite par le brouillard.</td></tr>
-<tr><td><strong>Feux de brouillard avant</strong> (facultatifs)</td><td>Seulement par <strong>brouillard, chute de neige ou forte pluie</strong>. Jamais obligatoires. Ils peuvent remplacer ou accompagner les feux de croisement.</td></tr>
-<tr><td><strong>Feu de brouillard arrière</strong></td><td><strong>Obligatoire</strong> par brouillard ou chute de neige réduisant la visibilité à <strong>moins de 100 m</strong>, et par <strong>forte pluie</strong>. Interdit dans les autres cas.</td></tr>
-<tr><td><strong>Feux de détresse</strong> (tous les clignotants)</td><td>Panne, accident, danger, freinage brusque ou fort ralentissement (sur autoroute, pour prévenir ceux qui suivent), véhicule remorqué. Jamais pour un « stationnement en double file ».</td></tr>
+<tr><th>Feux</th><th>Quand ?</th></tr>
+<tr><td><strong>Feux de croisement</strong></td><td>La nuit et dès que la visibilité tombe sous 200 m. Permis aussi en plein jour.</td></tr>
+<tr><td><strong>Feux de route</strong> (« pleins phares »)</td><td>La nuit, quand la route n'est pas éclairée. À remplacer par les feux de croisement dans les cas ci-dessous.</td></tr>
+<tr><td><strong>Feux de brouillard avant</strong> (facultatifs)</td><td>Seulement par brouillard, chute de neige ou forte pluie. Ils peuvent remplacer les autres feux avant ou s'y ajouter.</td></tr>
+<tr><td><strong>Feu de brouillard arrière</strong></td><td><strong>Obligatoire</strong> par brouillard ou chute de neige qui réduisent la visibilité à moins de <strong>100 m</strong>, et par forte pluie. <strong>Interdit</strong> dans les autres cas.</td></tr>
+<tr><td><strong>Feux de position</strong></td><td>Pour un véhicule arrêté ou stationné la nuit sur une route où il ne se voit pas. En agglomération, un feu de stationnement côté chaussée peut les remplacer.</td></tr>
+<tr><td><strong>Feux de détresse</strong> (tous les clignotants)</td><td>Véhicule en panne ou chargement tombé, et pour avertir d'un risque d'accident imminent (bouchon soudain, freinage brusque). Jamais pour justifier un arrêt interdit.</td></tr>
 </table>
-<div class="info">Brouillard : visibilité de 150 m → feux de croisement (pas les feux de route ; le feu brouillard arrière n'est pas encore permis). Visibilité de 75 m → feu brouillard arrière obligatoire.</div>
+<div class="regles">
+  <div class="regle interdit"><h4>Feux de route : je les éteins</h4><ul>
+    <li>quand j'approche d'un usager qui vient en face, <strong>même un piéton</strong>, ou dès qu'un conducteur me fait un appel de phares parce qu'il est ébloui ;</li>
+    <li>quand je suis un véhicule à <strong>moins de 50 m</strong>, sauf pendant un dépassement ;</li>
+    <li>quand l'éclairage de la rue est continu et suffit pour voir à environ 100 m ;</li>
+    <li>à l'approche d'un tram ou d'un train dont le conducteur risque d'être ébloui.</li>
+  </ul></div>
+</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Brouillard, visibilité de <strong>150 m</strong> : feux de croisement, mais <strong>pas encore</strong> le feu de brouillard arrière. Visibilité de <strong>75 m</strong> : feu de brouillard arrière <strong>obligatoire</strong>. Par brouillard, les feux de route renvoient la lumière et t'éblouissent : utilise les feux de croisement.</p>
+</div>
 <h3>Les clignotants</h3>
-<p>Utilise les clignotants <strong>à temps</strong> avant chaque changement de direction ou de bande, même si la direction est obligatoire. Fréquence normale : <strong>60 à 120 clignotements par minute</strong>. Si une ampoule est grillée, le clignotant bat plus vite.</p>
+<p>Mets ton clignotant à temps avant chaque changement de direction ou de bande, même si la direction est obligatoire. Un clignotant qui bat beaucoup plus vite que d'habitude signale une ampoule grillée.</p>
 <h3>Le klaxon (avertisseur sonore)</h3>
-<ul>
-  <li>Seulement pour <strong>éviter un accident</strong>.</li>
-  <li><strong>Hors agglomération</strong>, de jour, aussi pour prévenir le conducteur que tu vas le dépasser. La nuit, utilise plutôt un appel de phares bref.</li>
-  <li>Jamais pour faire démarrer quelqu'un au feu vert ou pour saluer.</li>
-</ul>
-<h3>Bien voir et être vu</h3>
-<p>Des phares mal réglés <strong>éblouissent</strong> les autres. La nuit, il est plus difficile d'estimer les distances : redouble de prudence.</p>
-<div class="retenir"><h4>À retenir</h4>Feux de route : éteints à moins de 50 m derrière quelqu'un et pour croiser tout usager. Brouillard &lt; 100 m ou forte pluie : feu brouillard arrière obligatoire.</div>
+<div class="regles">
+  <div class="regle peut"><h4>Permis, aussi bref que possible</h4><ul>
+    <li>pour éviter un accident ;</li>
+    <li>hors agglomération, pour prévenir un conducteur que tu vas le dépasser.</li>
+  </ul></div>
+  <div class="regle doit"><h4>La nuit</h4><ul>
+    <li>sauf danger imminent, je remplace le klaxon par un <strong>appel de phares</strong> bref (feux de route et de croisement alternés).</li>
+  </ul></div>
+</div>
+<p>Jamais pour faire démarrer quelqu'un au feu vert ou pour saluer.</p>
+<div class="retenir"><h4>À retenir</h4>Feux allumés la nuit et dès que la visibilité tombe sous 200 m. Feux de route éteints en croisant tout usager et à moins de 50 m derrière un véhicule. Feu de brouillard arrière obligatoire sous 100 m de visibilité par brouillard ou neige, et par forte pluie. Klaxon seulement pour éviter un accident ; la nuit, appel de phares.</div>
 `,
   quiz: [
     { q: 'Brouillard : la visibilité est de 70 m. Le feu de brouillard arrière est', a: ['Interdit', 'Autorisé', 'Obligatoire'], c: 2, img: { photo: 'antibrouillardArriere' }, e: 'Visibilité inférieure à 100 m par brouillard : obligatoire.' },
@@ -176,7 +234,7 @@ window.COURSE.push(
     { q: 'Je croise un piéton la nuit avec mes feux de route', a: ['Je les garde', 'Je passe en feux de croisement'], c: 1, img: { photo: 'routeCampagne' }, e: 'On éteint les feux de route en croisant n\'importe quel usager.' },
     { q: 'Je peux klaxonner pour faire démarrer le conducteur qui tarde au feu vert', a: ['Oui', 'Non'], c: 1, img: { photo: 'feuVert' }, e: 'Le klaxon sert à éviter un accident (ou à prévenir d\'un dépassement hors agglomération).' },
     { q: 'Les feux de brouillard avant sont', a: ['Obligatoires par brouillard', 'Facultatifs', 'Interdits'], c: 1, img: { photo: 'antibrouillardArriere' }, e: 'Ils ne sont jamais obligatoires.' },
-    { q: 'Je peux allumer mes feux de détresse pour m\'arrêter en double file « juste une minute »', a: ['Oui', 'Non'], c: 1, img: { photo: 'embouteillage' }, e: 'Les feux de détresse ne rendent pas un arrêt interdit autorisé.' }
+    { q: 'Je peux allumer mes feux de détresse pour m\'arrêter en double file « juste une minute »', a: ['Oui', 'Non'], c: 1, img: { photo: 'embouteillage' }, e: 'Les feux de détresse servent en cas de panne ou de risque d’accident imminent. Ils ne rendent pas un arrêt interdit autorisé.' }
   ]
 },
 {
