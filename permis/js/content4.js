@@ -242,49 +242,47 @@ window.COURSE.push(
 },
 {
   id: 'i28-alcool', part: 'I', num: 28, title: 'Alcool, drogues et médicaments',
-  summary: 'Les limites légales, les tests et les sanctions.',
+  summary: 'Les limites légales, les tests, les sanctions et ce qui fait vraiment baisser le taux.',
+  base: ['loi:34', 'loi:35', 'loi:37/1', 'loi:55', 'loi:56', 'loi:60', 'loi:61ter'],
   html: `
+<p class="chapo">L'alcool, les drogues et certains médicaments allongent le temps de réaction et faussent le jugement. Les limites sont basses et les contrôles fréquents, même sans infraction.</p>
 <h3>Les limites</h3>
 <table class="tbl">
 <tr><th></th><th>Dans le sang</th><th>Dans l'air expiré</th></tr>
-<tr><td>Tous les conducteurs</td><td><strong>0,5 g/l</strong></td><td><strong>0,22 mg/l</strong></td></tr>
-<tr><td>Conducteurs professionnels (camion, bus, taxi...)</td><td>0,2 g/l</td><td>0,09 mg/l</td></tr>
+<tr><td>Tous les conducteurs, et les accompagnateurs (guide, moniteur)</td><td class="num">0,5 g/l</td><td class="num">0,22 mg/l</td></tr>
+<tr><td>Conducteurs professionnels (camion, bus, taxi…)</td><td class="num">0,2 g/l</td><td class="num">0,09 mg/l</td></tr>
 </table>
-<p>L'<strong>imprégnation alcoolique</strong> se mesure (taux d'alcool). L'<strong>ivresse</strong> est un état : la personne n'a plus le contrôle permanent de ses actes. On peut être ivre avec un taux faible.</p>
+<p>Le taux d'alcool se mesure. L'<strong>ivresse</strong> est un état : la personne n'a plus le contrôle permanent de ses actes. On peut être ivre avec un taux faible.</p>
 <h3>Les tests</h3>
 <ul>
-  <li>Le <strong>test d'haleine</strong> peut être imposé à <strong>tout conducteur</strong>, même sans infraction, à celui qui s'apprête à conduire, et à l'accompagnateur (guide, moniteur).</li>
-  <li>Il n'y a <strong>plus de délai de 15 minutes</strong> : depuis le 1<sup>er</sup> mai 2024, tu dois souffler tout de suite.</li>
-  <li>Résultat <strong>S</strong> (safe) : tu peux continuer. <strong>A</strong> (alerte, 0,22 à 0,35 mg/l) ou <strong>P</strong> (positif, 0,35 mg/l ou plus) : on fait une analyse d'haleine.</li>
-  <li>Une <strong>prise de sang</strong> (par un médecin) est faite si le test d'haleine est impossible.</li>
-  <li><strong>Refuser</strong> le test est puni comme un résultat positif.</li>
+  <li>Le test d'haleine peut être imposé à tout conducteur, même sans infraction, à celui qui s'apprête à conduire et à l'accompagnateur. Tu souffles <strong>tout de suite</strong> : il n'y a pas de délai d'attente.</li>
+  <li>Résultat <strong>S</strong> (safe) : tu peux continuer. <strong>A</strong> (alerte, de 0,22 à 0,35 mg/l) ou <strong>P</strong> (positif, 0,35 mg/l ou plus) : une analyse d'haleine suit.</li>
+  <li>Si le test d'haleine est impossible, un médecin fait une prise de sang.</li>
+  <li><strong>Refuser</strong> le test entraîne les mêmes conséquences qu'un résultat positif.</li>
 </ul>
-<h3>Les sanctions (depuis le 1<sup>er</sup> juillet 2026)</h3>
-<ul>
-  <li>Entre 0,22 et 0,35 mg/l : <strong>interdiction de conduire de 12 heures</strong> et amende.</li>
-  <li>À partir de 0,35 mg/l (0,8 g/l) : interdiction de conduire de 12 heures, amende et <strong>retrait immédiat du permis</strong> possible (15 jours).</li>
-  <li>Ivresse ou taux élevés : amende, <strong>déchéance</strong> du droit de conduire, et même <strong>prison</strong>.</li>
-  <li><strong>Récidive</strong> dans les 3 ans : déchéance d'au moins 3 mois et obligation de repasser les examens (théorique, pratique, médical et psychologique).</li>
-  <li>L'<strong>éthylotest antidémarrage</strong> (alcolock) peut être imposé ; il l'est obligatoirement à partir de 1,8 g/l (sauf décision motivée du juge).</li>
-  <li>Pendant une interdiction temporaire, ton véhicule n'est pas forcément immobilisé : un autre conducteur en état peut le reprendre.</li>
-</ul>
+<h3>Les sanctions</h3>
+<table class="tbl">
+<tr><th>Taux (air expiré)</th><th>Conséquences</th></tr>
+<tr><td>De 0,22 à moins de 0,35 mg/l<br><small>0,5 à 0,8 g/l de sang</small></td><td><strong>Interdiction de conduire de 12 heures</strong>, retrait immédiat du permis possible, amende de 200 à 4 000 € (doublée en cas de récidive dans les 3 ans).</td></tr>
+<tr><td>0,35 mg/l ou plus<br><small>0,8 g/l ou plus</small></td><td>Interdiction de conduire de 12 heures, retrait immédiat possible et sanctions plus lourdes : amendes plus élevées, déchéance du droit de conduire.</td></tr>
+<tr><td>0,78 mg/l ou plus<br><small>1,8 g/l ou plus</small></td><td>Le juge impose en principe l'<strong>éthylotest antidémarrage</strong> (il doit se justifier s'il ne le fait pas).</td></tr>
+<tr><td>Ivresse, récidive</td><td>Déchéance, examens à repasser, et même prison.</td></tr>
+</table>
+<p>Un permis retiré immédiatement est rendu après <strong>15 jours</strong>, sauf si le tribunal de police prolonge le retrait. Pendant l'interdiction de 12 heures, un autre conducteur en état de conduire peut reprendre ton véhicule.</p>
 <h3>Les drogues et les médicaments</h3>
 <ul>
-  <li>Test salivaire en cas d'indice de consommation (et toujours après un accident). Résultat positif : <strong>interdiction de conduire de 12 heures</strong> et retrait immédiat possible.</li>
-  <li>Certains médicaments ont des effets comme l'alcool : lis la notice.</li>
+  <li>Test salivaire en cas de signes de consommation (et après un accident). Résultat positif : <strong>interdiction de conduire de 12 heures</strong> et retrait immédiat possible.</li>
+  <li>Certains médicaments ont des effets comme l'alcool : lis la notice (pictogramme en triangle).</li>
 </ul>
-<h3>Le corps et l'alcool</h3>
-<ul>
-  <li>Il faut environ <strong>1 à 2 heures</strong> pour éliminer un verre standard. Tu peux encore être positif <strong>le lendemain matin</strong>.</li>
-  <li>Seul le <strong>temps</strong> élimine l'alcool : ni le café, ni l'eau, ni le sport. Le café cache la fatigue mais ne fait pas baisser le taux.</li>
-  <li>L'alcool <strong>augmente le temps de réaction</strong> et réduit le champ de vision.</li>
-</ul>
-<div class="retenir"><h4>À retenir</h4>0,5 g/l (0,22 mg/l). Plus de délai de 15 minutes. 12 heures d'interdiction de conduire dès 0,22 mg/l. Seul le temps fait baisser le taux.</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Seul le <strong>temps</strong> élimine l'alcool, environ 1 à 2 heures par verre standard : ni le café, ni l'eau, ni le sport. Tu peux encore être positif <strong>le lendemain matin</strong>.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Limite : 0,5 g/l de sang ou 0,22 mg/l d'air expiré (0,2 g/l pour les professionnels). On souffle tout de suite. Dès 0,22 mg/l : 12 heures d'interdiction de conduire et retrait immédiat possible. Refus = comme un résultat positif. Seul le temps fait baisser le taux.</div>
 `,
   quiz: [
     { q: 'La limite d\'alcool pour un conducteur de voiture (non professionnel) est de', a: ['0,2 g/l de sang', '0,5 g/l de sang', '0,8 g/l de sang'], c: 1, img: { photo: 'alcootest' }, e: '0,5 g/l de sang, soit 0,22 mg/l d\'air expiré.' },
-    { q: 'Un policier me demande de souffler. Je peux demander d\'attendre 15 minutes', a: ['Oui', 'Non'], c: 1, img: { photo: 'alcootest' }, e: 'Ce délai a été supprimé le 1er mai 2024.' },
-    { q: 'L\'analyse d\'haleine indique 0,30 mg/l. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, img: { photo: 'policeMinibus' }, e: 'Depuis le 1er juillet 2026 : 12 heures.' },
+    { q: 'Un policier me demande de souffler. Je peux demander d\'attendre 15 minutes', a: ['Oui', 'Non'], c: 1, img: { photo: 'alcootest' }, e: 'Il n’y a pas de délai d’attente : tu dois souffler tout de suite.' },
+    { q: 'L\'analyse d\'haleine indique 0,30 mg/l. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, img: { photo: 'policeMinibus' }, e: 'Dès 0,22 mg/l d’air expiré : interdiction de conduire de 12 heures, et retrait immédiat du permis possible.' },
     { q: 'Le test de drogue est positif. Je ne peux plus conduire pendant', a: ['3 heures', '6 heures', '12 heures'], c: 2, img: { photo: 'police' }, e: '12 heures (et retrait immédiat possible).' },
     { q: 'Boire du café fait baisser le taux d\'alcool', a: ['Vrai', 'Faux'], c: 1, img: { photo: 'alcootest' }, e: 'Seul le temps élimine l\'alcool.' },
     { q: 'L\'alcool rend le temps de réaction', a: ['Plus court', 'Plus long'], c: 1, img: { photo: 'policeVan' }, e: 'Les réflexes diminuent : le temps de réaction augmente.' },
@@ -293,45 +291,58 @@ window.COURSE.push(
 },
 {
   id: 'i29-accident', part: 'I', num: 29, title: 'Panne, accident et tunnel',
-  summary: 'Sécuriser, alerter, secourir ; le constat ; que faire dans un tunnel.',
+  summary: 'L’équipement obligatoire, la panne, le remorquage, l’accident et le constat, le tunnel.',
+  base: ['art:49', 'art:51', 'art:52', 'art:81'],
   html: `
-<h3>Les accessoires obligatoires</h3>
-<div class="pill-row"><span>Triangle de danger</span><span>Extincteur (à portée de main)</span><span>Trousse de secours</span><span>Veste fluo (1 au moins, pour le conducteur)</span></div>
-<p>Une roue de secours et un cric sont conseillés mais pas obligatoires.</p>
+<p class="chapo">Une panne ou un accident se gère dans un ordre précis : se protéger et protéger les autres, alerter, puis secourir. Le Code fixe aussi tes obligations envers les autres personnes impliquées.</p>
+<h3>Ce qui doit être à bord</h3>
+<ul>
+  <li>un <strong>triangle de danger</strong> ;</li>
+  <li>un <strong>extincteur</strong> ;</li>
+  <li>une <strong>trousse de secours</strong>.</li>
+</ul>
+<p>Garde aussi une <strong>veste de sécurité</strong> à portée de main : sur l'autoroute et la route pour automobiles, tu dois la porter dès que tu sors du véhicule en panne. Une roue de secours et un cric sont conseillés, pas obligatoires.</p>
 <h3>En cas de panne</h3>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>ranger le véhicule comme un véhicule en stationnement, hors de la chaussée si possible ;</li>
+    <li>s'il ne peut être rangé qu'à un endroit où l'arrêt est interdit, le signaler avec le <strong>triangle</strong> : à <strong>30 m</strong> au moins sur les routes ordinaires, <strong>100 m</strong> sur l'autoroute, visible à environ 50 m (en agglomération, plus près si 30 m est impossible) ;</li>
+    <li>ne pas laisser plus de <strong>24 heures</strong> d'affilée sur la voie publique un véhicule hors d'état de rouler.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Je peux aussi</h4><ul>
+    <li>allumer les <strong>feux de détresse</strong> ou placer un feu portatif orange clignotant.</li>
+  </ul></div>
+</div>
+<h3>Remorquer un véhicule en panne</h3>
 <ul>
-  <li>Range-toi si possible en dehors de la chaussée. Allume les <strong>feux de détresse</strong>.</li>
-  <li>Si ton véhicule est un danger pour les autres, place le <strong>triangle</strong> :
-    <ul><li>à au moins <strong>30 m</strong> derrière le véhicule sur une route normale, visible à <strong>50 m</strong> (en agglomération, plus près si 30 m est impossible) ;</li>
-    <li>à au moins <strong>100 m</strong> sur l'autoroute.</li></ul>
-  </li>
-  <li>Si ton véhicule est <strong>correctement stationné</strong>, le triangle n'est pas obligatoire.</li>
-  <li><strong>Veste fluo</strong> obligatoire quand tu sors du véhicule en panne sur l'autoroute ou la route pour automobiles (et conseillée partout).</li>
-  <li>Un véhicule en panne correctement stationné peut rester au maximum <strong>24 heures</strong> sur la voie publique.</li>
-  <li><strong>Remorquage de fortune</strong> (corde, câble) : maximum <strong>25 km/h</strong>, interdit sur autoroute et route pour automobiles ; si plus de 3 m entre les véhicules, signaler le câble avec un morceau d'étoffe rouge ; feux de détresse sur le véhicule remorqué.</li>
+  <li>Attache de fortune (corde, câble) : seulement jusqu'au lieu de réparation, à <strong>25 km/h</strong> au maximum, jamais sur l'autoroute ni la route pour automobiles.</li>
+  <li>Si plus de <strong>3 m</strong> séparent les deux véhicules, l'attache est signalée par un morceau d'<strong>étoffe rouge</strong> ; la nuit, par un feu orange visible de côté.</li>
 </ul>
-<div class="info"><strong>Nouveau Code (1<sup>er</sup> juin 2027) :</strong> après une panne ou un accident, il faudra toujours allumer les feux de détresse ; le triangle ne sera obligatoire que si ce n'est pas possible.</div>
 <h3>En cas d'accident</h3>
-<ol>
-  <li><strong>Sécuriser</strong> : penser d'abord à <strong>ta sécurité</strong> et à celle de la circulation (feux de détresse, veste, triangle) pour éviter un sur-accident.</li>
-  <li><strong>Alerter</strong> : <strong>112</strong> (numéro d'urgence européen) ou 100 ; sur autoroute, de préférence la <strong>borne d'appel</strong>.</li>
-  <li><strong>Secourir</strong> : ne déplace pas un blessé sauf danger immédiat (incendie...), ne lui donne <strong>rien à boire</strong> ni de médicament, n'enlève <strong>pas le casque</strong> d'un motard, comprime une plaie qui saigne (pas de garrot sans formation). Pour vérifier si la personne est consciente, demande-lui de <strong>serrer ta main</strong> ou d'ouvrir la bouche.</li>
-</ol>
-<h3>Le constat</h3>
+<div class="steps">
+  <div class="step"><span>1</span><h4>Sécuriser</h4><p>Feux de détresse, veste, triangle : éviter un deuxième accident.</p></div>
+  <div class="step"><span>2</span><h4>Alerter</h4><p>Le <strong>112</strong> (urgence européenne) ; sur l'autoroute, la borne d'appel donne ta position.</p></div>
+  <div class="step"><span>3</span><h4>Secourir</h4><p>Porter secours aux blessés si c'est nécessaire.</p></div>
+</div>
 <ul>
-  <li><strong>Dégâts matériels seulement</strong> : il faut <strong>déplacer</strong> les véhicules si possible. Vous faites le constat <strong>ensemble</strong> (constat européen) ou vous appelez la police, au choix.</li>
-  <li>La <strong>face avant</strong> du constat se remplit et se signe <strong>ensemble</strong> ; on ne peut plus la modifier ensuite. La face arrière se remplit chacun chez soi.</li>
-  <li>Chaque personne impliquée doit montrer sa <strong>carte d'identité</strong> aux autres personnes impliquées qui la demandent.</li>
-  <li><strong>Blessés</strong> : la police doit venir faire les constatations. Les véhicules peuvent être déplacés après avoir marqué leur position. Si la police ne peut pas venir dans un délai raisonnable, déclaration à la police dans les <strong>24 heures</strong>.</li>
-  <li>Quitter les lieux pour échapper aux constatations = <strong>délit de fuite</strong> (amende, déchéance, prison).</li>
+  <li>Ne déplace pas un blessé, sauf danger immédiat (incendie…). Ne lui donne rien à boire ni aucun médicament. N'enlève pas le casque d'un motard.</li>
+  <li>Comprime une plaie qui saigne. Pour savoir si une personne est consciente, demande-lui de serrer ta main ou d'ouvrir la bouche.</li>
 </ul>
+<h3>Le constat et tes obligations</h3>
+<table class="tbl">
+<tr><th>Accident…</th><th>Ce que je dois faire</th></tr>
+<tr><td><strong>avec dégâts matériels seulement</strong></td><td>Dégager les véhicules si possible. Rester sur place pour faire les constatations <strong>ensemble</strong> (constat européen) ou, si vous n'êtes pas d'accord, permettre à la police de les faire. Si aucun agent ne vient dans un délai raisonnable, déclarer l'accident <strong>dès que possible</strong> à la police. Si la personne lésée est absente, laisser ton nom et ton adresse.</td></tr>
+<tr><td><strong>avec blessés</strong></td><td>Porter secours, rester sur place jusqu'à l'arrivée de la police. Déplacer les véhicules n'est pas obligatoire.</td></tr>
+<tr><td>dans tous les cas</td><td>À partir de 15 ans, montrer ta carte d'identité aux autres personnes impliquées qui la demandent.</td></tr>
+</table>
+<p>La face avant du constat se remplit et se signe ensemble ; on ne la modifie plus ensuite. La face arrière se remplit chacun chez soi. Quitter les lieux pour échapper aux constatations est un <strong>délit de fuite</strong> : amende, déchéance du droit de conduire, voire prison.</p>
 <h3>Dans un tunnel</h3>
 <ul>
-  <li>Allume les <strong>feux de croisement</strong>, garde tes distances, ne fais pas demi-tour.</li>
-  <li>Embouteillage : allume les feux de détresse, garde de l'espace, coupe le moteur si l'arrêt dure.</li>
-  <li><strong>Incendie</strong> : range-toi, coupe le moteur, <strong>laisse la clé sur le contact</strong> et rejoins à pied l'<strong>issue de secours</strong>. Utilise la borne d'appel d'urgence du tunnel plutôt que le GSM.</li>
+  <li>Feux de croisement allumés, distances respectées, jamais de demi-tour ni de marche arrière.</li>
+  <li>Embouteillage : feux de détresse, garde de l'espace devant toi, coupe le moteur si l'arrêt dure.</li>
+  <li>Incendie : range-toi, coupe le moteur, laisse la clé sur le contact et rejoins à pied l'issue de secours. Utilise la borne d'appel du tunnel plutôt que ton GSM.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Triangle : 30 m (100 m sur autoroute), visible à 50 m. Accident : sécuriser, alerter (112), secourir. Blessés : la police doit venir.</div>
+<div class="retenir"><h4>À retenir</h4>À bord : triangle, extincteur, trousse de secours. Triangle à 30 m (100 m sur autoroute), visible à 50 m. Accident : sécuriser, alerter (112), secourir. Dégâts matériels : constat ensemble ou police. Blessés : rester jusqu'à l'arrivée de la police. Délit de fuite : lourdement sanctionné.</div>
 `,
   quiz: [
     { q: 'Panne hors agglomération sur une route normale. Je place le triangle à au moins', a: ['10 m', '30 m', '100 m'], c: 1, img: { photo: 'triangle' }, e: '30 m, visible à 50 m.' },
@@ -345,28 +356,34 @@ window.COURSE.push(
 {
   id: 'i30-eco', part: 'I', num: 30, title: 'Éco-conduite et mobilité',
   summary: 'Consommer moins, polluer moins et choisir le bon moyen de transport.',
+  base: ['art:8', 'art:81'],
   html: `
+<p class="chapo">Conduire plus souplement, c'est consommer moins, polluer moins et rouler plus en sécurité. Et parfois, le meilleur trajet en voiture est celui qu'on ne fait pas.</p>
 <h3>Choisir le bon moyen de déplacement</h3>
-<p>La <strong>mobilité</strong>, c'est l'ensemble de nos déplacements. Pour un petit trajet (moins d'1 km), marche ; jusqu'à quelques kilomètres, prends le vélo ; pense aux transports en commun, au <strong>covoiturage</strong> et aux <strong>voitures partagées</strong> (des voitures utilisées à tour de rôle par plusieurs personnes).</p>
+<p>Pour un petit trajet (moins d'1 km), marche ; jusqu'à quelques kilomètres, prends le vélo. Pense aux transports en commun, au covoiturage et aux voitures partagées.</p>
 <h3>Les bons gestes au volant</h3>
-<ul>
-  <li><strong>Démarre tout de suite</strong>, sans faire chauffer le moteur à l'arrêt ; roule doucement les premiers kilomètres (un moteur froid consomme beaucoup plus).</li>
-  <li><strong>Passe les rapports tôt</strong> : vers <strong>2 000 tr/min</strong> (diesel) ou <strong>2 500 tr/min</strong> (essence).</li>
-  <li><strong>Anticipe</strong> : roule de façon fluide, utilise le <strong>frein moteur</strong>, évite les freinages et accélérations brusques.</li>
-  <li><strong>Coupe le moteur</strong> quand tu attends plus d'une minute (passage à niveau, enfant à l'école...).</li>
-  <li>Ne fais pas d'<strong>accélérations à vide</strong> (au point mort) : c'est interdit et inutile.</li>
-  <li>Rouler longtemps dans un rapport trop bas augmente la consommation et la pollution.</li>
-</ul>
+<div class="regles">
+  <div class="regle interdit"><h4>Interdit par le Code</h4><ul>
+    <li>accélérer à répétition au point mort ;</li>
+    <li>laisser tourner le moteur à l'arrêt sans nécessité ;</li>
+    <li>faire du bruit qui incommode ou effraie, répandre de l'huile ou de la fumée anormale.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Conseils d'éco-conduite</h4><ul>
+    <li>démarre tout de suite, sans faire chauffer le moteur, et roule doucement les premiers kilomètres ;</li>
+    <li>passe les rapports tôt : vers 2 000 tr/min (diesel) ou 2 500 tr/min (essence) ;</li>
+    <li>anticipe, utilise le frein moteur, évite les freinages et accélérations brusques ;</li>
+    <li>coupe le moteur si tu attends plus d'une minute.</li>
+  </ul></div>
+</div>
 <h3>L'entretien et le chargement</h3>
 <ul>
-  <li>Vérifie la <strong>pression des pneus</strong> (à froid) : des pneus sous-gonflés augmentent la consommation et l'usure.</li>
-  <li>Enlève le <strong>coffre de toit</strong> et la <strong>galerie</strong> quand tu ne t'en sers pas ; un porte-vélos à l'arrière consomme moins que sur le toit.</li>
-  <li>La <strong>climatisation</strong> et les <strong>fenêtres ouvertes</strong> à vitesse élevée augmentent la consommation.</li>
-  <li>Un filtre à air encrassé augmente la consommation.</li>
+  <li>Vérifie la pression des pneus, à froid : des pneus sous-gonflés augmentent la consommation et l'usure, et réduisent la sécurité.</li>
+  <li>Enlève le coffre de toit et la galerie quand tu ne t'en sers pas ; un porte-vélos à l'arrière consomme moins que sur le toit.</li>
+  <li>La climatisation, les fenêtres ouvertes à vitesse élevée et un filtre à air encrassé augmentent la consommation.</li>
 </ul>
 <h3>La pollution</h3>
-<p>Les gaz d'échappement contiennent du CO₂ (réchauffement climatique), des oxydes d'azote (NOₓ), des particules fines... Sous le soleil, les oxydes d'azote forment de l'<strong>ozone</strong>. Un véhicule qui fume anormalement ne peut pas circuler. Les grandes villes ont des <strong>zones de basses émissions (LEZ)</strong> où les véhicules les plus polluants sont interdits.</p>
-<div class="retenir"><h4>À retenir</h4>Démarrer sans chauffer, passer les vitesses tôt, anticiper, pneus bien gonflés, pas de coffre de toit inutile.</div>
+<p>Les gaz d'échappement contiennent du CO₂ (réchauffement climatique), des oxydes d'azote (NOₓ) et des particules fines. Sous le soleil, les oxydes d'azote forment de l'ozone. Plusieurs villes ont des <strong>zones de basses émissions</strong> (LEZ) interdites aux véhicules les plus polluants : vérifie les règles avant d'y entrer.</p>
+<div class="retenir"><h4>À retenir</h4>Démarrer sans faire chauffer, passer les vitesses tôt, anticiper. Pas d'accélérations au point mort ni de moteur qui tourne inutilement. Pneus bien gonflés, pas de coffre de toit inutile.</div>
 `,
   quiz: [
     { q: 'En hiver, avant de partir, je', a: ['Fais chauffer le moteur 5 minutes', 'Démarre tout de suite en roulant calmement', 'Accélère à vide pour chauffer plus vite'], c: 1, img: { photo: 'recharge' }, e: 'Faire chauffer à l\'arrêt consomme inutilement.' },
@@ -377,16 +394,24 @@ window.COURSE.push(
 },
 {
   id: 'i31-technique', part: 'I', num: 31, title: 'La technique du véhicule',
-  summary: 'Pneus, freins, ABS, ESP, témoins lumineux, aquaplanage.',
+  summary: 'Pneus, freins, ABS, ESP, aquaplanage, témoins lumineux et entretien.',
+  base: ['art:81', 'règlement technique des véhicules automobiles (arrêté royal du 15 mars 1968)'],
   html: `
+<p class="chapo">Tu n'as pas besoin d'être mécanicien, mais tu dois connaître l'état minimal de ta voiture et réagir correctement quand elle te signale un problème.</p>
 <h3>Les pneus</h3>
-<ul>
-  <li>Profondeur minimale des rainures principales : <strong>1,6 mm</strong>. Le repère <strong>TWI</strong> sur le flanc indique l'emplacement des témoins d'usure.</li>
-  <li>Les pneus <strong>retaillés</strong> (rainures recreusées) sont interdits sur une voiture.</li>
-  <li>Les deux pneus d'un même essieu doivent être du même type et de la même dimension.</li>
-  <li>Vérifie la pression <strong>à froid</strong>. Ne dégonfle jamais les pneus pour la neige.</li>
-  <li><strong>Pneus à clous</strong> : permis seulement du <strong>1<sup>er</sup> novembre au 31 mars</strong>. <strong>Chaînes</strong> : seulement sur route enneigée ou verglacée.</li>
-</ul>
+<div class="regles">
+  <div class="regle doit"><h4>Obligatoire</h4><ul>
+    <li>des rainures principales d'au moins <strong>1,6 mm</strong> de profondeur (le repère TWI sur le flanc montre les témoins d'usure) ;</li>
+    <li>sur un même essieu, deux pneus du même type et de la même dimension.</li>
+  </ul></div>
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li>les pneus retaillés (rainures recreusées) sur une voiture ;</li>
+    <li>les pneus à clous en dehors de la période du 1<sup>er</sup> novembre au 31 mars ;</li>
+    <li>les chaînes sur une route qui n'est pas enneigée ou verglacée.</li>
+  </ul></div>
+</div>
+<p>Vérifie la pression à froid. Ne dégonfle jamais les pneus pour rouler sur la neige.</p>
+<p><strong>205/55 R 16 91V</strong></p>
 <div class="tyre"><span>205</span>/<span>55</span> <span>R</span> <span>16</span> <span>91</span><span>V</span></div>
 <table class="tbl">
 <tr><td><strong>205</strong></td><td>largeur du pneu en mm</td></tr>
@@ -396,36 +421,39 @@ window.COURSE.push(
 <tr><td><strong>91</strong></td><td>indice de charge (charge maximale)</td></tr>
 <tr><td><strong>V</strong></td><td>indice de vitesse (vitesse maximale du pneu)</td></tr>
 </table>
+
 <h3>Les freins et les aides à la conduite</h3>
 <ul>
-  <li><strong>ABS</strong> : empêche les roues de se <strong>bloquer</strong> au freinage, tu peux continuer à diriger la voiture. Témoin ABS allumé : les freins fonctionnent encore, mais va vite au garage.</li>
-  <li><strong>ESP</strong> : système <strong>antidérapage</strong> qui aide à garder la trajectoire (par exemple pour éviter un obstacle).</li>
-  <li>Le <strong>liquide de frein</strong> transmet la pression de la pédale aux freins. Son niveau baisse quand les plaquettes s'usent.</li>
-  <li>Si la voiture tire d'un côté au freinage : les freins sont déséquilibrés.</li>
-  <li>Le servofrein et la direction assistée fonctionnent avec le moteur en marche : ne coupe <strong>jamais le contact</strong> en roulant (en descente non plus).</li>
-  <li>Freinage d'urgence : freine d'abord, débraye seulement juste avant l'arrêt.</li>
+  <li><strong>ABS</strong> : empêche les roues de se bloquer au freinage, tu peux continuer à diriger. Témoin ABS allumé : les freins fonctionnent encore, mais va vite au garage.</li>
+  <li><strong>ESP</strong> : système antidérapage qui aide à garder la trajectoire.</li>
+  <li>Le liquide de frein transmet la pression de la pédale ; son niveau baisse quand les plaquettes s'usent. Une voiture qui tire d'un côté au freinage a des freins déséquilibrés.</li>
+  <li>Le servofrein et la direction assistée ont besoin du moteur : ne coupe jamais le contact en roulant, même en descente.</li>
+  <li>Freinage d'urgence : freine d'abord, débraie seulement juste avant l'arrêt.</li>
 </ul>
 <h3>Les situations difficiles</h3>
 <ul>
-  <li><strong>Aquaplanage</strong> (la voiture « flotte » sur l'eau) : ne freine pas, <strong>débraye</strong>, tiens le volant droit jusqu'à ce que les pneus retrouvent l'adhérence. Le risque augmente avec des pneus usés et la vitesse.</li>
-  <li><strong>Virage</strong> : freine <strong>avant</strong> le virage, pas dedans ; n'accélère pas dans le virage.</li>
+  <li><strong>Aquaplanage</strong> (la voiture « flotte » sur l'eau) : ne freine pas, débraie, tiens le volant droit jusqu'à ce que les pneus retrouvent l'adhérence. Le risque augmente avec la vitesse et des pneus usés.</li>
+  <li><strong>Virage</strong> : freine avant, pas dedans ; n'accélère pas dans le virage.</li>
   <li><strong>Descente</strong> : garde une vitesse engagée pour profiter du frein moteur.</li>
-  <li><strong>Vent latéral</strong> : surtout dangereux en dépassant un camion ou à la sortie d'un tunnel ou d'un bois.</li>
+  <li><strong>Vent latéral</strong> : surtout en dépassant un camion, à la sortie d'un tunnel ou d'un bois.</li>
 </ul>
 <h3>Les témoins lumineux</h3>
-<ul>
-  <li><strong>Rouge</strong> : problème grave, arrête-toi dès que possible (pression d'huile, freins, température...).</li>
-  <li><strong>Orange</strong> : défaut à faire réparer rapidement (ABS, moteur...).</li>
-  <li><strong>Vert / bleu</strong> : simple information (clignotants, feux de croisement ; <strong>bleu = feux de route</strong>).</li>
-</ul>
-<h3>L'huile moteur</h3>
-<p>Elle <strong>lubrifie</strong>, <strong>refroidit</strong> et <strong>nettoie</strong> le moteur.</p>
+<table class="tbl">
+<tr><th>Couleur</th><th>Ce que ça veut dire</th></tr>
+<tr><td><strong>Rouge</strong></td><td>Problème grave (pression d'huile, freins, température) : arrête-toi dès que possible.</td></tr>
+<tr><td><strong>Orange</strong></td><td>Défaut à faire réparer rapidement (ABS, moteur…).</td></tr>
+<tr><td><strong>Vert ou bleu</strong></td><td>Simple information (clignotants, feux de croisement ; bleu : feux de route).</td></tr>
+</table>
+<p>L'huile moteur lubrifie, refroidit et nettoie le moteur.</p>
 <h3>L'entretien et les papiers</h3>
 <ul>
-  <li><strong>Contrôle technique</strong> : premier passage quand le véhicule a <strong>4 ans</strong>, puis régulièrement.</li>
-  <li>La <strong>plaque d'immatriculation</strong> reçue de la DIV se place à l'<strong>arrière</strong> ; une reproduction rétroréfléchissante est obligatoire à l'avant.</li>
+  <li>Contrôle technique : premier passage quand le véhicule a 4 ans, puis régulièrement.</li>
+  <li>La plaque d'immatriculation reçue se place à l'arrière ; une reproduction rétroréfléchissante est obligatoire à l'avant.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Pneus : 1,6 mm minimum. ABS = pas de roues bloquées. ESP = antidérapage. Aquaplanage = débrayer, ne pas freiner.</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>L'ABS ne raccourcit pas toujours la distance de freinage : il t'évite de bloquer les roues pour que tu puisses <strong>continuer à diriger</strong>.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Pneus : 1,6 mm minimum, pneus à clous du 1er novembre au 31 mars. ABS : pas de roues bloquées. ESP : antidérapage. Aquaplanage : débrayer, ne pas freiner. Témoin rouge : s'arrêter dès que possible.</div>
 `,
   quiz: [
     { q: 'La profondeur minimale des rainures des pneus est de', a: ['1 mm', '1,6 mm', '3 mm'], c: 1, img: { photo: 'pneu' }, e: '1,6 mm.' },
@@ -438,36 +466,39 @@ window.COURSE.push(
 },
 {
   id: 'i32-infractions', part: 'I', num: 32, title: 'Les infractions et les sanctions',
-  summary: 'Les 4 degrés d\'infractions, le retrait immédiat et la déchéance.',
+  summary: 'Les 4 degrés d’infractions, la perception immédiate, le retrait immédiat et la déchéance.',
+  base: ['loi:29', 'loi:38', 'loi:40', 'loi:55', 'loi:55bis', 'loi:56'],
   html: `
+<p class="chapo">Toutes les infractions n'ont pas le même poids. La loi les classe en quatre degrés de gravité, et prévoit deux mesures qui touchent directement ton permis : le retrait immédiat et la déchéance.</p>
 <h3>Les 4 degrés d'infractions</h3>
-<p>Les infractions sont classées en <strong>4 degrés</strong> selon leur gravité. Plus le degré est élevé, plus l'amende est lourde.</p>
 <table class="tbl">
-<tr><th>Degré</th><th>Exemples</th></tr>
-<tr><td>1<sup>er</sup> degré</td><td>La plupart des infractions de stationnement, ne pas avoir ses documents...</td></tr>
-<tr><td>2<sup>e</sup> degré</td><td>Infractions qui mettent indirectement en danger (par ex. arrêt ou stationnement dangereux, ne pas laisser assez de distance latérale...).</td></tr>
-<tr><td>3<sup>e</sup> degré</td><td>Mise en danger directe : <strong>GSM en main au volant</strong>, franchir un <strong>feu rouge</strong>, dépassement interdit, refus de priorité...</td></tr>
-<tr><td>4<sup>e</sup> degré</td><td>Les plus graves : franchir un <strong>passage à niveau</strong> fermé, faire <strong>demi-tour ou marche arrière sur l'autoroute</strong>, ne pas s'arrêter à l'ordre d'un agent...</td></tr>
+<tr><th>Degré</th><th>Ce que c'est</th><th>Devant le juge</th></tr>
+<tr><td><strong>1<sup>er</sup> degré</strong></td><td>Les autres infractions : la plupart des infractions de stationnement, ne pas avoir ses documents…</td><td>Amende</td></tr>
+<tr><td><strong>2<sup>e</sup> degré</strong></td><td>Mise en danger indirecte : arrêt ou stationnement dangereux, distance latérale insuffisante…</td><td>Amende plus élevée</td></tr>
+<tr><td><strong>3<sup>e</sup> degré</strong></td><td>Mise en danger directe, ou ne pas obéir à un agent : GSM en main au volant, feu rouge, dépassement interdit, refus de priorité…</td><td>Amende de 240 à 4 000 €</td></tr>
+<tr><td><strong>4<sup>e</sup> degré</strong></td><td>Les plus graves, qui mènent presque toujours à des blessés en cas d'accident, ou ne pas s'arrêter à l'ordre d'un agent : passage à niveau fermé, demi-tour ou marche arrière sur l'autoroute…</td><td>Amende de 320 à 4 000 € <strong>et déchéance</strong> de 8 jours à 5 ans</td></tr>
 </table>
-<p>Pour les infractions moins graves, la police peut proposer une <strong>perception immédiate</strong> (amende payée tout de suite). Sinon, le dossier va au parquet et peut finir devant le <strong>tribunal de police</strong>.</p>
+<p>Pour les infractions moins graves, la police peut proposer une <strong>perception immédiate</strong> (une somme à payer tout de suite). Sinon, le dossier va au parquet et peut finir devant le tribunal de police.</p>
 <h3>Le retrait immédiat du permis</h3>
 <ul>
-  <li>Décidé par le <strong>procureur du Roi</strong> (magistrat) et exécuté par la police, sur place.</li>
-  <li>Exemples : excès de vitesse important, alcool, drogue, délit de fuite, infractions graves.</li>
-  <li>Durée en principe de <strong>15 jours</strong> (prolongeable).</li>
+  <li>Ordonné par le <strong>procureur du Roi</strong> ; pour les grands excès de vitesse, l'alcool (dès 0,22 mg/l) et la drogue, il peut aussi être ordonné sur place par un <strong>officier de police judiciaire</strong>.</li>
+  <li>Exemples : excès de vitesse important, alcool, drogue, délit de fuite, accident grave dû à une faute grave, infractions des 2<sup>e</sup>, 3<sup>e</sup> ou 4<sup>e</sup> degrés désignées par le Roi.</li>
+  <li>Le permis est rendu après <strong>15 jours</strong>, sauf si le tribunal de police prolonge le retrait (jusqu'à 3 mois, renouvelable).</li>
 </ul>
 <h3>La déchéance du droit de conduire</h3>
 <ul>
-  <li>Prononcée par le <strong>juge</strong>, pour une durée de <strong>8 jours à 5 ans</strong> (ou définitive).</li>
+  <li>Prononcée par le <strong>juge</strong>, de <strong>8 jours à 5 ans</strong>, ou définitivement.</li>
   <li>Le juge peut obliger à repasser les examens théorique, pratique, médical ou psychologique.</li>
-  <li>Quand la déchéance est prononcée, tu remets ton permis au greffe dans les <strong>4 jours</strong> qui suivent l'invitation ; elle prend cours le 5<sup>e</sup> jour.</li>
+  <li>Elle prend cours le <strong>5<sup>e</sup> jour</strong> (ouvrable) après l'avertissement du ministère public : tu remets ton permis avant.</li>
 </ul>
-<div class="info">Les conducteurs <strong>débutants</strong> (permis depuis moins de 2 ans) et, depuis le 1<sup>er</sup> juillet 2026, les titulaires d'un <strong>permis provisoire</strong> qui commettent une infraction grave peuvent devoir <strong>repasser les examens</strong>.</div>
-<div class="retenir"><h4>À retenir</h4>4 degrés. Retrait immédiat = décision d'un magistrat. Déchéance = décision du juge (8 jours à 5 ans).</div>
+<div class="piege"><h4>Nouveau conducteur : attention</h4>
+<p>Avec un permis depuis <strong>moins de 2 ans</strong>, ou un permis provisoire, une infraction qui peut entraîner une déchéance oblige le juge à prononcer une déchéance et à exiger au moins la réussite de l'examen théorique ou pratique.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>4 degrés : plus le degré est élevé, plus la sanction est lourde ; au 4e degré, déchéance de 8 jours à 5 ans. Retrait immédiat : procureur du Roi (ou officier de police judiciaire dans certains cas), 15 jours en principe. Déchéance : décidée par le juge.</div>
 `,
   quiz: [
     { q: 'Combien y a-t-il de degrés d\'infractions ?', a: ['3', '4', '5'], c: 1, img: { photo: 'radar' }, e: '4 degrés.' },
-    { q: 'Qui décide du retrait immédiat du permis ?', a: ['Le policier seul', 'Un magistrat (procureur du Roi)', 'La commune'], c: 1, img: { photo: 'radar2' }, e: 'Le policier l\'exécute, mais c\'est le magistrat qui décide.' },
+    { q: 'Le retrait immédiat du permis est ordonné par', a: ['La commune', 'Le procureur du Roi, ou dans certains cas un officier de police judiciaire', 'L’assureur'], c: 1, img: { photo: 'radar2' }, e: 'Le procureur du Roi ordonne le retrait. Pour les grands excès de vitesse, l’alcool et la drogue, un officier de police judiciaire peut aussi l’ordonner sur place.' },
     { q: 'Une déchéance du droit de conduire est prononcée par', a: ['Le juge', 'La police', 'L\'assurance'], c: 0, img: { photo: 'radar' }, e: 'Par le juge, de 8 jours à 5 ans.' },
     { q: 'Tenir son GSM en main au volant est une infraction du', a: ['1er degré', '2e degré', '3e degré'], c: 2, img: { photo: 'gsm' }, e: 'Infraction du 3e degré.' }
   ]
