@@ -731,6 +731,10 @@
     h += '<div class="tile"><span class="tile-big">' + st.exams.length + '</span><div><b>' + st.passed + ' réussi' + (st.passed > 1 ? 's' : '') + '</b><span>examens blancs passés</span></div></div>';
     h += '<div class="tile"><span class="tile-big">' + (st.best >= 0 ? st.best : '–') + '</span><div><b>' + (st.best >= 0 ? '/50' : 'Pas encore') + '</b><span>meilleur score</span></div></div>';
     h += '</div>';
+    if (Date.now() < Date.UTC(2027, 5, 1)) {
+      var after = stu.goal_date && stu.goal_date >= '2027-06-01';
+      h += '<section class="code-note"><p>' + (after ? 'Ton examen est prévu après le <b>1<sup>er</sup> juin 2027</b>, quand le nouveau Code de la voie publique sera en vigueur. À l’examen, ce sont les règles en vigueur ce jour-là qui comptent : les cours seront mis à jour avant cette date.' : 'Le nouveau Code de la voie publique entre en vigueur le <b>1<sup>er</sup> juin 2027</b>. Jusqu’au 31 mai 2027, l’examen suit le code actuel : c’est celui de ces cours.') + '</p><a href="#nouveautes">Ce qui va changer</a></section>';
+    }
     if (next) {
       h += '<section class="panel next-card"><p class="eyebrow">' + (st.done ? 'Ta prochaine leçon' : 'Par où commencer') + '</p><div class="next-in">' + thumb(next) + '<div><h2>' + esc(next.title) + '</h2><p class="muted">' + esc(next.summary) + '</p><a class="btn btn-primary" href="#lecon-' + next.id + '">' + (st.done ? 'Reprendre' : 'Commencer la première leçon') + '</a></div></div></section>';
     } else {
@@ -1641,12 +1645,12 @@
     view.innerHTML = h + '</article>';
   }
   function nouveautes() {
-    var h = '<article class="read">' + pageHead('Nouveautés du code', 'Contenu vérifié selon le code de la route belge en vigueur (novembre 2026).', 'A51');
+    var h = '<article class="read">' + pageHead('Nouveautés du code', 'Contenu vérifié en décembre 2026 avec le Code de la route belge (texte consolidé au 30 octobre 2026).', 'A51');
     h += '<h2>Ce qui a changé récemment</h2><ul>';
-    ['Contrôle d’alcool : plus de délai de 15 minutes avant de souffler (depuis le 1er mai 2024).', 'Taux d’alcool entre 0,22 et 0,35 mg/l : interdiction de conduire de 12 heures (depuis le 1er juillet 2026).', 'Dépasser un cycliste : au moins 1 m en agglomération, 1,5 m hors agglomération.', 'Bruxelles : 30 km/h par défaut en agglomération (depuis 2021).', 'Couloir de secours obligatoire dans les embouteillages (depuis le 1er octobre 2020).', 'Théorie et pratique dans la même région (depuis le 1er janvier 2026).'].forEach(function (t) { h += '<li>' + t + '</li>'; });
-    h += '</ul><h2>Ce qui changera le 1<sup>er</sup> juin 2027</h2><p>Le nouveau Code de la voie publique a été reporté au 1<sup>er</sup> juin 2027. Jusque-là, les règles de ce site restent valables. Changements annoncés :</p><ul>';
-    ['Distance de 1 m avec les piétons (1,5 m hors agglomération).', 'Panne ou accident : feux de détresse obligatoires ; triangle à 100 m si ce n’est pas possible.', 'Fin du stationnement alterné semi-mensuel.', 'Arrêt interdit sur les bandes bus et les places pour personnes handicapées.', 'Distance de 2 secondes obligatoire au-dessus de 50 km/h.', 'Enfants à vélo sur le trottoir jusqu’à 11 ans.'].forEach(function (t) { h += '<li>' + t + '</li>'; });
-    h += '</ul><p>Les cours et les questions seront mis à jour avant l’entrée en vigueur du nouveau code.</p><p class="muted small">Sources : Wallonie.be, SPF Mobilité, codedelaroute.be, police.be. Panneaux : modèles officiels. Photos : Wikimedia Commons, voir <a href="#credits">Crédits</a>.</p></article>';
+    ['Contrôle d’alcool : plus de délai d’attente de 15 minutes avant de souffler.', 'Dès 0,22 mg/l d’air expiré : interdiction de conduire de 12 heures, et retrait immédiat du permis possible.', 'Dépasser un cycliste : au moins 1 m en agglomération, 1,5 m hors agglomération.', 'Bruxelles : 30 km/h par défaut en agglomération (depuis 2021).', 'Couloir de secours obligatoire quand une file se forme (article 9.8).', 'Théorie et pratique dans la même région (depuis le 1er janvier 2026).'].forEach(function (t) { h += '<li>' + t + '</li>'; });
+    h += '</ul><h2>Ce qui changera le 1<sup>er</sup> juin 2027</h2><p>Le nouveau Code de la voie publique (fédéral, avec les codes de Bruxelles, de Flandre et de Wallonie) entrera en vigueur le 1<sup>er</sup> juin 2027, avec plus de 45 panneaux et symboles nouveaux ou modernisés. Jusqu’au 31 mai 2027, ce sont les règles actuelles qui s’appliquent, à l’examen aussi : ce sont celles de ce site.</p><p>Les cours et les questions seront mis à jour avant le 1<sup>er</sup> juin 2027, à partir des textes officiels.</p>';
+    h += '<h2>Mises à jour du site</h2><ul><li><b>Décembre 2026</b> : les 34 leçons ont été relues article par article avec le texte officiel. Erreurs corrigées (par exemple les limitations de vitesse à Bruxelles et sur les routes à chaussée centrale, les panneaux A27 et A29, le retrait immédiat du permis), questions ajoutées, et une base légale sous chaque leçon.</li></ul>';
+    h += '<p class="muted small">Sources : <a href="' + CODE_URL + '" target="_blank" rel="noopener">Code de la route</a> et <a href="' + LOI_URL + '" target="_blank" rel="noopener">loi relative à la police de la circulation routière</a> (codedelaroute.be), <a href="https://be.brussels/fr/transport-mobilite/securite-routiere/code-de-la-route" target="_blank" rel="noopener">be.brussels</a>, Wallonie.be. Panneaux : modèles officiels. Photos : Wikimedia Commons, voir <a href="#credits">Crédits</a>.</p></article>';
     view.innerHTML = h;
   }
   function legal(which) {

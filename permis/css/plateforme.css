@@ -574,3 +574,8 @@ html:has(.adm-dlg[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   .tbl.stack td > small { grid-column: 2; margin-top: -4px; }
 }
+
+/* Annonce du nouveau Code (tableau de bord) */
+.code-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 14px; padding: 12px 16px; border-radius: var(--radius); background: var(--blue-soft); border-left: 5px solid var(--blue); }
+.code-note p { margin: 0; flex: 1 1 320px; }
+.code-note a { font-weight: 700; white-space: nowrap; }
