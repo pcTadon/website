@@ -2,23 +2,31 @@
 window.COURSE.push(
 {
   id: 'e14-croisement', part: 'E', num: 14, title: 'Le croisement',
-  summary: 'Rencontrer un usager qui vient en sens inverse : qui passe, et comment.',
+  summary: 'Rencontrer un usager qui vient en sens inverse : comment croiser et qui passe en premier.',
+  base: ['art:15', 'art:19', 'art:30', 'art:67'],
   html: `
-<p><strong>Croiser</strong>, c'est rencontrer un usager qui vient <strong>en sens inverse</strong>.</p>
+<p class="chapo">Croiser, c'est rencontrer un usager qui vient en sens inverse. Sur une route étroite ou encombrée, il faut savoir qui passe en premier.</p>
 <h3>Les règles de base</h3>
-<ul>
-  <li>Le croisement se fait <strong>par la droite</strong> : chacun reste sur sa droite.</li>
-  <li>Garde une <strong>distance latérale suffisante</strong> et, si nécessaire, serre à droite ou ralentis.</li>
-  <li>Si la route est trop étroite, tu peux utiliser un <strong>accotement de plain-pied</strong>, sans mettre en danger ceux qui s'y trouvent. Jamais un accotement en saillie.</li>
-  <li>La nuit, passe en <strong>feux de croisement</strong> pour croiser tout usager.</li>
-</ul>
-<h3>Un obstacle sur la route</h3>
-<p>Le conducteur qui a l'<strong>obstacle de son côté</strong> (voitures stationnées, travaux...) doit <strong>céder le passage</strong> à celui qui vient en face. Un véhicule de police <strong>sans sirène</strong> n'a pas de priorité particulière.</p>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>croiser <strong>par la droite</strong> ;</li>
+    <li>laisser une distance latérale suffisante et, au besoin, serrer à droite ;</li>
+    <li>si un <strong>obstacle</strong> ou d'autres usagers gênent ma progression, ralentir et au besoin m'arrêter pour laisser passer ceux qui viennent en face ;</li>
+    <li>la nuit, passer en feux de croisement pour croiser tout usager.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Je peux</h4><ul>
+    <li>sur une route trop étroite, emprunter l'<strong>accotement de plain-pied</strong> ou la <strong>bande latérale</strong>, sans mettre en danger ceux qui s'y trouvent (jamais un accotement en saillie) ;</li>
+    <li>croiser un tram par la gauche si c'est impossible à droite (passage étroit, véhicule arrêté, obstacle), sans gêner personne.</li>
+  </ul></div>
+</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Celui qui a l'obstacle <strong>de son côté</strong> (voitures garées, travaux) laisse passer celui qui vient en face, même si c'est une voiture de police sans sirène.</p>
+</div>
 <h3>Les panneaux de passage étroit</h3>
-<div class="sign-row">{{signcap:B19|Je cède le passage à ceux qui viennent en face}}{{signcap:B21|J'ai la priorité sur ceux qui viennent en face}}</div>
-<h3>Deux véhicules qui tournent à gauche face à face</h3>
-<p>En Belgique, ils se croisent <strong>par la droite</strong> : chacun passe <strong>derrière</strong> l'autre (« tourner autour du centre du carrefour »), sauf si le marquage au sol indique autre chose.</p>
-<div class="retenir"><h4>À retenir</h4>On croise par la droite. Obstacle de mon côté = je laisse passer celui qui vient en face.</div>
+<div class="sign-row">{{signcap:B19|B19 : je cède le passage à ceux qui viennent en face}}{{signcap:B21|B21 : j'ai la priorité sur ceux qui viennent en face}}</div>
+<h3>Deux voitures qui tournent à gauche face à face</h3>
+<p>Le Code demande de tourner à gauche <strong>le plus largement possible</strong>, pour aborder la nouvelle rue par la droite. Deux voitures qui tournent à gauche face à face passent donc <strong>chacune derrière l'autre</strong>, autour du centre du carrefour, sauf si un marquage au sol indique de passer devant.</p>
+<div class="retenir"><h4>À retenir</h4>On croise par la droite. Obstacle de mon côté : je laisse passer celui qui vient en face. Route étroite : accotement de plain-pied ou bande latérale, jamais l'accotement en saillie. B19 : je cède le passage ; B21 : j'ai la priorité.</div>
 `,
   quiz: [
     { q: 'Des voitures sont stationnées de mon côté. Une voiture arrive en face. Qui doit céder le passage ?', a: ['Moi', 'La voiture d’en face'], c: 0, g: true, img: { signs: ['A7a'] }, e: 'L\'obstacle est de ton côté : tu laisses passer celui qui vient en face.' },
@@ -29,41 +37,44 @@ window.COURSE.push(
 },
 {
   id: 'e15-depasser', part: 'E', num: 15, title: 'Dépasser',
-  summary: 'Comment dépasser correctement, par la gauche ; les cas où l\'on dépasse par la droite.',
+  summary: 'Préparer et réussir un dépassement par la gauche ; les cas où l’on dépasse par la droite.',
+  base: ['art:16', 'art:33', 'art:40', 'art:40ter'],
   html: `
-<p><strong>Dépasser</strong>, c'est passer devant un usager qui roule <strong>dans le même sens</strong>. Un véhicule à l'arrêt ou stationné, on ne le dépasse pas : on le <strong>contourne</strong>.</p>
+<p class="chapo">Dépasser, c'est passer devant un usager qui roule dans le même sens. C'est la manœuvre la plus dangereuse sur une route à double sens : elle se prépare.</p>
+<p>Un véhicule à l'arrêt ou en stationnement, on ne le dépasse pas : on le contourne.</p>
 <h3>On dépasse par la gauche</h3>
-<p>Avant de dépasser, vérifie que :</p>
-<ul>
-  <li>tu vois assez loin et <strong>personne n'arrive en face</strong> ;</li>
-  <li>personne derrière toi n'a <strong>déjà commencé à te dépasser</strong> ;</li>
-  <li>le conducteur devant n'a pas annoncé qu'il allait lui-même dépasser ou tourner à gauche ;</li>
-  <li>tu peux dépasser <strong>rapidement</strong> sans dépasser la vitesse maximale ;</li>
-  <li>tu as la place pour <strong>revenir à droite</strong> sans gêner ;</li>
-  <li>aucun panneau ni marquage ne l'interdit.</li>
-</ul>
-<div class="steps small">
-  <div class="step"><span>1</span><p>Rétroviseurs + angle mort</p></div>
-  <div class="step"><span>2</span><p>Clignotant gauche</p></div>
-  <div class="step"><span>3</span><p>Dépasser vite, avec assez d'espace</p></div>
-  <div class="step"><span>4</span><p>Clignotant droit et revenir à droite sans couper la route</p></div>
+<div class="regles">
+  <div class="regle doit"><h4>Avant de dépasser, je vérifie</h4><ul>
+    <li>que je vois assez loin et que personne n'arrive en face ;</li>
+    <li>que personne derrière moi n'a déjà commencé à me dépasser ;</li>
+    <li>que le conducteur devant n'a pas annoncé qu'il allait lui-même dépasser ou tourner à gauche ;</li>
+    <li>que je peux dépasser rapidement <strong>sans dépasser la vitesse maximale</strong> ;</li>
+    <li>que j'aurai la place pour revenir à droite sans gêner ;</li>
+    <li>qu'aucun panneau ni marquage ne l'interdit.</li>
+  </ul></div>
+</div>
+<div class="steps">
+  <div class="step"><span>1</span><h4>Regarder</h4><p>Rétroviseurs, puis angle mort.</p></div>
+  <div class="step"><span>2</span><h4>Annoncer</h4><p>Clignotant gauche.</p></div>
+  <div class="step"><span>3</span><h4>Dépasser</h4><p>Rapidement, avec assez d'espace latéral.</p></div>
+  <div class="step"><span>4</span><h4>Revenir</h4><p>Clignotant droit, sans couper la route.</p></div>
 </div>
 <h3>Les distances latérales</h3>
-<ul>
-  <li>Piétons, cyclistes, cyclomotoristes, trottinettes : au moins <strong>1 m en agglomération</strong> et <strong>1,5 m hors agglomération</strong>.</li>
-  <li>Autres véhicules : une distance latérale suffisante.</li>
-</ul>
-<h3>Le klaxon et les phares</h3>
-<p>Hors agglomération, tu peux prévenir le conducteur devant par un coup de klaxon (de jour) ou un appel de phares bref (de nuit).</p>
+<table class="tbl cmp">
+<tr><th>Usager dépassé</th><th>{{signsm:F1}}En agglomération</th><th>{{signsm:F3}}Hors agglomération</th></tr>
+<tr><td>Piéton, cycliste, cyclomoteur à deux roues, trottinette</td><td class="num">1 m</td><td class="num">1,5 m</td></tr>
+<tr><td>Autre véhicule</td><td colspan="2">Une distance latérale suffisante</td></tr>
+</table>
+<p>Hors agglomération, tu peux prévenir le conducteur devant toi d'un coup de klaxon bref le jour ; la nuit, d'un appel de phares.</p>
 <h3>Quand on dépasse par la droite</h3>
 <ul>
-  <li>Le véhicule devant toi a mis son <strong>clignotant gauche</strong> et s'est placé à gauche pour tourner : tu le dépasses <strong>par la droite</strong>, sans rouler sur une piste cyclable ni au-delà de la ligne de bord.</li>
-  <li>Les <strong>trams</strong> se dépassent <strong>par la droite</strong>. Si c'est impossible (manque de place, travaux) ou si les rails sont du côté droit, tu peux dépasser par la gauche, prudemment.</li>
-  <li>Quand on roule <strong>en files</strong> (trafic dense), avancer plus vite dans la file de droite n'est pas un dépassement.</li>
+  <li>Le véhicule devant toi a mis son clignotant gauche et s'est placé à gauche pour tourner : tu le dépasses <strong>par la droite</strong>, sans rouler sur une piste cyclable ni au-delà de la ligne de bord.</li>
+  <li>Les <strong>trams</strong> se dépassent par la droite. Si c'est impossible (place insuffisante, rails du côté droit), tu peux les dépasser par la gauche, prudemment.</li>
+  <li>Quand on roule en files dans un trafic dense, avancer plus vite dans une file que dans l'autre n'est pas un dépassement.</li>
 </ul>
 <h3>Être dépassé</h3>
 <p>Serre à droite et <strong>n'accélère pas</strong>.</p>
-<div class="retenir"><h4>À retenir</h4>Dépasser = par la gauche, en commençant par le rétroviseur. Tram = par la droite. Véhicule qui tourne à gauche = par la droite.</div>
+<div class="retenir"><h4>À retenir</h4>On dépasse par la gauche, en commençant par les rétroviseurs et l'angle mort. Jamais au-dessus de la vitesse maximale. Dépasser un vélo ou un piéton : 1 m en agglomération, 1,5 m hors agglomération. Tram et véhicule qui tourne à gauche : par la droite. Quand on est dépassé, on n'accélère pas.</div>
 `,
   quiz: [
     { q: 'Pour dépasser, je commence par', a: ['Mettre le clignotant', 'Regarder dans le rétroviseur', 'Accélérer'], c: 1, img: { photo: 'camionDepasse' }, e: 'D\'abord les rétroviseurs (et l\'angle mort), ensuite le clignotant.' },
@@ -75,33 +86,38 @@ window.COURSE.push(
 },
 {
   id: 'e16-interdit', part: 'E', num: 16, title: 'Quand le dépassement est interdit',
-  summary: 'Virages, sommets de côte, carrefours, passages pour piétons, passages à niveau, panneaux et lignes.',
+  summary: 'Virages, sommets de côte, carrefours, passages pour piétons, passages à niveau, ralentisseurs, panneaux et lignes.',
+  base: ['art:17', 'art:22ter', 'art:68', 'art:72'],
   html: `
-<p>Dans les situations suivantes, il est interdit de dépasser par la gauche <strong>un véhicule à plus de deux roues, un véhicule remorqué ou un deux-roues motorisé</strong> (moto, cyclomoteur). Les <strong>cyclistes</strong> (et trottinettes) peuvent encore être dépassés s'il y a la place et la visibilité.</p>
+<p class="chapo">Dans certaines situations, le Code interdit de dépasser par la gauche un <strong>véhicule à plus de deux roues</strong>, un <strong>véhicule attelé</strong> ou un <strong>deux-roues à moteur</strong>. En pratique, on ne peut alors dépasser que les vélos, s'il y a la place et la visibilité.</p>
+<h3>Les situations d'interdiction</h3>
 <table class="tbl">
 <tr><th>Situation</th><th>Règle</th></tr>
-<tr><td>{{sign:A1a}} Virage ou {{sign:A5}} sommet de côte</td><td>Interdit quand la <strong>visibilité est insuffisante</strong>. Permis si la route a des bandes et que tu ne franchis pas une ligne continue.</td></tr>
-<tr><td>{{sign:B17}} Carrefour où s'applique la <strong>priorité de droite</strong></td><td>Interdit (sauf cyclistes).</td></tr>
-<tr><td>{{sign:A45}} Passage à niveau <strong>sans barrières</strong></td><td>Interdit (sauf cyclistes). Permis aux passages à niveau avec barrières ou quand le feu blanc clignote.</td></tr>
-<tr><td>{{sign:F49}} À l'approche d'un <strong>passage pour piétons</strong> ou pour cyclistes</td><td>Interdit de dépasser un véhicule qui approche, ralentit ou s'arrête devant le passage.</td></tr>
+<tr><td>{{sign:A1a}} Virage ou {{sign:A5}} sommet de côte</td><td>Interdit quand la visibilité est insuffisante, sauf si tu peux dépasser sans franchir la ligne blanche continue qui délimite la partie réservée à la circulation en sens inverse.</td></tr>
+<tr><td>{{sign:B17}} Carrefour où s'applique la priorité de droite</td><td>Interdit (sauf les vélos).</td></tr>
+<tr><td>{{sign:B1}} Autre carrefour où tu dois céder le passage</td><td>Interdit (sauf les vélos).</td></tr>
+<tr><td>{{sign:A45}} Passage à niveau sans barrières</td><td>Interdit (sauf les vélos). Permis s'il y a des barrières ou des feux de circulation.</td></tr>
+<tr><td>{{sign:F49}} Passage pour piétons ou pour cyclistes sans feux ni agent</td><td>Interdit de dépasser un véhicule qui s'en approche ou s'arrête devant : un piéton peut être caché.</td></tr>
+<tr><td>{{sign:A14}} Dispositif surélevé</td><td>Interdit.</td></tr>
 </table>
 <h3>Les panneaux</h3>
-<div class="sign-row">{{signcap:C35|Interdiction de dépasser}}{{signcap:C37|Fin}}{{signcap:C39|Interdit aux camions de dépasser}}</div>
+<div class="sign-row">{{signcap:C35|C35 : interdiction de dépasser}}{{signcap:C37|C37 : fin de l'interdiction}}{{signcap:C39|C39 : interdit aux camions de dépasser}}</div>
 <ul>
-  <li><strong>C35</strong> : interdit de dépasser par la gauche un véhicule à plus de deux roues ou remorqué. Tu peux donc dépasser une moto, un cyclomoteur ou un vélo. Valable jusqu'au prochain carrefour ou jusqu'au C37.</li>
-  <li><strong>C39</strong> : seuls les camions (MMA &gt; 3,5 t) ne peuvent pas dépasser. Une voiture peut dépasser un camion.</li>
+  <li><strong>C35</strong> : interdit de dépasser par la gauche un véhicule à plus de deux roues ou attelé. Tu peux donc dépasser une moto, un cyclomoteur à deux roues ou un vélo. Valable jusqu'au prochain carrefour inclus, ou jusqu'au C37.</li>
+  <li><strong>C39</strong> : seuls les véhicules de transport de choses de plus de 3,5 t ne peuvent pas dépasser. Ta voiture peut dépasser un camion.</li>
 </ul>
-<h3>Les lignes</h3>
-<ul>
-  <li><strong>Ligne continue</strong> : interdit de la franchir.</li>
-  <li><strong>Ligne double</strong> : la ligne <strong>de ton côté</strong> décide. Discontinue de ton côté : tu peux franchir pour dépasser.</li>
-</ul>
-<h3>Tripler</h3>
-<ul>
-  <li>Sur une route à double sens, il est interdit de dépasser une voiture qui est elle-même en train de dépasser une autre voiture (« tripler »). Tu peux dépasser une voiture qui dépasse un deux-roues.</li>
-  <li>Avec au moins 3 bandes dans le même sens (autoroute à 3 bandes), c'est permis.</li>
-</ul>
-<div class="retenir"><h4>À retenir</h4>Virage ou côte sans visibilité, carrefour à priorité de droite, passage à niveau sans barrières : on ne dépasse que les vélos. Passage pour piétons : on ne dépasse pas.</div>
+<h3>Les lignes et le « triplement »</h3>
+<div class="regles">
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li>franchir une <strong>ligne continue</strong> ; avec une ligne double, c'est la ligne de ton côté qui compte ;</li>
+    <li>sur une route à double sens, dépasser un véhicule qui dépasse lui-même un autre véhicule (<strong>« tripler »</strong>).</li>
+  </ul></div>
+  <div class="regle peut"><h4>Permis</h4><ul>
+    <li>dépasser une voiture qui dépasse elle-même un vélo, un cyclomoteur à deux roues ou une moto ;</li>
+    <li>tripler quand il y a au moins <strong>3 bandes</strong> dans ton sens.</li>
+  </ul></div>
+</div>
+<div class="retenir"><h4>À retenir</h4>Virage ou côte sans visibilité, carrefour où je dois céder le passage ou à priorité de droite, passage à niveau sans barrières : je ne dépasse que les vélos. Devant un passage pour piétons, je ne dépasse pas le véhicule qui ralentit. C35 : je peux dépasser les deux-roues. C39 : seulement pour les camions.</div>
 `,
   quiz: [
     { q: 'Après ce panneau, je peux dépasser une moto', a: ['Oui', 'Non'], c: 0, img: { signs: ['C35'] }, e: 'Le C35 interdit de dépasser les véhicules à plus de deux roues. Une moto peut être dépassée.' },
@@ -115,77 +131,87 @@ window.COURSE.push(
 },
 {
   id: 'f17-agents', part: 'F', num: 17, title: 'Les agents qualifiés',
-  summary: 'Leurs gestes et l\'ordre des priorités entre agents, feux, panneaux et règles.',
+  summary: 'Leurs gestes, ceux à qui tu dois obéir, et l’ordre entre agents, feux, panneaux et règles.',
+  base: ['art:3', 'art:4', 'art:6', 'art:40bis', 'art:41'],
   html: `
-<h3>Qui sont les agents qualifiés ?</h3>
-<p>Ce sont notamment les <strong>policiers</strong>, les <strong>agents des douanes</strong>, les <strong>signaleurs</strong> (courses, travaux), les <strong>patrouilleurs scolaires</strong> et certains agents des sociétés de transport ou du chemin de fer, dans les limites de leur mission.</p>
-<h3>L'ordre d'importance (échelle des valeurs)</h3>
-<ol class="ladder">
-  <li><strong>Injonctions des agents qualifiés</strong></li>
-  <li>Signaux lumineux (feux)</li>
-  <li>Panneaux de signalisation</li>
-  <li>Marques routières</li>
-  <li>Règles générales (comme la priorité de droite)</li>
-</ol>
-<p>Ce qui est plus haut l'emporte sur ce qui est plus bas. Exemple : si un agent te fait signe de passer, tu passes même si le feu est rouge ou s'il y a un STOP.</p>
-<h3>Les gestes</h3>
-{{photo:agent|Agent vu de face, les bras tendus : pour toi, c’est l’équivalent d’un feu rouge.}}
-<table class="tbl">
-<tr><th>Geste de l’agent</th><th>Ce que tu fais</th></tr>
-<tr><td><strong>Bras levé verticalement</strong></td><td>Tout le monde s’arrête (comme au feu orange), sauf ceux qui sont déjà engagés dans le carrefour : ils le dégagent.</td></tr>
-<tr><td><strong>Bras tendu(s) horizontalement</strong>, tu vois l’agent <strong>de face ou de dos</strong></td><td>Tu t’arrêtes (comme au feu rouge).</td></tr>
-<tr><td><strong>Bras tendu(s)</strong>, tu vois l’agent <strong>de côté</strong></td><td>Tu peux passer (comme au feu vert), dans toutes les directions.</td></tr>
-</table>
+<p class="chapo">Quand un agent règle la circulation, ses gestes passent avant tout le reste : feux, panneaux, marquages et règles de priorité.</p>
+<h3>Qui peut te donner des ordres ?</h3>
 <ul>
-  <li>Un agent qui balance une lampe rouge vers toi : arrêt.</li>
-  <li>Un agent qui fait signe d'avancer : il ouvre le carrefour, tu peux prendre la direction que tu veux (en respectant les autres usagers, par exemple ceux qui viennent en face quand tu tournes à gauche).</li>
+  <li>Les <strong>agents qualifiés</strong> : les policiers, les agents des douanes, la police des chemins de fer et certains agents publics dans les limites de leur mission. Pour arrêter un véhicule en mouvement, ils portent des insignes visibles de jour comme de nuit.</li>
+  <li>Tu dois aussi obéir aux <strong>signaleurs</strong> (courses, manifestations), aux surveillants de chantier, aux capitaines de route et aux <strong>surveillants qui font traverser des enfants</strong> (patrouille scolaire). Pour arrêter la circulation, ils montrent un disque rouge et blanc (signal C3).</li>
 </ul>
-<div class="info">Un agent peut aussi te demander de <strong>déplacer ton véhicule</strong>, même s'il est bien stationné (par exemple pour une manifestation). Si tu refuses, il peut le faire déplacer.</div>
-<div class="retenir"><h4>À retenir</h4>Agent &gt; feux &gt; panneaux &gt; marques &gt; règles. Agent vu de face ou de dos avec les bras tendus = arrêt. Agent vu de côté = passage.</div>
+<h3>L'ordre d'importance</h3>
+<div class="steps">
+  <div class="step"><span>1</span><h4>Agents</h4><p>Leurs gestes priment sur tout.</p></div>
+  <div class="step"><span>2</span><h4>Feux</h4><p>Ils annulent les panneaux de priorité placés sur la même voie.</p></div>
+  <div class="step"><span>3</span><h4>Panneaux et marquages</h4><p>Ils priment sur les règles générales.</p></div>
+  <div class="step"><span>4</span><h4>Règles</h4><p>Par exemple la priorité de droite.</p></div>
+</div>
+<p>Exemple : si un agent te fait signe de passer, tu passes même si le feu est rouge ou s'il y a un STOP. Le feu orange clignotant, lui, ne change rien aux règles de priorité.</p>
+<h3>Les gestes</h3>
+{{photo:agent|Agent vu de face, les bras tendus : pour toi, c'est l'équivalent d'un feu rouge.}}
+<table class="tbl">
+<tr><th>Geste de l'agent</th><th>Ce que tu fais</th></tr>
+<tr><td><strong>Bras levé verticalement</strong></td><td>Tout le monde s'arrête, sauf ceux qui sont déjà <strong>dans le carrefour</strong> : ils le dégagent.</td></tr>
+<tr><td><strong>Bras tendu(s) horizontalement</strong>, tu vois l'agent <strong>de face ou de dos</strong></td><td>Tu t'arrêtes, comme à un feu rouge.</td></tr>
+<tr><td>Bras tendu(s), tu vois l'agent <strong>de côté</strong></td><td>Tu peux passer, comme au feu vert, en respectant les autres usagers (par exemple ceux d'en face quand tu tournes à gauche).</td></tr>
+<tr><td><strong>Balancement d'une lampe rouge</strong> vers toi</td><td>Tu t'arrêtes.</td></tr>
+</table>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois aussi</h4><ul>
+    <li>déplacer ma voiture si un agent me le demande, <strong>même si elle est bien stationnée</strong>. Si je refuse ou si je suis absent, il peut la faire déplacer (à mes frais, sauf si j'étais absent et bien stationné) ;</li>
+    <li>ne jamais couper un groupe d'enfants qui traverse sous la conduite d'une patrouille scolaire ou d'un surveillant.</li>
+  </ul></div>
+</div>
+<div class="retenir"><h4>À retenir</h4>Agent, puis feux, puis panneaux et marquages, puis règles générales. Agent vu de face ou de dos, bras tendus : arrêt. Vu de côté : passage. Bras levé : tout le monde s'arrête, sauf ceux déjà dans le carrefour.</div>
 `,
   quiz: [
     { q: 'L\'agent me fait face, bras tendus. Je', a: ['Peux passer', 'Dois m\'arrêter'], c: 1, g: true, img: { photo: 'agent' }, e: 'De face ou de dos, bras tendus : équivalent d\'un feu rouge.' },
     { q: 'Je vois l\'agent de côté, bras tendu. Je veux tourner à gauche', a: ['Je peux tourner', 'Je dois m\'arrêter'], c: 0, g: true, img: { photo: 'policeVan' }, e: 'Vu de côté : feu vert, toutes directions permises.' },
     { q: 'L\'agent lève le bras verticalement. Je suis à 30 m du carrefour', a: ['Je continue', 'Je m\'arrête'], c: 1, g: true, img: { photo: 'policeMinibus' }, e: 'Bras levé = arrêt pour tous, sauf pour ceux déjà engagés dans le carrefour.' },
     { q: 'Le feu est vert, mais l\'agent m\'ordonne de m\'arrêter', a: ['Je passe au vert', 'Je m\'arrête'], c: 1, g: true, img: { photo: 'feuVert' }, e: 'L\'injonction de l\'agent prime sur le feu.' },
-    { q: 'Qu\'est-ce qui prime sur un panneau STOP ?', a: ['Une marque au sol', 'Un feu vert', 'La priorité de droite'], c: 1, img: { photo: 'stop' }, e: 'Les feux priment sur les panneaux (et les agents priment sur tout).' },
+    { q: 'Qu\'est-ce qui prime sur un panneau STOP ?', a: ['Une marque au sol', 'Un feu vert', 'La priorité de droite'], c: 1, img: { photo: 'stop' }, e: 'Des feux qui fonctionnent annulent les panneaux de priorité placés sur la même voie. Les agents priment sur tout.' },
     { q: 'Les douaniers sont des agents qualifiés', a: ['Oui', 'Non'], c: 0, img: { photo: 'police' }, e: 'Oui, ils peuvent t\'arrêter pour un contrôle.' }
   ]
 },
 {
   id: 'f18-feux', part: 'F', num: 18, title: 'Les signaux lumineux',
-  summary: 'Rouge, orange, vert, flèches, feux clignotants et feux de bande.',
+  summary: 'Rouge, orange, vert, flèches, feux clignotants, feux de bande et passage à niveau.',
+  base: ['art:6', 'art:61', 'art:62bis', 'art:62ter', 'art:64'],
   html: `
+<p class="chapo">Les feux règlent le passage aux carrefours et sur certaines bandes. Le vert n'est pas une priorité absolue : il faut toujours laisser passer certains usagers.</p>
 <h3>Les feux tricolores</h3>
 <div class="photo-row">{{photo:feuRouge|Rouge}}{{photo:feuOrange|Orange}}{{photo:feuVert|Vert}}</div>
 <table class="tbl">
 <tr><th>Feu</th><th>Ce que tu dois faire</th></tr>
-<tr><td><strong>Rouge</strong></td><td>Arrêt à la <strong>ligne d'arrêt</strong>. S'il n'y en a pas, avant le feu. Le feu vaut pour toi s'il est à ta <strong>droite</strong> ou au-dessus de la chaussée (un feu à gauche ne fait que répéter).</td></tr>
-<tr><td><strong>Orange fixe</strong></td><td>Arrêt, <strong>sauf</strong> si tu es si près que tu ne peux plus t'arrêter en sécurité.</td></tr>
-<tr><td><strong>Vert</strong></td><td>Tu peux passer, mais : ne t'engage pas si tu ne peux pas <strong>dégager le carrefour</strong> ; en tournant, laisse passer les piétons et cyclistes qui traversent ; en tournant à gauche, laisse passer ceux qui viennent en face.</td></tr>
-<tr><td><strong>Orange clignotant</strong></td><td>Passe avec prudence. Les <strong>panneaux de priorité</strong> s'appliquent (ou la priorité de droite).</td></tr>
-<tr><td><strong>Feux éteints / en panne</strong></td><td>Suis les <strong>panneaux</strong> ; s'il n'y en a pas, priorité de droite.</td></tr>
+<tr><td><strong>Rouge</strong></td><td>Arrêt avant la ligne d'arrêt ; s'il n'y en a pas, avant le feu.</td></tr>
+<tr><td><strong>Orange fixe</strong></td><td>Arrêt, sauf si tu es si près que tu ne peux plus t'arrêter en sécurité. Dans ce cas, tu traverses le carrefour sans mettre personne en danger.</td></tr>
+<tr><td><strong>Vert</strong></td><td>Tu peux passer, mais tu ne t'engages pas si tu ne peux pas dégager le carrefour. En tournant, tu laisses passer les piétons et les cyclistes qui traversent ; en tournant à gauche, ceux qui viennent en face.</td></tr>
+<tr><td><strong>Orange clignotant</strong></td><td>Tu passes en redoublant de prudence. Il ne change pas les règles de priorité : les panneaux s'appliquent, sinon la priorité de droite.</td></tr>
+<tr><td><strong>Feux éteints ou en panne</strong></td><td>Tu suis les panneaux ; s'il n'y en a pas, la priorité de droite.</td></tr>
 </table>
 <h3>Les flèches</h3>
 {{photo:flecheVerte|Flèches vertes : tu peux aller dans la direction indiquée, en restant attentif aux piétons et aux cyclistes.}}
 <ul>
-  <li><strong>Feu rouge + flèche verte</strong> à côté : tu peux aller dans la direction de la flèche, mais tu <strong>cèdes le passage</strong> aux usagers qui viennent d'autres directions (et aux piétons). Pour aller dans les autres directions, c'est rouge.</li>
-  <li><strong>Flèche verte dans le feu</strong> : tu peux aller dans cette direction ; en principe les usagers qui pourraient te couper sont arrêtés, mais reste prudent (piétons, cyclistes).</li>
-  <li>Une <strong>flèche verte seule à gauche</strong>, en sortie de carrefour : les véhicules d'en face sont arrêtés, tu peux tourner sans attendre.</li>
-  <li><strong>Flèche orange clignotante</strong> : tu peux passer dans cette direction en cédant le passage aux piétons et cyclistes qui traversent.</li>
+  <li><strong>Flèche dans le feu</strong> (rouge, orange ou verte) : même sens que le feu, mais seulement pour la direction de la flèche.</li>
+  <li><strong>Feu rouge + flèche verte supplémentaire</strong> : tu peux aller dans la direction de la flèche, en <strong>cédant le passage</strong> aux conducteurs qui viennent d'autres directions et aux piétons. Pour les autres directions, c'est rouge.</li>
+  <li><strong>Flèche orange clignotante</strong> : tu peux passer dans cette direction en cédant le passage aux piétons et aux cyclistes qui traversent.</li>
 </ul>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Des feux qui fonctionnent <strong>annulent les panneaux de priorité</strong> placés sur la même voie. Mais le feu orange clignotant, lui, laisse les panneaux s'appliquer. Et au rouge, certains cyclistes peuvent tourner à droite ou continuer tout droit si un panneau B22 ou B23 l'autorise : attends-toi à les voir passer.</p>
+</div>
 <h3>Les feux au-dessus des bandes</h3>
 <ul>
   <li><strong>Croix rouge</strong> : bande interdite.</li>
   <li><strong>Flèche verte vers le bas</strong> : bande ouverte.</li>
-  <li><strong>Flèche orange oblique</strong> (clignotante) : quitte cette bande dans le sens de la flèche.</li>
+  <li><strong>Flèche orange oblique</strong>, parfois clignotante : quitte cette bande dans le sens de la flèche.</li>
 </ul>
 <h3>Les feux pour trams et bus</h3>
-<p>Les feux à <strong>barres et points blancs</strong> sont réservés aux trams et aux bus. Une barre horizontale en haut équivaut à un feu rouge pour eux. Tu ne les suis pas.</p>
+<p>Les feux à barres et points blancs s'adressent aux trams et aux bus. Une barre horizontale signifie l'arrêt pour eux. Tu ne les suis pas.</p>
 <h3>Le passage à niveau</h3>
-{{photo:feuxPN|Les feux d’un passage à niveau sont fixés sur la croix de Saint-André.}}
-<p>Deux feux <strong>rouges clignotant en alternance</strong> : arrêt obligatoire. Le <strong>feu blanc lunaire clignotant</strong> : tu peux passer.</p>
-<div class="retenir"><h4>À retenir</h4>Orange fixe = arrêt si possible. Vert ≠ priorité absolue : piétons, cyclistes et trafic d'en face quand tu tournes. Rouge + flèche verte = passage en cédant le passage.</div>
+{{photo:feuxPN|Les feux d'un passage à niveau sont fixés sur la croix de Saint-André.}}
+<p>Deux feux <strong>rouges clignotant en alternance</strong> : arrêt obligatoire avant la ligne d'arrêt ou le signal. Le <strong>feu blanc lunaire clignotant</strong> : tu peux passer, prudemment.</p>
+<div class="retenir"><h4>À retenir</h4>Orange fixe : arrêt si c'est possible en sécurité. Vert : pas une priorité absolue, je laisse passer piétons, cyclistes et ceux d'en face quand je tourne à gauche. Rouge et flèche verte : je passe en cédant le passage. Orange clignotant : prudence et panneaux de priorité.</div>
 `,
   quiz: [
     { q: 'Le feu passe à l\'orange. Je suis à 30 m, je roule à 40 km/h', a: ['Je passe vite', 'Je m\'arrête'], c: 1, img: { photo: 'feuOrange' }, e: 'À 40 km/h, tu peux t\'arrêter en moins de 30 m : tu dois t\'arrêter.' },
@@ -199,31 +225,46 @@ window.COURSE.push(
 },
 {
   id: 'f19-panneaux', part: 'F', num: 19, title: 'Les panneaux de priorité',
-  summary: 'Céder le passage, STOP, voie prioritaire et les autres signaux de priorité.',
+  summary: 'Céder le passage, STOP, voie prioritaire, rond-point et véhicules prioritaires.',
+  base: ['art:12', 'art:19', 'art:37', 'art:38', 'art:67', 'art:76'],
   html: `
+<p class="chapo">Les panneaux de priorité remplacent la priorité de droite. Il faut les reconnaître au premier coup d'œil et savoir exactement ce qu'ils imposent.</p>
+<h3>Les panneaux</h3>
 <div class="sign-grid">
-  <div>{{sign:B1}}<p><strong>B1 – Céder le passage</strong> aux conducteurs venant de droite <strong>et</strong> de gauche. Tu ne dois t'arrêter que si nécessaire. Annoncé à 150 m par le même panneau avec « 150 m ».</p></div>
-  <div>{{sign:B5}}<p><strong>B5 – STOP</strong> : arrêt <strong>obligatoire</strong> à la ligne d'arrêt (ou au bord de la chaussée), puis céder le passage à droite et à gauche.</p></div>
-  <div>{{sign:B7}}<p><strong>Annonce du STOP</strong> (avec la distance sur un panneau additionnel).</p></div>
-  <div>{{sign:B9}}<p><strong>B9 – Voie prioritaire</strong> : tu as la priorité à <strong>tous les carrefours</strong> jusqu'au panneau de fin.</p></div>
-  <div>{{sign:B11}}<p><strong>B11 – Fin de voie prioritaire</strong>.</p></div>
-  <div>{{sign:B15}}<p><strong>B15 – Priorité au prochain carrefour</strong> seulement.</p></div>
-  <div>{{sign:B17}}<p><strong>B17 – Carrefour à priorité de droite</strong> : attention, tu dois céder le passage à droite.</p></div>
-  <div>{{sign:Mtrace}}<p><strong>Panneau additionnel « tracé »</strong> : le trait épais montre le tracé de la voie prioritaire. Si tu quittes ce tracé, tu n'as plus la priorité sur ceux qui le suivent.</p></div>
+  <div>{{sign:B1}}<p><strong>B1 – Céder le passage</strong> aux conducteurs venant de droite et de gauche. Tu ne t'arrêtes que si c'est nécessaire. Il peut être annoncé à 150 m par le même panneau avec « 150 m ».</p></div>
+  <div>{{sign:B5}}<p><strong>B5 – STOP</strong> : arrêt obligatoire à la ligne d'arrêt (sinon au bord de la chaussée), puis tu cèdes le passage à droite et à gauche.</p></div>
+  <div>{{sign:B7}}<p><strong>B7</strong> : annonce d'un STOP, avec la distance sur un panneau additionnel.</p></div>
+  <div>{{sign:B9}}<p><strong>B9 – Voie prioritaire</strong> : tu as la priorité à tous les carrefours, jusqu'au panneau de fin.</p></div>
+  <div>{{sign:B11}}<p><strong>B11</strong> : fin de la voie prioritaire.</p></div>
+  <div>{{sign:B15}}<p><strong>B15</strong> : priorité au <strong>prochain carrefour seulement</strong>.</p></div>
+  <div>{{sign:B17}}<p><strong>B17</strong> : carrefour où s'applique la priorité de droite.</p></div>
+  <div>{{sign:Mtrace}}<p><strong>Panneau additionnel « tracé »</strong> : le trait épais montre le tracé de la voie prioritaire. Si tu le quittes, tu n'as plus la priorité sur ceux qui le suivent.</p></div>
 </div>
 <h3>Les marques au sol</h3>
 <ul>
-  <li><strong>Triangles blancs</strong> (dents de requin) : comme le B1, céder le passage. Pas d'arrêt obligatoire.</li>
-  <li><strong>Large ligne d'arrêt</strong> avec ou sans « STOP » : comme le B5, arrêt obligatoire.</li>
+  <li><strong>Triangles blancs</strong> (dents de requin) : même valeur que le B1, céder le passage sans arrêt obligatoire.</li>
+  <li><strong>Large ligne d'arrêt</strong>, avec ou sans « STOP » : même valeur que le B5, arrêt obligatoire.</li>
 </ul>
-{{photo:stop|Au signal STOP, arrête-toi à la ligne d’arrêt, puis cède le passage à tous.}}
+{{photo:stop|Au signal STOP, arrête-toi à la ligne d'arrêt, puis cède le passage à tous.}}
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Au <strong>STOP</strong>, tu t'arrêtes <strong>toujours</strong>, même si personne n'arrive. Au <strong>B1</strong>, tu ne t'arrêtes que si c'est nécessaire.</p>
+</div>
+<h3>Le rond-point</h3>
+<div class="sign-row">{{signcap:D5|D5 : rond-point}}{{signcap:B1|B1 : céder le passage}}</div>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>céder le passage à ceux qui roulent déjà sur l'anneau ;</li>
+    <li>mettre mon <strong>clignotant droit pour sortir</strong> et laisser passer les piétons et les cyclistes qui traversent.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Bon à savoir</h4><ul>
+    <li>entrer dans un rond-point ne demande pas de clignotant ;</li>
+    <li>sur l'anneau, tu n'as pas à céder le passage à ceux qui arrivent de ta droite.</li>
+  </ul></div>
+</div>
 <h3>Les véhicules prioritaires</h3>
 {{photo:ambulance|Ambulance en intervention : quand elle utilise sa sirène, dégage-lui le passage.}}
-<p>Police, pompiers, ambulances : ils ont priorité seulement quand ils utilisent l'<strong>avertisseur sonore spécial</strong> (sirène), en général avec les feux bleus. Tu dois alors <strong>dégager</strong> le passage (te serrer, t'arrêter si nécessaire). Les feux bleus seuls ne donnent pas la priorité, mais incitent à la prudence. Les tracteurs ne sont jamais prioritaires.</p>
-<h3>Le rond-point</h3>
-<div class="sign-row">{{signcap:D5|Rond-point}}{{signcap:B1|+ céder le passage}}</div>
-<p>À un carrefour giratoire signalé par le D5 et le B1, tu <strong>cèdes le passage</strong> à ceux qui sont déjà sur l'anneau. Pour sortir, mets ton clignotant droit et laisse passer les cyclistes et piétons.</p>
-<div class="retenir"><h4>À retenir</h4>B1 = céder à droite et à gauche, arrêt seulement si nécessaire. STOP = arrêt toujours. Véhicule prioritaire = seulement avec la sirène.</div>
+<p>Police, pompiers, ambulances… sont prioritaires <strong>dès qu'ils utilisent l'avertisseur sonore spécial</strong> (la sirène). Tu dois alors <strong>dégager immédiatement</strong> et leur céder le passage, en t'arrêtant au besoin. Les feux bleus seuls ne donnent pas la priorité, mais appellent à la prudence. Un tracteur avec un gyrophare orange n'est pas prioritaire.</p>
+<div class="retenir"><h4>À retenir</h4>B1 : céder le passage à droite et à gauche, arrêt seulement si nécessaire. STOP : arrêt toujours. B9 : priorité jusqu'au B11 ; B15 : au prochain carrefour seulement. Rond-point : je cède le passage à ceux qui sont sur l'anneau, clignotant droit pour sortir. Véhicule prioritaire : seulement avec la sirène.</div>
 `,
   quiz: [
     { q: 'À ce panneau, je dois toujours m\'arrêter', a: ['Oui', 'Non, seulement si nécessaire'], c: 1, img: { signs: ['B1'] }, e: 'Le B1 oblige à céder le passage, pas à s\'arrêter.' },
@@ -237,27 +278,35 @@ window.COURSE.push(
 },
 {
   id: 'f20-droite', part: 'F', num: 20, title: 'La priorité de droite',
-  summary: 'La règle de base et ses exceptions : manœuvres, chemins de terre, véhicules sur rails.',
+  summary: 'La règle de base et ses exceptions : tram, manœuvres, chemins de terre, sens interdit, rond-point.',
+  base: ['art:12', 'art:12bis', 'art:19'],
   html: `
+<p class="chapo">C'est la règle de base de la priorité en Belgique : sans agent, sans feux et sans panneau de priorité, le conducteur qui vient de ta droite passe en premier.</p>
 <h3>La règle</h3>
-<p>Quand il n'y a <strong>ni agent, ni feux, ni panneaux de priorité</strong>, tu dois <strong>céder le passage au conducteur qui vient de ta droite</strong>, peu importe :</p>
+<p>Tu dois céder le passage au conducteur qui vient de ta droite, <strong>peu importe</strong> :</p>
 <ul>
   <li>la direction qu'il prend (tout droit, à droite ou à gauche) ;</li>
   <li>la largeur ou l'importance des routes ;</li>
-  <li>le type de véhicule (bus, camion, vélo, cavalier...).</li>
+  <li>le type de véhicule (bus, camion, vélo, cavalier…).</li>
 </ul>
-{{photo:prioDroite|Le signal B17 annonce un carrefour où s’applique la priorité de droite (ici avec le panneau « RAPPEL »).}}
-<h3>Les exceptions : qui doit céder le passage à tout le monde ?</h3>
-<ul>
-  <li><strong>Celui qui fait une manœuvre</strong> : sortir d'un parking, d'une propriété ou d'un garage, quitter un stationnement, faire demi-tour ou marche arrière, changer de bande ou de file. Tourner à un carrefour n'est <strong>pas</strong> une manœuvre.</li>
-  <li><strong>Celui qui sort d'un chemin de terre</strong> ou d'un sentier (route non revêtue) et arrive sur une route revêtue.</li>
-  <li><strong>Celui qui croise des véhicules sur rails</strong> : le tram a toujours la priorité (sauf feux ou agent).</li>
-  <li>Les piétons et cyclistes qui traversent la route que tu prends en tournant, ceux qui sont sur un passage...</li>
-</ul>
-<div class="info">Sortir d'une <strong>voie sans issue</strong> n'est pas une manœuvre : celui qui en sort garde la priorité de droite.</div>
+{{photo:prioDroite|Le signal B17 annonce un carrefour où s'applique la priorité de droite (ici avec le panneau « RAPPEL »).}}
+<h3>Les exceptions</h3>
+<table class="tbl">
+<tr><th>Situation</th><th>Qui passe ?</th></tr>
+<tr><td>Un <strong>tram</strong> (véhicule sur rails)</td><td>Il a toujours la priorité, sauf feu ou agent.</td></tr>
+<tr><td>Un conducteur qui fait une <strong>manœuvre</strong> : sortir d'une propriété ou d'un garage, entrer dans une place de stationnement ou en sortir, faire demi-tour ou marche arrière, traverser la chaussée, changer de bande ou de file</td><td>Il cède le passage à <strong>tous</strong> les autres usagers.</td></tr>
+<tr><td>Un conducteur qui sort d'un <strong>chemin de terre</strong> ou d'un sentier vers une route revêtue</td><td>Il cède le passage à tous.</td></tr>
+<tr><td>Un conducteur qui sort d'une rue avec un <strong>B1 ou un STOP</strong></td><td>Il cède le passage à tous.</td></tr>
+<tr><td>Le conducteur de droite arrive d'un <strong>sens interdit</strong></td><td>Il n'a pas la priorité.</td></tr>
+<tr><td>Tu roules <strong>sur l'anneau d'un rond-point</strong></td><td>Tu n'as pas à céder le passage à ceux qui arrivent de ta droite.</td></tr>
+</table>
+<p>Ne sont <strong>pas</strong> des manœuvres : tourner à un carrefour, sortir d'une voie sans issue, rejoindre la chaussée tout droit au bout d'une piste cyclable, s'insérer en tirette. Quand tu traverses un trottoir ou une piste cyclable (pour entrer dans une propriété, par exemple), tu cèdes le passage à ceux qui y circulent.</p>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Une voiture arrive de ta droite et <strong>tourne à droite</strong> : elle garde la priorité. Et un <strong>vélo</strong> qui vient de droite a la priorité comme une voiture.</p>
+</div>
 <h3>Redouble de prudence</h3>
-<p>Même quand tu as la priorité, approche chaque carrefour <strong>prudemment</strong> : quelqu'un peut ne pas respecter ta priorité. La première voiture qui croise ta trajectoire vient en général de <strong>gauche</strong>.</p>
-<div class="retenir"><h4>À retenir</h4>Sans signalisation : priorité au conducteur de droite, quelle que soit sa direction. Exceptions : manœuvres, chemins de terre, trams.</div>
+<p>Même quand tu as la priorité, approche chaque carrefour prudemment : quelqu'un peut ne pas la respecter. Le conducteur qui doit céder le passage ne repart que s'il peut le faire sans risque, compte tenu de la position, de la vitesse et de la distance des autres.</p>
+<div class="retenir"><h4>À retenir</h4>Sans signalisation : priorité au conducteur de droite, quelle que soit sa direction et quel que soit son véhicule. Exceptions : le tram, les manœuvres, la sortie d'un chemin de terre, celui qui vient d'un sens interdit, et l'anneau du rond-point.</div>
 `,
   quiz: [
     { q: 'Carrefour sans signalisation. Une voiture arrive de ma droite et tourne à droite. J’ai la priorité', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'carrefourRural' }, e: 'Elle vient de droite : elle a la priorité, quelle que soit sa direction.' },
@@ -271,29 +320,40 @@ window.COURSE.push(
 {
   id: 'f21-tourner', part: 'F', num: 21, title: 'Tourner à droite et à gauche',
   summary: 'Bien se placer, signaler, et à qui céder le passage quand on tourne.',
+  base: ['art:12', 'art:19', 'art:77'],
   html: `
+<p class="chapo">Tourner, c'est couper la trajectoire d'autres usagers. Le Code fixe l'ordre des gestes, la bonne place sur la chaussée et les usagers à laisser passer.</p>
 <h3>Dans quel ordre ?</h3>
-<div class="steps small">
-  <div class="step"><span>1</span><p>Regarder dans les <strong>rétroviseurs</strong> (et l'angle mort)</p></div>
-  <div class="step"><span>2</span><p>Mettre le <strong>clignotant</strong> (même si la direction est obligatoire)</p></div>
-  <div class="step"><span>3</span><p><strong>Se placer</strong> et ralentir</p></div>
-  <div class="step"><span>4</span><p>Céder le passage à ceux qui doivent passer, puis tourner</p></div>
+<div class="steps">
+  <div class="step"><span>1</span><h4>Regarder</h4><p>Rétroviseurs et angle mort : t'assurer que tu peux tourner sans danger.</p></div>
+  <div class="step"><span>2</span><h4>Annoncer</h4><p>Clignotant à temps, même si la direction est obligatoire.</p></div>
+  <div class="step"><span>3</span><h4>Se placer</h4><p>Et ralentir : le virage se fait à allure modérée.</p></div>
+  <div class="step"><span>4</span><h4>Céder le passage</h4><p>À ceux qui doivent passer, puis tourner.</p></div>
 </div>
 <h3>Bien se placer</h3>
-<ul>
-  <li><strong>À droite</strong> : serre le plus possible à droite.</li>
-  <li><strong>À gauche</strong> sur une route à double sens : serre vers le <strong>milieu</strong> (l'axe) de la chaussée, même s'il y a des rails de tram intégrés à la chaussée.</li>
-  <li><strong>À gauche</strong> sur une route à sens unique : serre le plus possible à <strong>gauche</strong>.</li>
-  <li>S'il y a des bandes avec flèches, prends la bonne bande à temps : une fois la ligne continue franchie, tu dois suivre la flèche.</li>
-</ul>
+<table class="tbl">
+<tr><th>Je tourne…</th><th>Je me place</th></tr>
+<tr><td>à <strong>droite</strong></td><td>Le plus près possible du bord droit, et je tourne court.</td></tr>
+<tr><td>à <strong>gauche</strong>, route à double sens</td><td>Vers la gauche, près de l'axe de la chaussée, sans gêner ceux qui viennent en face. Au carrefour, je tourne <strong>largement</strong> pour arriver à droite dans la nouvelle rue.</td></tr>
+<tr><td>à <strong>gauche</strong>, route à sens unique</td><td>Le plus près possible du bord gauche.</td></tr>
+<tr><td>en <strong>files</strong> ou sur plusieurs bandes</td><td>À droite seulement depuis la bande ou la file de droite, à gauche seulement depuis celle de gauche. Avec des flèches au sol, je prends la bonne bande à temps.</td></tr>
+</table>
 <h3>À qui céder le passage ?</h3>
-<ul>
-  <li>Quand tu tournes à <strong>gauche</strong>, tu laisses passer ceux qui viennent <strong>en face</strong> et qui vont tout droit ou à droite.</li>
-  <li>Quand tu tournes (à droite ou à gauche), tu laisses passer les <strong>piétons</strong> qui traversent et les <strong>cyclistes et cyclomotoristes</strong> qui continuent tout droit sur la chaussée ou une piste cyclable.</li>
-  <li>Tourner à droite quand celui d'en face tourne à gauche : <strong>tu as la priorité</strong> (il doit te laisser passer).</li>
-  <li>Changer de direction ne change pas les règles de priorité : la priorité de droite et les panneaux restent valables.</li>
-</ul>
-<div class="retenir"><h4>À retenir</h4>Rétro, clignotant, placement. À gauche : laisser passer ceux d'en face. En tournant : piétons et cyclistes d'abord.</div>
+<div class="regles">
+  <div class="regle doit"><h4>Quand je tourne, je laisse passer</h4><ul>
+    <li>les <strong>piétons</strong> qui traversent la rue dans laquelle j'entre ;</li>
+    <li>les <strong>cyclistes et cyclomotoristes</strong> qui continuent tout droit, sur la chaussée ou sur une piste cyclable ;</li>
+    <li>à gauche : ceux qui viennent <strong>en face</strong>.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Bon à savoir</h4><ul>
+    <li>je tourne à droite et celui d'en face tourne à gauche : <strong>je passe en premier</strong> ;</li>
+    <li>tourner ne change pas les autres règles : la priorité de droite et les panneaux s'appliquent toujours.</li>
+  </ul></div>
+</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Carrefour sans signalisation, je tourne à gauche ; une voiture vient d'en face tout droit, une autre arrive de ma droite. Ordre : <strong>celle d'en face</strong> (celle de droite vient à sa gauche), puis <strong>celle de droite</strong>, puis <strong>moi</strong>.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Rétroviseurs, clignotant, placement, puis céder le passage. À gauche : je laisse passer ceux d'en face. En tournant : piétons et cyclistes qui vont tout droit d'abord. En files : je tourne depuis la bande du bon côté.</div>
 `,
   quiz: [
     { q: 'Je tourne à gauche. Une voiture vient en face et va tout droit', a: ['J\'ai la priorité', 'Je la laisse passer'], c: 1, g: true, img: { photo: 'rondPoint' }, e: 'En tournant à gauche, tu cèdes le passage à ceux qui viennent en face.' },
@@ -306,37 +366,41 @@ window.COURSE.push(
 },
 {
   id: 'f22-tram', part: 'F', num: 22, title: 'Train, tram et bus',
-  summary: 'Passages à niveau, priorité des trams, dépassement des trams, arrêts de bus.',
+  summary: 'Passages à niveau, priorité et dépassement des trams, bus et transport scolaire.',
+  base: ['art:12', 'art:16', 'art:20', 'art:25', 'art:39', 'art:39bis', 'art:40'],
   html: `
+<p class="chapo">Les véhicules sur rails ne peuvent ni freiner court ni se déporter. Le Code leur donne la priorité et protège les voyageurs qui montent et descendent.</p>
 <h3>Le passage à niveau</h3>
-{{photo:passageNiveau|Passage à niveau avec barrières, à Appelterre : on s’arrête à la ligne quand les feux clignotent ou que les barrières bougent.}}
-<div class="sign-row">{{signcap:A41|Avec barrières (150 m)}}{{signcap:A43|Sans barrières (150 m)}}{{signcap:A45|Croix de Saint-André (1 voie)}}{{signcap:A47|Plusieurs voies}}</div>
-<ul>
-  <li>Approche avec prudence et à vitesse réduite.</li>
-  <li>Il est <strong>interdit de s'engager</strong> quand les <strong>barrières</strong> sont fermées ou <strong>en mouvement</strong> (qui se ferment ou se lèvent), quand les <strong>feux rouges clignotent</strong> ou quand la sonnerie retentit.</li>
-  <li>Quand les barrières se lèvent, attends que les feux rouges soient <strong>éteints</strong>.</li>
-  <li>Ne t'engage jamais si tu n'es pas sûr de pouvoir <strong>dégager</strong> le passage (embouteillage après les rails).</li>
-  <li>En attendant le passage du train, coupe le moteur si l'attente dure.</li>
-  <li>Si ton véhicule est bloqué sur les rails : fais sortir tout le monde et préviens immédiatement (numéro sur le boîtier près du passage, ou 112).</li>
-</ul>
+{{photo:passageNiveau|Passage à niveau avec barrières, à Appelterre : on s'arrête à la ligne quand les feux clignotent ou que les barrières bougent.}}
+<div class="sign-row">{{signcap:A41|A41 : avec barrières (150 m)}}{{signcap:A43|A43 : sans barrières (150 m)}}{{signcap:A45|A45 : une voie}}{{signcap:A47|A47 : plusieurs voies}}</div>
+<div class="regles">
+  <div class="regle interdit"><h4>Interdit de m'engager</h4><ul>
+    <li>quand les barrières sont <strong>fermées ou en mouvement</strong> ;</li>
+    <li>quand les <strong>feux rouges clignotent</strong>, même si les barrières se lèvent ;</li>
+    <li>quand la <strong>sonnerie</strong> retentit ;</li>
+    <li>quand le trafic risque de m'immobiliser sur les rails.</li>
+  </ul></div>
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>m'approcher en redoublant de prudence ;</li>
+    <li>sans barrières ni feux, ou s'ils ne fonctionnent pas : m'assurer qu'aucun train n'arrive avant de traverser ;</li>
+    <li>si ma voiture est bloquée sur les rails : faire sortir tout le monde et prévenir immédiatement (numéro sur le boîtier du passage, ou 112).</li>
+  </ul></div>
+</div>
 <h3>Le tram</h3>
-{{photo:tram|Le tram roule sur ses rails : il a la priorité, sauf si un feu ou un agent l’arrête.}}
-<div class="sign-row">{{signcap:A49|Traversée de tram}}</div>
+<div class="media-pair">{{signcap:A49|A49 : traversée de tram}}{{photo:tram|Le tram roule sur ses rails : il a la priorité, sauf si un feu ou un agent l'arrête.}}</div>
 <ul>
-  <li>Le tram (véhicule sur rails) a <strong>toujours la priorité</strong>, même s'il tourne, sauf si un feu ou un agent l'arrête.</li>
-  <li>Tu ne peux pas t'arrêter sur les rails ni gêner le tram. Au feu rouge, arrête-toi <strong>avant les rails</strong> si tu ne peux pas les dégager.</li>
-  <li>On dépasse le tram <strong>par la droite</strong> (à gauche seulement si impossible à droite).</li>
-  <li>Tram à l'arrêt, passagers qui descendent sur la chaussée : tu dois <strong>ralentir</strong> et t'arrêter si nécessaire pour les laisser passer ; tu peux dépasser prudemment par la droite si personne ne traverse.</li>
-  <li>Il est interdit de <strong>stationner</strong> à moins de <strong>15 m</strong> de part et d'autre d'un arrêt de tram (l'arrêt pour déposer un passager reste permis si tu ne gênes pas).</li>
+  <li>Tout usager doit <strong>céder le passage au tram</strong>, même s'il tourne, sauf feu ou agent, et s'écarter des rails dès que possible.</li>
+  <li>On dépasse le tram <strong>par la droite</strong> ; par la gauche seulement si c'est impossible à droite.</li>
+  <li>Tram arrêté sans refuge, voyageurs qui montent ou descendent par la chaussée : <strong>tu t'arrêtes</strong> pour les laisser passer, puis tu repars à allure modérée.</li>
 </ul>
-<h3>Le bus</h3>
+<h3>Le bus et le car scolaire</h3>
 {{photo:bus|En agglomération, laisse le bus quitter son arrêt quand il met son clignotant.}}
 <ul>
-  <li>Le bus suit les mêmes règles de priorité que les autres (priorité de droite, panneaux...).</li>
-  <li>En <strong>agglomération</strong>, tu dois laisser le bus <strong>quitter son arrêt</strong> quand il met son clignotant : ralentis et arrête-toi si nécessaire.</li>
-  <li>Stationnement interdit à moins de <strong>15 m</strong> de part et d'autre d'un arrêt de bus.</li>
+  <li>En agglomération, quand un bus met son clignotant pour quitter son arrêt, tu le laisses partir : ralentis et arrête-toi au besoin.</li>
+  <li>Un véhicule de <strong>transport scolaire</strong> (panneau carré à l'avant et à l'arrière) qui allume ses feux de détresse : ralentis fortement et arrête-toi au besoin, des enfants montent ou descendent.</li>
+  <li>Stationnement interdit à <strong>moins de 15 m</strong> de part et d'autre d'un panneau d'arrêt de bus ou de tram.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Barrières en mouvement ou feux rouges clignotants : on ne passe pas. Le tram a toujours la priorité et se dépasse par la droite. Arrêt de bus ou tram : pas de stationnement à moins de 15 m.</div>
+<div class="retenir"><h4>À retenir</h4>Passage à niveau : on ne s'engage pas si les barrières bougent, si les feux rouges clignotent ou si la sonnerie retentit. Le tram a toujours la priorité et se dépasse par la droite. En agglomération, le bus qui quitte son arrêt passe. Pas de stationnement à moins de 15 m d'un arrêt.</div>
 `,
   quiz: [
     { q: 'Les barrières se lèvent mais les feux rouges clignotent encore. Je démarre', a: ['Oui', 'Non'], c: 1, g: true, img: { photo: 'passageNiveau' }, e: 'Il faut que les barrières soient levées et les feux éteints.' },
