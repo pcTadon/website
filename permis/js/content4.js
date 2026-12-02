@@ -2,35 +2,47 @@
 window.COURSE.push(
 {
   id: 'g23-interdits', part: 'G', num: 23, title: 'Les sens interdits et les interdictions d\'accès',
-  summary: 'Les panneaux ronds bordés de rouge : où ils valent et pour qui.',
+  summary: 'Les panneaux ronds bordés de rouge : où ils valent, jusqu’où, et pour qui.',
+  base: ['art:65', 'art:68', 'art:71'],
   html: `
-<p>Les <strong>panneaux d'interdiction</strong> sont <strong>ronds, bordés de rouge</strong>. Ils valent pour toi s'ils sont placés à ta <strong>droite</strong> ou au-dessus de la chaussée (un panneau à gauche ne fait que répéter celui de droite). Ils valent en général <strong>jusqu'au prochain carrefour</strong>.</p>
+<p class="chapo">Les panneaux d'interdiction sont ronds et bordés de rouge. Certains interdisent l'accès à une rue, d'autres une manœuvre ou une vitesse sur une distance précise.</p>
+<h3>Où et jusqu'où ?</h3>
+<ul>
+  <li>Ils sont placés <strong>à droite</strong>, ou au-dessus de la chaussée quand la place manque ; un panneau à gauche ne fait que répéter.</li>
+  <li>Les panneaux d'<strong>accès</strong> (C1, C3, C5…) se placent à l'entrée de la rue qu'ils interdisent.</li>
+  <li>D'autres valent <strong>jusqu'au prochain carrefour inclus</strong> : demi-tour (C33), dépassement (C35), vitesse (C43)…</li>
+  <li>Un panneau additionnel avec une distance (« 100 m ») annonce le début de l'interdiction.</li>
+</ul>
+<h3>Les panneaux d'accès</h3>
 <div class="sign-grid">
-  <div>{{sign:C1}}<p><strong>C1 – Sens interdit</strong> pour tout conducteur. Souvent avec un panneau additionnel « excepté cyclistes » (sens unique limité).</p></div>
-  <div>{{sign:C3}}<p><strong>C3 – Accès interdit</strong> dans les deux sens à tout conducteur (sauf exceptions sur panneau additionnel, ex. « excepté circulation locale »).</p></div>
-  <div>{{sign:C5}}<p><strong>C5</strong> – Interdit aux véhicules à moteur (sauf deux-roues sans side-car).</p></div>
+  <div>{{sign:C1}}<p><strong>C1 – Sens interdit</strong> pour tout conducteur. Souvent avec « excepté cyclistes » (sens unique limité).</p></div>
+  <div>{{sign:C3}}<p><strong>C3 – Accès interdit dans les deux sens</strong> à tout conducteur, sauf exceptions sur un panneau additionnel (« excepté circulation locale »).</p></div>
+  <div>{{sign:C5}}<p><strong>C5</strong> – Interdit aux véhicules à moteur à plus de deux roues et aux motos avec side-car.</p></div>
   <div>{{sign:C7}}<p><strong>C7</strong> – Interdit aux motos.</p></div>
   <div>{{sign:C9}}<p><strong>C9</strong> – Interdit aux cyclomoteurs.</p></div>
   <div>{{sign:C11}}<p><strong>C11</strong> – Interdit aux cyclistes.</p></div>
   <div>{{sign:C19}}<p><strong>C19</strong> – Interdit aux piétons.</p></div>
   <div>{{sign:C21:5,5}}<p><strong>C21</strong> – Interdit si la <strong>masse en charge</strong> dépasse la valeur indiquée.</p></div>
-  <div>{{sign:C23}}<p><strong>C23</strong> – Interdit aux véhicules de transport de choses (plus de 3,5 t de MMA ou la valeur indiquée).</p></div>
-  <div>{{sign:C25:10}}<p><strong>C25</strong> – Longueur maximale.</p></div>
-  <div>{{sign:C27:2}}<p><strong>C27</strong> – Largeur maximale (chargement compris).</p></div>
-  <div>{{sign:C29:3,5}}<p><strong>C29</strong> – Hauteur maximale (chargement compris).</p></div>
-  <div>{{sign:C31a}}<p><strong>C31</strong> – Interdiction de tourner à gauche (ou à droite) au prochain carrefour.</p></div>
-  <div>{{sign:C33}}<p><strong>C33</strong> – Interdiction de faire demi-tour.</p></div>
-  <div>{{sign:C46}}<p><strong>C46</strong> – Fin de toutes les interdictions signalées (vitesse, dépassement...).</p></div>
+  <div>{{sign:C23}}<p><strong>C23</strong> – Interdit aux véhicules de transport de choses de plus de 3,5 t de MMA (ou la valeur indiquée).</p></div>
+  <div>{{sign:C25:10}}<p><strong>C25</strong> – Longueur maximale, chargement compris.</p></div>
+  <div>{{sign:C27:2}}<p><strong>C27</strong> – Largeur maximale, chargement compris.</p></div>
+  <div>{{sign:C29:3,5}}<p><strong>C29</strong> – Hauteur maximale, chargement compris.</p></div>
+</div>
+<h3>Les interdictions de manœuvre</h3>
+<div class="sign-grid">
+  <div>{{sign:C31a}}<p><strong>C31</strong> – Interdit de tourner à gauche (ou à droite) <strong>au prochain carrefour</strong>.</p></div>
+  <div>{{sign:C33}}<p><strong>C33</strong> – Interdit de faire demi-tour, jusqu'au prochain carrefour inclus.</p></div>
+  <div>{{sign:C46}}<p><strong>C46</strong> – Fin de toutes les interdictions locales signalées (vitesse, dépassement…).</p></div>
 </div>
 <h3>Les panneaux additionnels</h3>
 <ul>
-  <li>« <strong>100 m</strong> » : l'interdiction commence à environ 100 m.</li>
-  <li>Un dessin ou un texte (ex. « excepté bus ») : l'interdiction ne vaut pas pour ces usagers.</li>
+  <li>Un dessin ou un texte (« excepté bus », « excepté circulation locale ») : l'interdiction ne vaut pas pour ces usagers.</li>
   <li>Une flèche vers une sortie : l'interdiction ne vaut que pour cette sortie.</li>
 </ul>
-<div class="sign-row">{{signcap:F19|Sens unique}}</div>
-<p>Le panneau carré bleu avec une flèche blanche indique une <strong>voie à sens unique</strong> : ce n'est pas une obligation, c'est une information.</p>
-<div class="retenir"><h4>À retenir</h4>Rond à bord rouge = interdiction. Valable s'il est à droite, jusqu'au prochain carrefour. C1 = sens interdit ; C3 = accès interdit dans les deux sens.</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Le panneau carré bleu avec une flèche blanche (F19) indique seulement une <strong>rue à sens unique</strong> : c'est une information, pas une obligation de direction. Et pour un C29, la hauteur se mesure <strong>chargement compris</strong>.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Rond à bord rouge : interdiction. C1 : sens interdit ; C3 : accès interdit dans les deux sens. C21 : masse en charge ; C23 : MMA. C29 : hauteur chargement compris. C33 et C35 : jusqu'au prochain carrefour inclus.</div>
 `,
   quiz: [
     { q: 'Ce panneau signifie', a: ['Sens interdit pour tout conducteur', 'Accès interdit dans les deux sens'], c: 0, g: true, img: { signs: ['C1'] }, e: 'C1 : sens interdit.' },
@@ -43,28 +55,29 @@ window.COURSE.push(
 },
 {
   id: 'g24-obligatoire', part: 'G', num: 24, title: 'Les directions obligatoires',
-  summary: 'Les panneaux ronds bleus et les flèches de présélection.',
+  summary: 'Les panneaux ronds bleus et les flèches de sélection au sol.',
+  base: ['art:9', 'art:69', 'art:77'],
   html: `
-<p>Les <strong>panneaux d'obligation</strong> sont <strong>ronds à fond bleu</strong>.</p>
+<p class="chapo">Les panneaux d'obligation sont ronds à fond bleu. Ils t'imposent une direction, un côté de passage ou une voie réservée.</p>
+<h3>Les panneaux de direction</h3>
 <div class="sign-grid">
-  <div>{{sign:D1a}}<p><strong>Tout droit obligatoire</strong>.</p></div>
-  <div>{{sign:D1b}}<p><strong>Flèche coudée</strong> : obligation de tourner (à droite) <strong>au carrefour</strong>.</p></div>
-  <div>{{sign:D1c}}<p>Obligation de tourner à gauche au carrefour.</p></div>
-  <div>{{sign:D3}}<p><strong>D3</strong> – Tout droit <strong>ou</strong> à droite : tu choisis une des directions indiquées.</p></div>
-  <div>{{sign:D1d}}<p><strong>Flèche oblique</strong> : passer à droite de l'obstacle (ce n'est pas une obligation de tourner).</p></div>
-  <div>{{sign:D3a}}<p><strong>D3</strong> – Tout droit <strong>ou</strong> à gauche, au choix.</p></div>
-  <div>{{sign:D5}}<p><strong>Rond-point</strong> : on tourne dans le sens des flèches.</p></div>
-  <div>{{sign:D7}}<p>Piste cyclable obligatoire pour les cyclistes.</p></div>
+  <div>{{sign:D1a}}<p><strong>D1</strong> – Tout droit obligatoire.</p></div>
+  <div>{{sign:D1b}}<p><strong>D1, flèche coudée</strong> – Obligation de tourner au carrefour dans le sens de la flèche.</p></div>
+  <div>{{sign:D1c}}<p><strong>D1</strong> – Obligation de tourner à gauche au carrefour.</p></div>
+  <div>{{sign:D1d}}<p><strong>D1, flèche non coudée sur un obstacle</strong> – Obligation de passer du côté indiqué. Ce n'est pas une obligation de tourner.</p></div>
+  <div>{{sign:D3}}<p><strong>D3</strong> – Tout droit ou à droite : tu suis l'une des directions indiquées.</p></div>
+  <div>{{sign:D3a}}<p><strong>D3</strong> – Tout droit ou à gauche, au choix.</p></div>
+  <div>{{sign:D5}}<p><strong>D5</strong> – Rond-point : on tourne dans le sens des flèches.</p></div>
+  <div>{{sign:D7}}<p><strong>D7</strong> – Piste cyclable obligatoire pour les cyclistes et les cyclomoteurs classe A.</p></div>
 </div>
-<h3>Où le panneau est-il valable ?</h3>
-<ul>
-  <li>Un panneau d'obligation placé à droite (ou rappelé à gauche) vaut au <strong>carrefour</strong> qui suit.</li>
-  <li>Un panneau d'obligation placé <strong>après</strong> le carrefour, à la sortie, n'oblige qu'à suivre ce sens à cet endroit.</li>
-</ul>
+<p>Un panneau d'obligation peut être annoncé par le même panneau avec la distance sur un panneau additionnel.</p>
 <h3>Les bandes avec flèches</h3>
-<p>Quand les bandes sont marquées de <strong>flèches de sélection</strong> et séparées par une ligne continue, tu dois suivre la direction de la flèche de ta bande. Choisis ta bande <strong>à temps</strong>.</p>
-{{photo:ligneContinue|Bandes séparées par une ligne continue et marquées d’une flèche : choisis ta bande à temps.}}
-<div class="retenir"><h4>À retenir</h4>Rond bleu = obligation. Flèche coudée = tourner au carrefour. Flèche oblique = passer à côté d'un obstacle.</div>
+<p>Quand les bandes sont marquées de flèches de sélection et séparées par une ligne continue, tu dois suivre la direction de la flèche de ta bande. Choisis ta bande à temps : une fois la ligne continue franchie, tu ne peux plus en changer.</p>
+{{photo:ligneContinue|Bandes séparées par une ligne continue et marquées d'une flèche : choisis ta bande à temps.}}
+<div class="piege"><h4>Piège à l'examen</h4>
+<p><strong>Flèche coudée</strong> : tourner au carrefour. <strong>Flèche droite et oblique</strong> placée sur un obstacle : passer à côté de l'obstacle. Ne les confonds pas.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Rond bleu : obligation. Flèche coudée : tourner au carrefour. Flèche oblique sur un obstacle : passer du côté indiqué. D3 : l'une des directions indiquées, au choix. Dans une bande fléchée, je suis la flèche.</div>
 `,
   quiz: [
     { q: 'Ce panneau m\'oblige à', a: ['Tourner à droite au carrefour', 'Passer à droite de l\'obstacle'], c: 1, img: { signs: ['D1d'] }, e: 'Flèche oblique : passer du côté indiqué.' },
@@ -75,37 +88,44 @@ window.COURSE.push(
 },
 {
   id: 'h25-stationnement1', part: 'H', num: 25, title: 'Arrêt et stationnement : les principes',
-  summary: 'Différence entre arrêt et stationnement, où et comment ranger son véhicule.',
+  summary: 'Différence entre arrêt et stationnement, où et comment ranger son véhicule, et comment le quitter.',
+  base: ['art:2', 'art:8', 'art:23', 'art:25', 'art:27', 'art:28'],
   html: `
+<p class="chapo">S'arrêter et stationner ne sont pas la même chose pour le Code. La différence compte, car certains endroits interdisent le stationnement mais permettent l'arrêt.</p>
 <h3>Arrêt ou stationnement ?</h3>
 <table class="tbl">
 <tr><th>Arrêt</th><th>Stationnement</th></tr>
-<tr><td>Le temps nécessaire pour <strong>faire monter ou descendre des personnes</strong> ou <strong>charger ou décharger des choses</strong>.</td><td>Tout ce qui dure <strong>plus longtemps</strong> que cela : attendre quelqu'un, consulter une carte, faire une course...</td></tr>
+<tr><td>Le temps nécessaire pour faire <strong>monter ou descendre des personnes</strong>, ou <strong>charger ou décharger des choses</strong>.</td><td>Tout ce qui dure plus longtemps ou sert à autre chose : attendre quelqu'un, consulter une carte, faire une course…</td></tr>
 </table>
-<p>S'immobiliser à cause de la circulation (feu rouge, embouteillage) ou d'une panne n'est ni un arrêt ni un stationnement.</p>
+<p>S'immobiliser à cause de la circulation (feu rouge, embouteillage) ou d'une panne n'est <strong>ni un arrêt ni un stationnement</strong>.</p>
 <h3>Où ranger mon véhicule ?</h3>
-<ol>
-  <li>D'abord sur l'<strong>accotement</strong> ou la <strong>bande de stationnement</strong> :
-    <ul><li><strong>en agglomération</strong> : seulement sur un accotement <strong>de plain-pied</strong> ;</li>
-    <li><strong>hors agglomération</strong> : sur <strong>tout accotement</strong> (de plain-pied ou en saillie).</li></ul>
-    S'il n'y a pas de trottoir, laisse au moins <strong>1,5 m</strong> de passage pour les piétons.
-  </li>
-  <li>Sinon, <strong>sur la chaussée</strong>, le plus près possible du bord, <strong>à droite</strong> dans le sens de ta marche, en une seule file.</li>
-  <li>Sur une <strong>chaussée à sens unique</strong>, tu peux te ranger <strong>à droite ou à gauche</strong>.</li>
-</ol>
-<ul>
-  <li>Le stationnement en <strong>double file</strong> est interdit.</li>
-  <li>Laisse au moins <strong>1 m</strong> devant et derrière ta voiture entre deux voitures stationnées.</li>
-  <li>Sur une chaussée étroite, laisse au moins <strong>3 m</strong> de chaussée libre.</li>
-</ul>
+<table class="tbl cmp">
+<tr><th>Où ?</th><th>{{signsm:F1}}En agglomération</th><th>{{signsm:F3}}Hors agglomération</th></tr>
+<tr><td>Sur l'accotement, d'abord</td><td>Seulement sur un accotement <strong>de plain-pied</strong>.</td><td>Sur <strong>tout accotement</strong>, de plain-pied ou en saillie.</td></tr>
+<tr><td>Si les piétons doivent emprunter l'accotement</td><td colspan="2">Leur laisser une bande d'au moins <strong>1,5 m</strong>, du côté extérieur.</td></tr>
+<tr><td>Accotement trop étroit</td><td colspan="2">En partie sur l'accotement et en partie sur la chaussée.</td></tr>
+<tr><td>Pas d'accotement praticable</td><td colspan="2">Sur la chaussée.</td></tr>
+</table>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>me ranger <strong>à droite</strong> dans le sens de ma marche ; sur une chaussée <strong>à sens unique</strong>, à droite <strong>ou à gauche</strong> ;</li>
+    <li>sur la chaussée : le plus loin possible de l'axe, parallèlement au bord, <strong>en une seule file</strong> ;</li>
+    <li>laisser au moins <strong>1 m</strong> devant et derrière ma voiture entre deux véhicules ;</li>
+    <li>laisser au moins <strong>3 m</strong> de passage libre sur la chaussée.</li>
+  </ul></div>
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li>stationner en double file ;</li>
+    <li>laisser plus de <strong>24 heures</strong> d'affilée sur la voie publique une remorque ou un véhicule hors d'état de rouler ;</li>
+    <li>ouvrir ma portière, la laisser ouverte, monter ou descendre sans m'être assuré qu'il n'y a ni danger ni gêne, surtout pour les piétons et les cyclistes.</li>
+  </ul></div>
+</div>
 <h3>Quitter son véhicule</h3>
 <ul>
-  <li>Coupe le moteur, serre le frein à main, emporte la clé et les documents de bord.</li>
-  <li>N'ouvre la portière que si tu ne mets personne en danger (cyclistes !). Ouvre-la avec la main la plus éloignée de la portière : tu tournes naturellement la tête.</li>
-  <li>Pour rejoindre le trottoir, passe par l'<strong>arrière</strong> du véhicule, face à la circulation.</li>
-  <li>Une <strong>remorque</strong> ou un véhicule hors d'état de rouler ne peut pas rester stationné sur la voie publique plus de <strong>24 heures</strong>.</li>
+  <li>Coupe le moteur, serre le frein à main, emporte la clé et les documents de bord ; utilise l'antivol s'il y en a un.</li>
+  <li>Ouvre la portière avec la main la plus éloignée : tu tournes naturellement la tête et tu vois les cyclistes qui arrivent.</li>
+  <li>Pour rejoindre le trottoir, passe par l'arrière du véhicule, face à la circulation.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Arrêt = embarquer / débarquer. Le reste = stationnement. Accotement d'abord (en agglomération : de plain-pied seulement), sinon à droite sur la chaussée.</div>
+<div class="retenir"><h4>À retenir</h4>Arrêt : faire monter ou descendre quelqu'un, charger ou décharger. Le reste, c'est du stationnement. Accotement d'abord (en agglomération, seulement de plain-pied), sinon à droite sur la chaussée. 1 m entre les véhicules, 3 m de passage libre. Portière : ouvrir seulement sans danger.</div>
 `,
   quiz: [
     { q: 'Je m\'immobilise 5 minutes pour consulter une carte. C\'est', a: ['Un arrêt', 'Un stationnement'], c: 1, img: { signs: ['E9a'] }, e: 'Il n\'y a ni embarquement ni débarquement : c\'est un stationnement.' },
@@ -118,45 +138,56 @@ window.COURSE.push(
 },
 {
   id: 'h26-stationnement2', part: 'H', num: 26, title: 'Arrêt et stationnement : les interdictions',
-  summary: 'Là où on ne peut ni s\'arrêter ni stationner, et là où seul le stationnement est interdit.',
+  summary: 'Là où on ne peut ni s’arrêter ni stationner, et là où seul le stationnement est interdit.',
+  base: ['art:24', 'art:25', 'art:26', 'art:27bis', 'art:70', 'art:75', 'art:77'],
   html: `
+<p class="chapo">Le Code distingue deux listes : les endroits où l'on ne peut <strong>ni s'arrêter ni stationner</strong>, et ceux où seul le <strong>stationnement</strong> est interdit (déposer quelqu'un reste permis).</p>
 <h3>Arrêt ET stationnement interdits</h3>
-<ul>
-  <li>sur les <strong>trottoirs</strong> et les <strong>pistes cyclables</strong> (sauf signalisation contraire) ;</li>
-  <li>sur les <strong>passages pour piétons et cyclistes</strong> et sur la chaussée à moins de <strong>5 m avant</strong> ceux-ci ;</li>
-  <li>dans un carrefour et à moins de <strong>5 m</strong> du bord de la chaussée transversale ;</li>
-  <li>à moins de <strong>20 m avant un feu</strong> de signalisation (sauf si ton véhicule ne dépasse pas 1,65 m et que le bas du feu est à 2 m de haut au moins) ;</li>
-  <li>sur les <strong>passages à niveau</strong>, dans les <strong>tunnels</strong>, sous les ponts (sauf signalisation) ;</li>
-  <li>sur un <strong>ralentisseur</strong> (dispositif surélevé), sur les marques en damier, les zones hachurées et les îlots ;</li>
-  <li>sur les rails de tram s'il gêne le tram ;</li>
-  <li>près du sommet d'une côte et dans un virage, quand la visibilité est insuffisante ;</li>
-  <li>sur l'autoroute et la route pour automobiles (hors des endroits prévus) ;</li>
-  <li>à moins de 5 m de part et d'autre de la fin d'une piste cyclable ;</li>
-  <li>partout où le véhicule est dangereux ou gêne les autres.</li>
-</ul>
-<h3>Seul le STATIONNEMENT est interdit (l'arrêt est permis)</h3>
-<ul>
-  <li>à moins de <strong>15 m</strong> de part et d'autre d'un <strong>arrêt de bus ou de tram</strong> ;</li>
-  <li>devant les <strong>entrées carrossables</strong> et les garages (sauf pour le propriétaire, si sa plaque y est affichée) ;</li>
-  <li>là où il resterait moins de <strong>3 m</strong> de chaussée libre ;</li>
-  <li>en face d'un véhicule déjà arrêté, si cela empêche deux autres véhicules de se croiser ;</li>
-  <li>sur la chaussée d'une <strong>voie prioritaire hors agglomération</strong> ;</li>
-  <li>sur une chaussée <strong>divisée en bandes de circulation</strong> (sauf signalisation) ;</li>
-  <li>le long d'une <strong>ligne jaune discontinue</strong> tracée sur la bordure ;</li>
-  <li>sur les emplacements réservés aux <strong>personnes handicapées</strong> (sans la carte spéciale).</li>
-</ul>
-<div class="info">Une <strong>ligne blanche</strong> peinte sur la bordure du trottoir sert seulement à la rendre plus visible : elle n'interdit rien.</div>
+<div class="regles">
+  <div class="regle interdit"><h4>Ni arrêt ni stationnement</h4><ul>
+    <li>sur les <strong>trottoirs</strong> et, en agglomération, sur les accotements en saillie (sauf signalisation) ;</li>
+    <li>sur les <strong>pistes cyclables</strong>, et à moins de 5 m de l'endroit où les cyclistes doivent la quitter ou la rejoindre ;</li>
+    <li>sur les <strong>passages pour piétons et pour cyclistes</strong>, et <strong>à moins de 5 m avant</strong> ;</li>
+    <li>aux abords des <strong>carrefours</strong>, à moins de <strong>5 m</strong> du bord de la chaussée transversale (sauf signalisation) ;</li>
+    <li>à moins de <strong>20 m avant un feu</strong> placé à un carrefour (sauf signalisation) ;</li>
+    <li>à moins de <strong>20 m avant un feu hors carrefour ou un panneau</strong> ; exception pour un véhicule de 1,65 m de haut au maximum, si le bas du feu ou du panneau est à 2 m au moins ;</li>
+    <li>sur les passages à niveau, dans les tunnels et les passages inférieurs, sous les ponts (sauf signalisation) ;</li>
+    <li>près du sommet d'une côte et dans un virage, quand la visibilité est insuffisante ;</li>
+    <li>sur un ralentisseur, une zone hachurée, des marques en damier ou un îlot ;</li>
+    <li>sur l'autoroute et la route pour automobiles, hors des aires prévues ;</li>
+    <li>partout où ton véhicule serait dangereux ou gênerait sans nécessité.</li>
+  </ul></div>
+</div>
+<h3>Seul le STATIONNEMENT est interdit</h3>
+<div class="regles">
+  <div class="regle peut"><h4>L'arrêt reste permis, pas le stationnement</h4><ul>
+    <li>à moins de <strong>1 m</strong> devant ou derrière un autre véhicule, ou en l'empêchant de sortir ;</li>
+    <li>à moins de <strong>15 m</strong> de part et d'autre d'un arrêt de bus, de trolleybus ou de tram ;</li>
+    <li>devant une <strong>entrée carrossable</strong>, sauf le véhicule dont la plaque est affichée à cette entrée ;</li>
+    <li>là où il resterait moins de <strong>3 m</strong> de passage libre, ou là où le tram serait gêné ;</li>
+    <li>là où les piétons et les cyclistes doivent passer sur la chaussée pour contourner un obstacle ;</li>
+    <li>en face d'un véhicule arrêté, si deux autres véhicules ne peuvent plus se croiser facilement ;</li>
+    <li>sur la chaussée d'une <strong>voie prioritaire</strong> (B9) hors agglomération ;</li>
+    <li>sur une chaussée divisée en bandes de circulation, sauf aux endroits signalés (E9a, E9b) ;</li>
+    <li>le long d'une <strong>ligne jaune discontinue</strong> tracée sur la bordure ;</li>
+    <li>sur les <strong>bandes latérales</strong> d'une chaussée à voie centrale ;</li>
+    <li>sur un emplacement réservé aux personnes handicapées, sans la carte spéciale.</li>
+  </ul></div>
+</div>
+<p>Il est aussi interdit d'<strong>exposer</strong> un véhicule à vendre ou à louer sur la voie publique. Une ligne blanche continue sur la bordure du trottoir la rend seulement plus visible : elle n'interdit rien.</p>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Les <strong>20 m</strong> valent avant un feu, mais aussi avant <strong>n'importe quel panneau</strong>. La petite voiture (1,65 m au maximum) n'échappe à cette règle que hors carrefour, et si le bas du feu ou du panneau est à 2 m au moins.</p>
+</div>
 <h3>Les panneaux</h3>
-<div class="sign-row">{{signcap:E1|Stationnement interdit}}{{signcap:E3|Arrêt et stationnement interdits}}{{signcap:Mup|Début}}{{signcap:Mdown|Fin}}</div>
+<div class="sign-row">{{signcap:E1|E1 : stationnement interdit}}{{signcap:E3|E3 : arrêt et stationnement interdits}}{{signcap:Mup|Début}}{{signcap:Mdown|Fin}}</div>
 <ul>
-  <li>Ils valent <strong>du côté où ils sont placés</strong>, à partir du panneau jusqu'au prochain carrefour (sauf panneau additionnel).</li>
-  <li>Une flèche vers le haut sous le panneau = début de l'interdiction ; vers le bas = fin ; dans les deux sens = de part et d'autre.</li>
+  <li>Ils valent du côté de la rue où ils sont placés, sur la chaussée et l'accotement, à partir du panneau jusqu'au prochain carrefour (sauf panneau additionnel).</li>
+  <li>Flèche vers le haut : début de l'interdiction ; vers le bas : fin ; dans les deux sens : de part et d'autre du panneau.</li>
 </ul>
 <h3>Le stationnement alterné semi-mensuel</h3>
-<div class="sign-row">{{signcap:E5|Interdit du 1 au 15}}{{signcap:E7|Interdit du 16 à la fin du mois}}</div>
-<p>Du 1<sup>er</sup> au 15, on stationne du côté des numéros impairs (le panneau E5 est de l'autre côté) ; du 16 à la fin du mois, de l'autre côté. Le <strong>dernier jour</strong> de la période, on change de côté <strong>entre 19 h 30 et 20 h</strong>.</p>
-<div class="info"><strong>Changement prévu :</strong> le nouveau Code de la voie publique (entrée en vigueur reportée au 1<sup>er</sup> juin 2027) supprime le stationnement alterné semi-mensuel. Il reste en vigueur jusque-là.</div>
-<div class="retenir"><h4>À retenir</h4>Passage piéton : 5 m avant. Carrefour : 5 m. Feu : 20 m avant. Arrêt de bus ou tram : pas de stationnement à moins de 15 m.</div>
+<div class="sign-row">{{signcap:E5|E5 : interdit du 1 au 15}}{{signcap:E7|E7 : interdit du 16 à la fin du mois}}</div>
+<p>Du 1<sup>er</sup> au 15, on stationne du côté des numéros impairs ; du 16 à la fin du mois, du côté des numéros pairs. Le dernier jour de chaque période, on change de côté <strong>entre 19 h 30 et 20 h</strong>. Le nouveau Code de la voie publique (1<sup>er</sup> juin 2027) supprimera cette règle ; elle reste en vigueur jusque-là.</p>
+<div class="retenir"><h4>À retenir</h4>Ni arrêt ni stationnement : trottoir, piste cyclable, 5 m avant un passage, 5 m d'un carrefour, 20 m avant un feu ou un panneau. Seulement le stationnement : 1 m entre les véhicules, 15 m d'un arrêt de bus ou de tram, devant une entrée carrossable, ligne jaune discontinue. E1 et E3 : du côté où ils sont placés, jusqu'au prochain carrefour.</div>
 `,
   quiz: [
     { q: 'Je peux m\'arrêter pour déposer un passager à 3 m avant un passage pour piétons', a: ['Oui', 'Non'], c: 1, g: true, img: { signs: ['F49'] }, e: 'Ni arrêt ni stationnement à moins de 5 m avant le passage.' },
@@ -170,27 +201,37 @@ window.COURSE.push(
 },
 {
   id: 'h27-stationnement3', part: 'H', num: 27, title: 'Zone bleue, disque et stationnement payant',
-  summary: 'Le disque de stationnement, les horodateurs et les emplacements réservés.',
+  summary: 'La zone bleue et le disque, le stationnement payant et les emplacements réservés.',
+  base: ['art:27', 'art:27bis', 'art:70'],
   html: `
+<p class="chapo">Dans beaucoup de centres-villes, le stationnement est limité dans le temps ou payant. Le disque et l'horodateur ont des règles précises.</p>
 <h3>La zone bleue (stationnement à durée limitée)</h3>
-<div class="media-pair">{{signcap:E9disc|Zone à disque}}{{photo:disque|Le disque de stationnement belge.}}</div>
-<ul>
-  <li>Le disque est obligatoire les <strong>jours ouvrables</strong> (du lundi au samedi, sauf jours fériés), de <strong>9 h à 18 h</strong>, sauf indication contraire.</li>
-  <li>Durée maximale : <strong>2 heures</strong> (sauf autre durée indiquée).</li>
-  <li>Place le disque bien visible derrière le pare-brise, la flèche sur le trait qui suit ton <strong>heure d'arrivée</strong>.</li>
-  <li>Il est interdit de changer l'heure du disque sans déplacer la voiture.</li>
-  <li>Les riverains peuvent être dispensés avec une <strong>carte de riverain</strong> si un panneau additionnel le prévoit.</li>
-</ul>
+<div class="media-pair">{{signcap:E9disc|Zone bleue}}{{photo:disque|Le disque de stationnement belge.}}</div>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>placer le disque derrière le pare-brise les <strong>jours ouvrables</strong> (du lundi au samedi, sauf jours fériés), de <strong>9 h à 18 h</strong>, sauf autres modalités indiquées ;</li>
+    <li>mettre la flèche sur le <strong>trait qui suit</strong> mon heure d'arrivée ;</li>
+    <li>partir au plus tard à la fin de la durée autorisée : <strong>2 heures</strong>, sauf autre indication.</li>
+  </ul></div>
+  <div class="regle interdit"><h4>Interdit</h4><ul>
+    <li>mettre une heure inexacte sur le disque ;</li>
+    <li>changer l'heure du disque sans avoir déplacé la voiture.</li>
+  </ul></div>
+</div>
+<p>Le disque concerne les voitures et les autres véhicules automobiles, pas les motos. Une <strong>carte communale de stationnement</strong> (carte de riverain par exemple) remplace le disque quand la réglementation le prévoit.</p>
 <h3>Le stationnement payant</h3>
-<p>Paie au <strong>parcmètre</strong> ou à l'<strong>horodateur</strong> (ou par application, si c'est prévu). Si l'appareil est <strong>en panne</strong>, utilise ton <strong>disque de stationnement</strong>.</p>
+<p>Tu paies au parcmètre ou à l'horodateur (ou avec la carte ou l'application prévue). Dans une zone bleue, le disque n'est pas nécessaire à un emplacement payant. <strong>Si l'appareil est hors d'usage, tu utilises ton disque</strong>, avec les règles de la zone bleue.</p>
 <h3>Les emplacements réservés</h3>
-<div class="sign-row">{{signcap:E9a|Parking}}{{signcap:E9b|Voitures, motos...}}{{signcap:E9handi|Personnes handicapées}}</div>
+<div class="sign-row">{{signcap:E9a|E9a : parking}}{{signcap:E9b|E9b : réservé à certains véhicules}}{{signcap:E9handi|Personnes handicapées}}</div>
 <ul>
-  <li>Le panneau <strong>P</strong> indique un endroit où le stationnement est autorisé.</li>
-  <li>Avec un dessin ou un texte, il est <strong>réservé</strong> à certains véhicules ou usagers (voitures, camions, véhicules électriques, personnes handicapées...).</li>
+  <li>Le panneau P indique un endroit où le stationnement est autorisé.</li>
+  <li>Avec un dessin ou un texte, il est réservé à certains véhicules ou usagers (voitures, camions, véhicules électriques, personnes handicapées…).</li>
   <li>Une flèche ou une distance sur un panneau additionnel précise où l'autorisation s'applique.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Zone bleue : jours ouvrables, 9 h-18 h, 2 heures. Horodateur en panne = disque.</div>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Le <strong>samedi</strong> est un jour ouvrable : le disque est obligatoire jusqu'à 18 h. Et j'arrive à 10 h 10 : la flèche va sur le trait suivant, <strong>10 h 30</strong>.</p>
+</div>
+<div class="retenir"><h4>À retenir</h4>Zone bleue : jours ouvrables, 9 h à 18 h, 2 heures au maximum, flèche sur le trait qui suit l'heure d'arrivée. On ne change pas l'heure sans déplacer la voiture. Horodateur hors d'usage : disque.</div>
 `,
   quiz: [
     { q: 'En zone bleue, le disque est obligatoire', a: ['Du lundi au vendredi', 'Du lundi au samedi', 'Tous les jours'], c: 1, img: { signs: ['E9disc'] }, e: 'Jours ouvrables : du lundi au samedi (sauf jours fériés).' },
