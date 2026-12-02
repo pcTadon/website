@@ -257,36 +257,48 @@ window.COURSE.push(
 {
   id: 'd13-arret', part: 'D', num: 13, title: 'La distance d\'arrêt',
   summary: 'Temps de réaction, distance de freinage et distance de sécurité.',
+  base: ['art:10', 'art:18'],
   html: `
+<p class="chapo">Entre le moment où tu vois un danger et l'arrêt complet de ta voiture, tu parcours toujours une distance. Elle grandit très vite avec la vitesse : c'est pour cela qu'il faut garder ses distances.</p>
 <h3>Les définitions</h3>
 <div class="formula">Distance d'arrêt = distance de réaction + distance de freinage</div>
 <ul>
-  <li><strong>Temps de réaction</strong> : entre le moment où tu <strong>vois le danger</strong> et le moment où tu <strong>commences à freiner</strong> (environ 1 seconde). Il augmente avec la <strong>fatigue</strong>, l'<strong>alcool</strong>, les drogues, les médicaments et les distractions.</li>
-  <li><strong>Distance de réaction</strong> : la distance parcourue pendant ce temps.</li>
-  <li><strong>Distance de freinage</strong> : de <strong>début du freinage</strong> jusqu'à l'<strong>arrêt</strong>.</li>
+  <li><strong>Temps de réaction</strong> : entre le moment où tu <strong>vois le danger</strong> et le moment où tu <strong>commences à freiner</strong>, environ 1 seconde. Il augmente avec la <strong>fatigue</strong>, l'<strong>alcool</strong>, les drogues, certains médicaments et les distractions (téléphone, GPS…).</li>
+  <li><strong>Distance de réaction</strong> : la distance parcourue pendant ce temps, avant même de freiner.</li>
+  <li><strong>Distance de freinage</strong> : du début du freinage jusqu'à l'arrêt.</li>
 </ul>
-<h3>Les calculs simples (méthode de l'examen)</h3>
+<h3>Les calculs de l'examen</h3>
 <table class="tbl">
 <tr><th>Quoi ?</th><th>Calcul</th><th>À 50 km/h</th><th>À 70 km/h</th><th>À 90 km/h</th></tr>
-<tr><td>Distance de réaction (1 s)</td><td>(vitesse ÷ 10) × 3</td><td>15 m</td><td>21 m</td><td>27 m</td></tr>
-<tr><td>Distance de freinage (route sèche, approximation)</td><td>(vitesse ÷ 10) × (vitesse ÷ 10)</td><td>25 m</td><td>49 m</td><td>81 m</td></tr>
-<tr><td><strong>Distance d'arrêt</strong></td><td>réaction + freinage</td><td>40 m</td><td><strong>70 m</strong></td><td>108 m</td></tr>
+<tr><td>Distance de réaction (1 seconde)</td><td>(vitesse ÷ 10) × 3</td><td class="num">15 m</td><td class="num">21 m</td><td class="num">27 m</td></tr>
+<tr><td>Distance de freinage (route sèche)</td><td>(vitesse ÷ 10) × (vitesse ÷ 10)</td><td class="num">25 m</td><td class="num">49 m</td><td class="num">81 m</td></tr>
+<tr><td>Distance d'arrêt</td><td>réaction + freinage</td><td class="num">40 m</td><td class="num">70 m</td><td class="num">108 m</td></tr>
 </table>
-<div class="info">Ce sont des approximations utilisées pour l'examen : la vraie distance dépend des pneus, de la route et du véhicule. Retiens surtout que <strong>si la vitesse double, la distance de freinage est multipliée par 4</strong>.</div>
+<p>Ce sont des approximations : la distance réelle dépend des pneus, de la route et du véhicule.</p>
+<div class="piege"><h4>Piège à l'examen</h4>
+<p>Si ta vitesse <strong>double</strong>, ta distance de freinage n'est pas multipliée par 2 mais <strong>par 4</strong> (elle augmente avec le carré de la vitesse).</p>
+</div>
 <h3>La distance de sécurité</h3>
-<ul>
-  <li>Garde au moins <strong>2 secondes</strong> d'écart avec le véhicule devant toi. Repère un point fixe : quand la voiture devant le passe, compte « mille et un, mille et deux ».</li>
-  <li>Règle rapide sur route sèche : la distance en mètres = <strong>la moitié de ta vitesse</strong> (à 80 km/h → 40 m ; à 110 km/h → 55 m).</li>
-  <li>Sur route mouillée, la distance d'arrêt augmente : prends plus de marge (environ <strong>la moitié en plus</strong>).</li>
-</ul>
+<div class="regles">
+  <div class="regle doit"><h4>Je dois</h4><ul>
+    <li>garder une distance de sécurité suffisante avec le véhicule devant moi, selon ma vitesse ;</li>
+    <li>pouvoir m'arrêter à tout moment devant un obstacle prévisible ;</li>
+    <li>hors agglomération, si je roule en convoi avec d'autres voitures (trajet fait ensemble), laisser <strong>au moins 50 m</strong> entre chaque véhicule.</li>
+  </ul></div>
+  <div class="regle peut"><h4>Repères pratiques</h4><ul>
+    <li><strong>Règle des 2 secondes</strong> : quand la voiture devant toi passe un point fixe, compte « mille et un, mille et deux ». Si tu passes le point avant la fin, tu es trop près.</li>
+    <li>Sur route sèche : distance en mètres ≈ <strong>la moitié de ta vitesse</strong> (à 90 km/h, environ 45 m).</li>
+    <li>Sous la pluie, garde environ <strong>la moitié de distance en plus</strong> ; sur la neige ou le verglas, beaucoup plus.</li>
+  </ul></div>
+</div>
 <h3>Ce qui allonge le freinage</h3>
 <ul>
-  <li>route mouillée, verglacée, <strong>pavée</strong> ou couverte de feuilles ;</li>
-  <li>pneus usés ou mal gonflés, freins en mauvais état ;</li>
-  <li>véhicule <strong>plus lourd</strong> ;</li>
-  <li>roues bloquées : la distance d'arrêt devient <strong>plus longue</strong> et tu ne peux plus diriger. L'<strong>ABS</strong> empêche les roues de se bloquer, mais ne raccourcit pas toujours la distance.</li>
+  <li>une route mouillée, verglacée, enneigée, pavée ou couverte de feuilles ;</li>
+  <li>des pneus usés ou mal gonflés, des freins en mauvais état ;</li>
+  <li>un véhicule plus lourd ou chargé ;</li>
+  <li>des roues qui se bloquent : la voiture glisse et tu ne peux plus la diriger. L'ABS empêche le blocage des roues pour que tu puisses continuer à diriger, mais il ne raccourcit pas toujours la distance.</li>
 </ul>
-<div class="retenir"><h4>À retenir</h4>Distance d'arrêt = réaction + freinage. Distance de sécurité : 2 secondes (≈ moitié de la vitesse en mètres).</div>
+<div class="retenir"><h4>À retenir</h4>Distance d'arrêt = distance de réaction + distance de freinage. Distance de réaction en 1 seconde : (vitesse ÷ 10) × 3. Distance de freinage sur route sèche : (vitesse ÷ 10) × (vitesse ÷ 10). Vitesse doublée : freinage multiplié par 4. Distance de sécurité : au moins 2 secondes, soit environ la moitié de la vitesse en mètres.</div>
 `,
   quiz: [
     { q: 'À 50 km/h, en une seconde, je parcours environ', a: ['5 m', '10 m', '15 m'], c: 2, img: { signs: ['C43:50'] }, e: '(50 ÷ 10) × 3 = 15 m.' },

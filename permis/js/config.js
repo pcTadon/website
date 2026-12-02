@@ -9,4 +9,4 @@ window.PERMIS_CONFIG = {
   contact: "https://pctadon.github.io/website/contact.html",
   edition: "Démo 2027"
 };
-window.PERMIS_CONFIG.counts = {"lessons":34,"questions":490,"own":364,"signs":126};
+window.PERMIS_CONFIG.counts = {"lessons":34,"questions":501,"own":375,"signs":126};
