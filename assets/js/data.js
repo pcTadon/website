@@ -249,6 +249,16 @@ window.SITE_DATA = {
      date : "AAAA-MM"   cat : annonce | nouveaute | formation | entreprise
      pinned : true → affichée dans la barre d'annonce en haut des pages    */
   news: [
+    { id: "cours-pid", date: "2026-12", cat: "nouveaute", img: "auto-hmi", link: "regulation-pid/",
+      title: { fr: "Nouveau : le cours de régulation PID, avec simulateur", en: "New: the PID control course, with a simulator" },
+      text: { fr: "Tout ou rien, P, PI et PID expliqués pas à pas : on règle un four, une cuve et une couveuse dans un simulateur, chaque calcul est détaillé, avec exercices corrigés, quiz, exemples réels, métiers et diplômes.",
+              en: "On-off, P, PI and PID explained step by step: tune an oven, a tank and an incubator in a simulator, with every calculation detailed, worked exercises, a quiz, real-life examples, jobs and degrees." },
+      cta: { fr: "Ouvrir le cours", en: "Open the course" } },
+    { id: "diagramme-air-humide", date: "2026-12", cat: "nouveaute", img: "med-or", link: "diagramme/",
+      title: { fr: "Le diagramme de l’air humide est en ligne", en: "The psychrometric chart is online" },
+      text: { fr: "Diagrammes de Carrier et de Mollier, évolutions de l’air avec leurs puissances et dimensionnement de centrale de traitement d’air, avec chaque calcul expliqué pas à pas. Gratuit, sur ordinateur et sur téléphone.",
+              en: "Carrier and Mollier charts, air processes with their power and air handling unit sizing, with every calculation explained step by step. Free, on computer and phone." },
+      cta: { fr: "Ouvrir le diagramme", en: "Open the chart" } },
     { id: "cv-gratuit", date: "2026-11", cat: "nouveaute", pinned: true, img: "learn-laptop", link: "cv.html",
       title: { fr: "Nouveau : créez votre CV gratuitement", en: "New: build your CV for free" },
       text: { fr: "Un créateur de CV guidé par métier, avec des modèles professionnels, une lettre de motivation et le téléchargement en PDF. Gratuit, sans inscription, et vos données restent sur votre appareil.",
@@ -266,8 +276,8 @@ window.SITE_DATA = {
       cta: { fr: "Essayer la démo", en: "Try the demo" } },
     { id: "nouveau-site", date: "2026-11", cat: "nouveaute", img: "web-desk", link: "index.html",
       title: { fr: "Un nouveau site, plus complet", en: "A new, more complete website" },
-      text: { fr: "Site entièrement repensé : français et anglais, assistant intégré, recherche, outils en ligne gratuits, formations à commander en ligne et annonces régulières.",
-              en: "A fully redesigned site: French and English, built-in assistant, search, free online tools, courses you can order online and regular announcements." },
+      text: { fr: "Site entièrement repensé : français et anglais, assistant intégré, recherche, outils en ligne gratuits, formations en préparation et annonces régulières.",
+              en: "A fully redesigned site: French and English, built-in assistant, search, free online tools, courses in preparation and regular announcements." },
       cta: { fr: "Faire le tour", en: "Take a look" } },
     { id: "outils-gratuits", date: "2026-11", cat: "nouveaute", img: "pcb-flat", link: "outils.html",
       title: { fr: "Des outils techniques gratuits en ligne", en: "Free technical tools online" },
