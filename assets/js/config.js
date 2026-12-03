@@ -8,6 +8,7 @@
    ===================================================================== */
 window.SITE_CONFIG = {
   brand: "COLIN H-TECH",
+  shop: false,   // true : réaffiche tarifs, formations payantes, panier et accompagnement CV payant (mettre aussi SHOP = True dans src/build.py)
   siteUrl: "https://pctadon.github.io/website/",   // adresse finale du site (partage, référencement)
 
   /* Coordonnées affichées partout (en-tête, pied de page, contact, assistant) */

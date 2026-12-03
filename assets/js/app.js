@@ -7,6 +7,7 @@
   "use strict";
   var CFG = window.SITE_CONFIG || {};
   var D = window.SITE_DATA || {};
+  if (!(window.SITE_CONFIG && window.SITE_CONFIG.shop) && D.news) D.news = D.news.filter(function (n) { return n.cat !== "formation" && n.link !== "formations.html"; });   // annonces des formations payantes masquées
   var I = window.I18N || { en: {}, ui: {}, meta: {} };
   var doc = document, root = doc.documentElement;
   root.classList.add("js");
@@ -38,6 +39,7 @@
   }
   function ui(k) { var e = (I.ui || {})[k]; return e ? t(e) : k; }
   function tIn(v, l) { var keep = lang; lang = l === "en" ? "en" : "fr"; try { return t(v); } finally { lang = keep; } }
+  var SHOP = !!(window.SITE_CONFIG && window.SITE_CONFIG.shop);
   function price(n) {
     try { return new Intl.NumberFormat(lang === "fr" ? "fr-BE" : "en-GB", { style: "currency", currency: (CFG.payments || {}).currency || "EUR", maximumFractionDigits: 0 }).format(n); }
     catch (e) { return n + " €"; }
@@ -140,7 +142,7 @@
         '<a class="btn btn-primary" href="contact.html?sujet=' + esc(g.id) + '">' + icon("send") + esc(ui("askQuote")) + "</a></div>" +
         '<div class="svc-items">' + g.items.map(function (it) {
           return '<article class="svc-item reveal"><span class="card-icon">' + icon(it.icon) + "</span><h3>" + esc(t(it.title)) + "</h3><p>" + esc(t(it.text)) + "</p>" +
-            '<div class="svc-price"><span class="price">' + esc(t(it.price)) + '</span><a href="contact.html?sujet=' + esc(g.id) + "&amp;service=" + encodeURIComponent(t(it.title)) + '">' + esc(ui("ask")) + "</a></div></article>";
+            '<div class="svc-price">' + (SHOP ? '<span class="price">' + esc(t(it.price)) + '</span>' : "<span></span>") + '<a href="contact.html?sujet=' + esc(g.id) + "&amp;service=" + encodeURIComponent(t(it.title)) + '">' + esc(ui("ask")) + "</a></div></article>";
         }).join("") + "</div></section>";
     }).join("");
   };
@@ -436,7 +438,7 @@
   /* ---------- Recherche ---------- */
   var PAGES = [
     ["index.html", "home", { fr: "Accueil", en: "Home" }, { fr: "Ingénierie polyvalente : automatisme, web, data, technologies de la santé", en: "Versatile engineering: automation, web, data, health technology" }],
-    ["services.html", "settings", { fr: "Services & tarifs", en: "Services & pricing" }, { fr: "Tous nos services et tarifs de départ, devis", en: "All our services and starting prices, quotes" }],
+    ["services.html", "settings", SHOP ? { fr: "Services & tarifs", en: "Services & pricing" } : { fr: "Services", en: "Services" }, SHOP ? { fr: "Tous nos services et tarifs de départ, devis", en: "All our services and starting prices, quotes" } : { fr: "Tous nos services : automatisme, web, data, santé", en: "All our services: automation, web, data, health" }],
     ["realisations.html", "layers", { fr: "Réalisations", en: "Projects" }, { fr: "Projets en automatisme, web, data et sécurité", en: "Projects in automation, web, data and security" }],
     ["formations.html", "graduation-cap", { fr: "Formations", en: "Courses" }, { fr: "Formations en ligne avec accès à vie, panier, inscription", en: "Online courses with lifetime access, cart, enrolment" }],
     ["outils.html", "calculator", { fr: "Outils gratuits", en: "Free tools" }, { fr: "Configurateur de projet, convertisseur d’unités, loi d’Ohm, résistances, indice IP, ressources", en: "Project builder, unit converter, Ohm’s law, resistors, IP rating, resources" }],
@@ -462,18 +464,18 @@
   function buildIndex() {
     var idx = [];
     function add(url, ic, title, text, type) { idx.push({ url: url, icon: ic, title: title, text: text, type: type }); }
-    PAGES.forEach(function (p) { add(p[0], p[1], p[2], p[3], { fr: "Page", en: "Page" }); });
+    PAGES.filter(function (p) { return SHOP || p[0] !== "formations.html"; }).forEach(function (p) { add(p[0], p[1], p[2], p[3], { fr: "Page", en: "Page" }); });
     TOOLS.forEach(function (p) { add(p[0], p[1], p[2], p[3], { fr: "Outil", en: "Tool" }); });
     (D.services || []).forEach(function (g) {
-      g.items.forEach(function (it) { add("services.html#" + g.id, it.icon, it.title, { fr: it.text.fr + " " + it.price.fr, en: it.text.en + " " + it.price.en }, g.title); });
+      g.items.forEach(function (it) { add("services.html#" + g.id, it.icon, it.title, { fr: it.text.fr + (SHOP ? " " + it.price.fr : ""), en: it.text.en + (SHOP ? " " + it.price.en : "") }, g.title); });
     });
-    (D.offers || []).forEach(function (o) { add("services.html#tarifs", o.icon, o.name, { fr: "À partir de " + o.price + " € " + o.features.fr.join(", "), en: "From €" + o.price + " " + o.features.en.join(", ") }, { fr: "Tarif", en: "Pricing" }); });
+    (SHOP ? D.offers || [] : []).forEach(function (o) { add("services.html#tarifs", o.icon, o.name, { fr: "À partir de " + o.price + " € " + o.features.fr.join(", "), en: "From €" + o.price + " " + o.features.en.join(", ") }, { fr: "Tarif", en: "Pricing" }); });
     (D.projects || []).forEach(function (p) { add("realisations.html#p-" + p.id, "layers", p.title, { fr: p.text.fr + " " + p.tags.join(" "), en: p.text.en + " " + p.tags.join(" ") }, { fr: "Réalisation", en: "Project" }); });
-    (D.formations || []).forEach(function (f) { add("formations.html#" + f.id, f.icon, f.title, { fr: f.text.fr + " " + f.price + " €", en: f.text.en + " €" + f.price }, { fr: "Formation", en: "Course" }); });
+    (SHOP ? D.formations || [] : []).forEach(function (f) { add("formations.html#" + f.id, f.icon, f.title, { fr: f.text.fr + " " + f.price + " €", en: f.text.en + " €" + f.price }, { fr: "Formation", en: "Course" }); });
     (D.news || []).forEach(function (n) { add("annonces.html#" + n.id, "megaphone", n.title, n.text, { fr: "Annonce", en: "News" }); });
     (D.faq || []).concat(D.formationsFaq || []).forEach(function (f) { add("index.html#faq", "circle-help", f.q, f.a, { fr: "Question fréquente", en: "FAQ" }); });
     (D.resources || []).forEach(function (r) { add("outils.html#ressources", r.icon, r.title, r.meta, { fr: "Ressource", en: "Resource" }); });
-    (D.extras || []).forEach(function (x) { add("cv.html#accompagnement", x.icon || "sparkles", x.title, x.text, { fr: "Service", en: "Service" }); });
+    (SHOP ? D.extras || [] : []).forEach(function (x) { add("cv.html#accompagnement", x.icon || "sparkles", x.title, x.text, { fr: "Service", en: "Service" }); });
     return idx;
   }
   var INDEX = null;
@@ -652,7 +654,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault(); if (!validate(form)) return;
       var fd = new FormData(form), subjTxt = sel.options[sel.selectedIndex].text;
-      var lines = [fd.get("message"), "", "—", ui("phone") + " : " + (fd.get("phone") || "-"), ui("company") + " : " + (fd.get("company") || "-"), ui("budget") + " : " + (fd.get("budget") || "-"), ui("language") + " : " + lang.toUpperCase()];
+      var lines = [fd.get("message"), "", "—", ui("phone") + " : " + (fd.get("phone") || "-"), ui("company") + " : " + (fd.get("company") || "-"), (SHOP ? ui("budget") + " : " + (fd.get("budget") || "-") : ""), ui("language") + " : " + lang.toUpperCase()];
       submitMail(form, { name: fd.get("name"), email: fd.get("email"), subject: "[Site] " + subjTxt, message: lines.join("\n") });
     });
   }

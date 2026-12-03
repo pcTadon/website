@@ -7,6 +7,7 @@
 (function () {
   "use strict";
   var C = window.CHT; if (!C) return;
+  var SHOP = !!(window.SITE_CONFIG && window.SITE_CONFIG.shop);   // false : pas de budget ni de prix dans le configurateur
   var D = window.SITE_DATA || {};
   var doc = document;
   function $(s, c) { return (c || doc).querySelector(s); }
@@ -68,11 +69,11 @@
       return { ty: ty, opts: opts, de: de, bu: bu, desc: $("#cfg-desc", box) ? $("#cfg-desc", box).value.trim() : "" };
     }
     function text(b) {
-      return L("Demande de devis via le configurateur", "Quote request from the project builder") + "\n" +
+      return (SHOP ? L("Demande de devis via le configurateur", "Quote request from the project builder") : L("Description de projet via le configurateur", "Project description from the project builder")) + "\n" +
         L("Projet : ", "Project: ") + L(b.ty.fr, b.ty.en) + "\n" +
         L("Options : ", "Options: ") + (b.opts.join(", ") || "—") + "\n" +
         L("Délai : ", "Timing: ") + L(b.de.fr, b.de.en) + "\n" +
-        L("Budget : ", "Budget: ") + L(b.bu.fr, b.bu.en) + (b.desc ? "\n" + L("Description : ", "Description: ") + b.desc : "");
+        (SHOP ? L("Budget : ", "Budget: ") + L(b.bu.fr, b.bu.en) : "") + (b.desc ? "\n" + L("Description : ", "Description: ") + b.desc : "");
     }
     function draw() {
       var desc = $("#cfg-desc", box) ? $("#cfg-desc", box).value : "";
@@ -80,8 +81,8 @@
         "<div><h3>" + C.esc(L("1. Votre projet", "1. Your project")) + "</h3>" + radios("type", TYPES, state.type) + "</div>" +
         "<div><h3>" + C.esc(L("2. Options utiles", "2. Useful options")) + "</h3>" + checks(OPTIONS, state.opts) + "</div>" +
         "<div><h3>" + C.esc(L("3. Délai souhaité", "3. Preferred timing")) + "</h3>" + radios("delay", DELAYS, state.delay) + "</div>" +
-        "<div><h3>" + C.esc(L("4. Budget indicatif", "4. Indicative budget")) + "</h3>" + radios("budget", BUDGETS, state.budget) + "</div>" +
-        '<div class="field"><label for="cfg-desc">' + C.esc(L("5. En quelques mots (facultatif)", "5. In a few words (optional)")) + '</label><textarea id="cfg-desc" rows="3" placeholder="' + C.esc(L("Ex. site pour un cabinet de kiné, 5 pages, prise de rendez-vous…", "E.g. website for a physiotherapy practice, 5 pages, appointment booking…")) + '"></textarea></div>' +
+        (SHOP ? "<div><h3>" + C.esc(L("4. Budget indicatif", "4. Indicative budget")) + "</h3>" + radios("budget", BUDGETS, state.budget) + "</div>" : "") +
+        '<div class="field"><label for="cfg-desc">' + C.esc(SHOP ? L("5. En quelques mots (facultatif)", "5. In a few words (optional)") : L("4. En quelques mots (facultatif)", "4. In a few words (optional)")) + '</label><textarea id="cfg-desc" rows="3" placeholder="' + C.esc(L("Ex. site pour un cabinet de kiné, 5 pages, prise de rendez-vous…", "E.g. website for a physiotherapy practice, 5 pages, appointment booking…")) + '"></textarea></div>' +
         '</div><aside class="brief" aria-live="polite"></aside></div>';
       $("#cfg-desc", box).value = desc;
       summary();
@@ -89,10 +90,10 @@
     function summary() {
       var b = brief(), aside = $(".brief", box);
       var priceTxt = b.ty.price ? L("À partir de ", "From ") + C.price(b.ty.price) : L("Sur devis", "On quote");
-      aside.innerHTML = '<span class="chip chip-teal">' + C.esc(L("Votre demande", "Your request")) + '</span><p class="brief-price price" style="margin-top:12px">' + C.esc(priceTxt) + '</p><p class="muted" style="font-size:.92rem;margin:0">' +
-        C.esc(L("Tarif de départ indicatif ; le prix exact figure dans le devis, envoyé sous 24 h.", "Indicative starting price; the exact price is in the quote, sent within 24 hours.")) + "</p>" +
+      aside.innerHTML = '<span class="chip chip-teal">' + C.esc(L("Votre demande", "Your request")) + '</span>' + (SHOP ? '<p class="brief-price price" style="margin-top:12px">' + C.esc(priceTxt) + '</p><p class="muted" style="font-size:.92rem;margin:0">' +
+        C.esc(L("Tarif de départ indicatif ; le prix exact figure dans le devis, envoyé sous 24 h.", "Indicative starting price; the exact price is in the quote, sent within 24 hours.")) + "</p>" : '<p class="muted" style="font-size:.92rem;margin:12px 0 0">' + C.esc(L("Nous vous répondons sous 24 h.", "We reply within 24 hours.")) + "</p>") +
         "<dl><dt>" + C.esc(L("Projet", "Project")) + "</dt><dd>" + C.esc(L(b.ty.fr, b.ty.en)) + "</dd><dt>" + C.esc(L("Options", "Options")) + "</dt><dd>" + C.esc(b.opts.join(", ") || "—") + "</dd><dt>" +
-        C.esc(L("Délai", "Timing")) + "</dt><dd>" + C.esc(L(b.de.fr, b.de.en)) + "</dd><dt>" + C.esc(L("Budget", "Budget")) + "</dt><dd>" + C.esc(L(b.bu.fr, b.bu.en)) + "</dd></dl>" +
+        C.esc(L("Délai", "Timing")) + "</dt><dd>" + C.esc(L(b.de.fr, b.de.en)) + "</dd>" + (SHOP ? "<dt>" + C.esc(L("Budget", "Budget")) + "</dt><dd>" + C.esc(L(b.bu.fr, b.bu.en)) + "</dd>" : "") + "</dl>" +
         '<div class="grid" style="gap:10px"><button type="button" class="btn btn-primary btn-block" data-cfg-send>' + C.icon("send") + C.esc(L("Envoyer ma demande", "Send my request")) + "</button>" +
         '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + C.esc(C.wa(text(b))) + '">WhatsApp</a></div>';
     }

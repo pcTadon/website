@@ -11,6 +11,8 @@
   "use strict";
   var C = window.CHT; if (!C) return;
   var CFG = window.SITE_CONFIG || {}, D = window.SITE_DATA || {};
+  var SHOP = !!CFG.shop;   // false : pas de tarifs, de formations payantes ni de panier
+  function nq(s) { return SHOP || typeof s !== "string" ? s : s.replace("Tarif sur devis ; comptez", "Comptez").replace("Priced on quote; allow", "Allow").replace(/ Sur devis\.$/, "").replace(/ On quote\.$/, ""); }
   var doc = document;
   function $(s, c) { return (c || doc).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
@@ -45,8 +47,8 @@
   function pinned() { return (D.news || []).filter(function (n) { return n.pinned; })[0] || (D.news || [])[0]; }
   var A = {
     services: { label: function () { return L("Nos services", "Our services"); }, href: "services.html" },
-    prices: { label: function () { return L("Voir les tarifs", "See pricing"); }, href: "services.html#tarifs" },
-    quote: { label: function () { return L("Demander un devis", "Request a quote"); }, href: "contact.html?sujet=devis" },
+    prices: SHOP ? { label: function () { return L("Voir les tarifs", "See pricing"); }, href: "services.html#tarifs" } : { label: function () { return L("Nos services", "Our services"); }, href: "services.html" },
+    quote: { label: function () { return SHOP ? L("Demander un devis", "Request a quote") : L("Nous contacter", "Contact us"); }, href: "contact.html?sujet=devis" },
     builder: { label: function () { return L("Configurer mon projet", "Build my project brief"); }, href: "outils.html#configurateur" },
     courses: { label: function () { return L("Voir les formations", "See the courses"); }, href: "formations.html" },
     projects: { label: function () { return L("Voir les réalisations", "See our projects"); }, href: "realisations.html" },
@@ -79,8 +81,8 @@
 
   var INTENTS = [
     { id: "greet", kw: ["bonjour", "salut", "bonsoir", "coucou", "hello", "hi", "hey", "good morning"], weight: .5,
-      a: function () { return [L("Bonjour ! Je suis l’assistant de COLIN H-TECH. Je peux vous orienter vers nos services et tarifs, les formations, les réalisations, Le Permis Réussi 2027 ou nos coordonnées. Que cherchez-vous ?",
-        "Hello! I’m the COLIN H-TECH assistant. I can guide you to our services and pricing, courses, projects, Le Permis Réussi 2027 or our contact details. What are you looking for?"), ["services", "prices", "courses", "tour"]]; } },
+      a: function () { return [SHOP ? L("Bonjour ! Je suis l’assistant de COLIN H-TECH. Je peux vous orienter vers nos services et tarifs, les formations, les réalisations, Le Permis Réussi 2027 ou nos coordonnées. Que cherchez-vous ?",
+        "Hello! I’m the COLIN H-TECH assistant. I can guide you to our services and pricing, courses, projects, Le Permis Réussi 2027 or our contact details. What are you looking for?") : L("Bonjour ! Je suis l’assistant de COLIN H-TECH. Je peux vous orienter vers nos services, les réalisations, les outils gratuits, Le Permis Réussi 2027 ou nos coordonnées. Que cherchez-vous ?", "Hello! I’m the COLIN H-TECH assistant. I can guide you to our services, projects, free tools, Le Permis Réussi 2027 or our contact details. What are you looking for?"), ["services", "prices", "courses", "tour"]]; } },
     { id: "thanks", kw: ["merci", "thanks", "thank you", "parfait", "super", "genial", "top", "cool"], weight: .5,
       a: function () { return [L("Avec plaisir ! Autre chose ?", "My pleasure! Anything else?"), ["quote", "wa"]]; } },
     { id: "cv", weight: 1.4, kw: ["cv", "curriculum", "resume", "candidature", "postuler", "lettre de motivation", "lettre", "cover letter", "job application", "apply", "relecture", "relire", "corriger mon cv", "accompagnement", "coaching", "cv review", "review my cv", "proofread", "proofreading"],
@@ -88,7 +90,7 @@
         var base = L("Notre créateur de CV est gratuit : il vous guide étape par étape selon votre métier, propose 5 modèles professionnels et une lettre de motivation, et télécharge le tout en PDF. Vos données restent sur votre appareil.",
           "Our CV builder is free: it guides you step by step for your field, offers 5 professional templates and a cover letter, and downloads everything as a PDF. Your data stays on your device.");
         var ex = (D.extras || []).map(function (x) { return TT(x.title) + L(" : ", ": ") + C.price(x.price); }).join(" · ");
-        if (ex && /(^|[^a-z])(prix|tarif|tarifs|cout|coute|combien|price|cost|much|review|proofread|proofreading|relecture|relire|accompagnement|coaching|aide|help)([^a-z]|$)/.test(q || "")) base += " " + L("Besoin d’un regard professionnel ? ", "Want a professional eye? ") + ex + ".";
+        if (SHOP && ex && /(^|[^a-z])(prix|tarif|tarifs|cout|coute|combien|price|cost|much|review|proofread|proofreading|relecture|relire|accompagnement|coaching|aide|help)([^a-z]|$)/.test(q || "")) base += " " + L("Besoin d’un regard professionnel ? ", "Want a professional eye? ") + ex + ".";
         return [base, ["cv", "letter", "cvhelp"]];
       } },
     { id: "invoice", weight: 1.3, kw: ["facture", "factures", "facturer", "facturation", "invoice", "invoices", "communication structuree", "creer un devis", "faire un devis", "modele de devis", "quote template", "tva"],
@@ -110,10 +112,10 @@
       a: function () { return [L("En automatisme industriel, nous réalisons : programmation PLC (Siemens TIA Portal, Schneider, Beckhoff — Ladder, FBD, ST, SFC), IHM/SCADA, schémas électriques (EPLAN, AutoCAD Electrical), IoT et acquisition de données, robotique, régulation et instrumentation.\nTarif sur devis ; comptez 2 à 5 jours pour un programme PLC.",
         "In industrial automation we deliver: PLC programming (Siemens TIA Portal, Schneider, Beckhoff — Ladder, FBD, ST, SFC), HMI/SCADA, electrical schematics (EPLAN, AutoCAD Electrical), IoT and data acquisition, robotics, process control and instrumentation.\nPriced on quote; allow 2 to 5 days for a PLC program."), [svcLink("automatisme"), "quote", "projects"]]; } },
     { id: "web", kw: ["site", "sites", "site web", "site vitrine", "website", "web", "application", "app", "appli", "dashboard", "tableau de bord", "refonte", "seo", "referencement", "wordpress", "react", "e-commerce", "boutique en ligne", "landing"],
-      a: function () { return [L("Côté web : site vitrine professionnel dès 300 € (livré en une semaine environ), application web ou dashboard dès 800 €, maintenance et optimisation dès 150 €. Chaque projet commence par un devis clair.",
+      a: function () { return [!SHOP ? L("Côté web : site vitrine professionnel (livré en une semaine environ), application web ou dashboard, maintenance et optimisation. Décrivez votre projet : nous vous répondons sous 24 h.", "On the web side: a professional showcase website (delivered in about a week), a web app or dashboard, maintenance and optimisation. Describe your project: we reply within 24 hours.") : L("Côté web : site vitrine professionnel dès 300 € (livré en une semaine environ), application web ou dashboard dès 800 €, maintenance et optimisation dès 150 €. Chaque projet commence par un devis clair.",
         "On the web side: a professional showcase website from €300 (delivered in about a week), a web app or dashboard from €800, maintenance and optimisation from €150. Every project starts with a clear quote."), [svcLink("web"), "builder", "quote"]]; } },
     { id: "data", kw: ["data", "donnees", "machine learning", "apprentissage automatique", "ml", "ia", "intelligence artificielle", "ai", "python", "analyse", "analysis", "power bi", "prediction", "predictif", "base de donnees", "sql", "statistique", "visualisation"],
-      a: function () { return [L("En data et logiciel : analyse et visualisation (Pandas, R, Power BI, Plotly) dès 200 €, machine learning (modèles prédictifs, détection d’anomalies) et bases de données sur devis.",
+      a: function () { return [!SHOP ? L("En data et logiciel : analyse et visualisation (Pandas, R, Power BI, Plotly), machine learning (modèles prédictifs, détection d’anomalies) et bases de données.", "In data and software: analysis and visualisation (Pandas, R, Power BI, Plotly), machine learning (predictive models, anomaly detection) and databases.") : L("En data et logiciel : analyse et visualisation (Pandas, R, Power BI, Plotly) dès 200 €, machine learning (modèles prédictifs, détection d’anomalies) et bases de données sur devis.",
         "In data and software: analysis and visualisation (Pandas, R, Power BI, Plotly) from €200, machine learning (predictive models, anomaly detection) and databases on quote."), [svcLink("data"), "quote", "projects"]]; } },
     { id: "sante", kw: ["sante", "medical", "medicaux", "medicale", "dispositif", "dispositifs", "iso 13485", "13485", "mdr", "14971", "hopital", "clinique", "maison de repos", "biomedical", "e-health", "ehealth", "health", "medtech", "conformite"],
       a: function () { return [L("En technologies de la santé : maintenance préventive et corrective de dispositifs médicaux avec traçabilité (ISO 13485), audit et mise en conformité (MDR 2017/745, gestion des risques ISO 14971), e-health et dispositifs connectés. Sur devis.",
@@ -122,12 +124,12 @@
       a: function () { return [L("Nous intervenons dans 4 domaines : automatisme industriel, développement web & digital, data science & logiciel, et technologies de la santé. Lequel vous intéresse ?",
         "We work in 4 areas: industrial automation, web & digital development, data science & software, and health technology. Which one interests you?"), [svcLink("automatisme"), svcLink("web"), svcLink("data"), svcLink("sante")]]; } },
     { id: "prices", kw: ["prix", "tarif", "tarifs", "cout", "coute", "combien", "budget", "price", "pricing", "cost", "how much", "cher"],
-      a: function () { return [L("Nos tarifs de départ :\n", "Our starting prices:\n") + offersText() + L("\nAutomatisme, santé et machine learning : sur devis, après analyse du besoin.", "\nAutomation, health and machine learning: on quote, after analysing your needs."), ["prices", "builder", "quote"]]; } },
+      a: function () { if (!SHOP) return [L("Les tarifs ne sont pas affichés pour le moment. Décrivez votre projet dans le formulaire de contact : nous vous répondons sous 24 h.", "Prices aren’t shown for now. Describe your project in the contact form: we reply within 24 hours."), ["services", "builder", "quote"]]; return [L("Nos tarifs de départ :\n", "Our starting prices:\n") + offersText() + L("\nAutomatisme, santé et machine learning : sur devis, après analyse du besoin.", "\nAutomation, health and machine learning: on quote, after analysing your needs."), ["prices", "builder", "quote"]]; } },
     { id: "quote", kw: ["devis", "quote", "estimation", "estimate", "chiffrer", "commander un site", "lancer un projet", "start a project", "projet en tete"],
-      a: function () { return [L("Pour un devis : décrivez votre besoin dans le formulaire de contact (réponse sous 24 h), ou préparez votre demande en 1 minute avec le configurateur de projet.",
-        "For a quote: describe your needs in the contact form (reply within 24 hours), or prepare your request in a minute with the project builder."), ["quote", "builder", "wa"]]; } },
+      a: function () { return [L((SHOP ? "Pour un devis" : "Pour parler de votre projet") + " : décrivez votre besoin dans le formulaire de contact (réponse sous 24 h), ou préparez votre demande en 1 minute avec le configurateur de projet.",
+        (SHOP ? "For a quote" : "To discuss your project") + ": describe your needs in the contact form (reply within 24 hours), or prepare your request in a minute with the project builder."), ["quote", "builder", "wa"]]; } },
     { id: "courses", kw: ["formation", "formations", "cours", "apprendre", "training", "course", "courses", "learn", "tutoriel", "inscription", "inscrire", "certificat", "attestation", "enrol", "enroll"],
-      a: function () { return [L("Nos formations en ligne (accès à vie) :\n", "Our online courses (lifetime access):\n") + coursesText() + L("\nAjoutez-les au panier depuis la page Formations ; vous recevez le lien d’accès sous 24 h après paiement.", "\nAdd them to the cart from the Courses page; you receive the access link within 24 hours of payment."), ["courses", "cart"]]; } },
+      a: function () { if (!SHOP) return [L("Les formations en ligne sont en préparation : suivez les annonces pour être prévenu de leur ouverture.", "Online courses are being prepared: follow the announcements to be told when they open."), ["news", "quote"]]; return [L("Nos formations en ligne (accès à vie) :\n", "Our online courses (lifetime access):\n") + coursesText() + L("\nAjoutez-les au panier depuis la page Formations ; vous recevez le lien d’accès sous 24 h après paiement.", "\nAdd them to the cart from the Courses page; you receive the access link within 24 hours of payment."), ["courses", "cart"]]; } },
     { id: "permis", kw: ["permis", "code de la route", "theorie", "auto-ecole", "auto ecole", "conduire", "conduite", "driving", "driver", "licence", "license", "examen", "exam", "2027", "permis reussi", "perception des risques", "hazard"],
       a: function () { return [L("Le Permis Réussi est notre plateforme pour réussir la théorie du permis B en Belgique : cours illustrés, panneaux, exercices corrigés, examens blancs et perception des risques. Lancement prévu en 2027 — inscrivez-vous pour être prévenu. En attendant, des cours de théorie individuels sont possibles sur demande.",
         "Le Permis Réussi is our platform for passing the Belgian category B theory test: illustrated lessons, road signs, corrected exercises, mock exams and hazard perception. Launch planned for 2027 — sign up to be notified. In the meantime, one-to-one theory lessons are available on request."), ["permis", "waitlist", "contact"]]; } },
@@ -187,7 +189,7 @@
       return { text: TT(course.title) + " — " + C.price(course.price) + (course.hours ? ", " + course.hours + " h" : "") + ". " + TT(course.text),
         actions: [{ label: function () { return L("Voir la formation", "See the course"); }, href: "formations.html#" + course.id }, { label: function () { return L("Ajouter au panier", "Add to cart"); }, act: "add:" + course.id }] };
     }
-    if (best && bestScore >= 0.5) { var r = best.a(q); return { text: r[0], actions: r[1] }; }
+    if (best && bestScore >= 0.5) { var r = best.a(q); return { text: nq(r[0]), actions: r[1] }; }
     var found = C.search(text, 4);
     if (found.length) {
       return { text: L("Voici ce que j’ai trouvé sur le site :", "Here is what I found on the site:"),
@@ -253,6 +255,7 @@
   /* ---------- Affichage ---------- */
   function resolve(a) { return typeof a === "string" ? A[a] : a; }
   function actionHtml(list) {
+    list = (list || []).filter(function (k, i, all) { return SHOP || (["courses", "cart", "cvhelp"].indexOf(k) < 0 && !(k === "prices" && all.indexOf("services") > -1)); });
     list = (list || []).map(resolve).filter(Boolean);
     if (!list.length) return "";
     return '<div class="msg-actions">' + list.map(function (a) {
