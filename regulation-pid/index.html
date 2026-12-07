@@ -475,6 +475,54 @@ table.jobs.tf-table td:first-child{min-width:0}
   .card,.formula,.fig{break-inside:avoid}
 }
 
+/* ---------- schémas P&ID ---------- */
+svg.pi{display:block;width:100%;height:auto;font-family:var(--f-ui)}
+svg.pi .pi-p{fill:none;stroke:var(--ink);stroke-width:3.2}
+svg.pi .pi-s{fill:none;stroke:var(--ink-2);stroke-width:1.6}
+svg.pi .pi-thick{stroke:var(--ink);stroke-width:2.4}
+svg.pi .pi-dash{stroke-dasharray:7 5}
+svg.pi .pi-k,svg.pi .pi-v{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+svg.pi .pi-ves{fill:var(--surface-2);stroke:var(--ink);stroke-width:2}
+svg.pi text{font-family:var(--f-ui)}
+svg.pi .pi-l{font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+svg.pi .pi-n{font-size:12.5px;fill:var(--ink);text-anchor:middle}
+svg.pi .pi-t{font-size:14px;font-weight:600;fill:var(--ink)}
+svg.pi .pi-m{font-size:13px;fill:var(--ink-2)}
+svg.pi .pi-c{text-anchor:middle;font-weight:600;fill:var(--ink)}
+svg.pi .pi-dot{fill:var(--ink-2)}
+svg.pi .pi-ar{fill:var(--ink)}
+.pi-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:8px 0 14px}
+.pi-legend figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pi-legend svg.pi{height:58px;width:auto;max-width:100%;margin:0 auto}
+.pi-legend figcaption{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.pi-wid{margin:8px 0 6px}
+.pi-wid>.seg{margin-bottom:8px}
+.pi-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pi-opts .seg{flex:1 1 280px}
+.pi-opts .seg[hidden]{display:none}
+.pi-fig{margin:0 0 8px}
+.pi-items{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.pi-items li{margin:3px 0}
+table.jobs.pi-letters{margin:0 0 12px}
+table.jobs.pi-letters td:first-child{width:4.5em;min-width:0;font-family:var(--f-num);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.pi-dec{padding:14px}
+.pi-dec .fld{max-width:320px}
+.pi-name{font-size:17px;margin:4px 0 8px}
+#pidv{padding:4px 0}
+#pidv .pi-items{font-size:14.5px}
+.pi-fig>div{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pi-swipe{display:none}
+@media (max-width:560px){
+  .pi-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pi-opts .seg button{white-space:normal}
+  .pi-fig svg.pi{min-width:470px}
+  svg.pi .pi-l{font-size:16px} svg.pi .pi-n{font-size:14px} svg.pi .pi-t{font-size:15.5px} svg.pi .pi-m{font-size:14.5px}
+  .pi-swipe{display:block;margin:4px 0 0}
+}
+
 </style>
 </head>
 <body data-page="index">
@@ -588,6 +636,7 @@ table.jobs.tf-table td:first-child{min-width:0}
     <li><a href="partie-2.html#bode">Laplace, Bode et stabilité</a></li>
     <li><a href="partie-2.html#montages">Cascade, anticipation, partage d’étendue</a></li>
     <li><a href="partie-2.html#instrumentation">Capteurs et vannes</a></li>
+    <li><a href="partie-2.html#schemas">Lire un schéma P&amp;ID</a></li>
     <li><a href="partie-2.html#medical">Les appareils médicaux</a></li>
     <li><a href="partie-2.html#exercices2">Exercices corrigés</a></li>
     <li><a href="partie-2.html#quiz2">Quiz</a></li>
@@ -1115,7 +1164,7 @@ u := LIMIT(0.0, P + I + D, 100.0);</code></pre>
     </div>
   </form>
   <div class="part-card">
-    <a class="card" href="partie-2.html"><b>Partie 2&nbsp;: aller plus loin</b><span>Sens d’action, identification sur courbe, formes du PID, Bode et marges, cascade, capteurs et vannes, appareils médicaux.</span></a>
+    <a class="card" href="partie-2.html"><b>Partie 2&nbsp;: aller plus loin</b><span>Sens d’action, identification sur courbe, formes du PID, Bode et marges, cascade, capteurs et vannes, schémas P&amp;ID, appareils médicaux.</span></a>
     <a class="card" href="composeur.html"><b>Composeur de boucles</b><span>Assemble et simule tes propres boucles&nbsp;: procédé, régulateur, actionneur, capteur, cascade, anticipation, partage d’étendue.</span></a>
   </div>
 </section>
@@ -1643,8 +1692,8 @@ syncControls(); simulate(); figTau(); figBP();
       ['exercices', '12. Exercices corrigés'], ['quiz', '13. Quiz']] },
     { title: 'Partie 2 : aller plus loin', page: 'partie-2', href: 'partie-2.html', items: [
       ['sens', '14. Le sens d’action'], ['identification', '15. Identifier un procédé'], ['formes', '16. Les formes du PID'], ['bode', '17. Laplace, Bode et stabilité'],
-      ['montages', '18. Cascade, anticipation, partage d’étendue'], ['instrumentation', '19. Capteurs et vannes'], ['medical', '20. Les appareils médicaux'],
-      ['exercices2', '21. Exercices corrigés'], ['quiz2', '22. Quiz']] },
+      ['montages', '18. Cascade, anticipation, partage d’étendue'], ['instrumentation', '19. Capteurs et vannes'], ['schemas', '20. Lire un schéma P&ID'],
+      ['medical', '21. Les appareils médicaux'], ['exercices2', '22. Exercices corrigés'], ['quiz2', '23. Quiz']] },
     { title: 'Outil', page: 'composeur', href: 'composeur.html', items: [['', 'Composeur de boucles']] }
   ];
   const link = (sec, id) => (sec.page === PAGE ? (id ? '#' + id : '#top') : sec.href + (id ? '#' + id : ''));

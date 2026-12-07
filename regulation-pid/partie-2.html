@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Régulation PID, partie 2</title>
-<meta name="description" content="Partie 2 du cours de régulation PID : sens d’action, identification (Broïda, tangente), formes du PID, Laplace et Bode, cascade, anticipation, partage d’étendue, capteurs et vannes, appareils médicaux, exercices et quiz.">
+<meta name="description" content="Partie 2 du cours de régulation PID : sens d’action, identification (Broïda, tangente), formes du PID, Laplace et Bode, cascade, anticipation, partage d’étendue, capteurs et vannes, schémas P&amp;ID, appareils médicaux, exercices et quiz.">
 <meta name="theme-color" content="#13212C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313212C'/%3E%3Cpath d='M9 12H28' stroke='%23fff' stroke-opacity='.45' stroke-width='1.6' stroke-dasharray='3 2'/%3E%3Cpath d='M4 25H9C12 25 13 8 17.5 9C21 9.8 21 13 24 12.4L28 12' fill='none' stroke='%235AA9EC' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -475,6 +475,54 @@ table.jobs.tf-table td:first-child{min-width:0}
   .card,.formula,.fig{break-inside:avoid}
 }
 
+/* ---------- schémas P&ID ---------- */
+svg.pi{display:block;width:100%;height:auto;font-family:var(--f-ui)}
+svg.pi .pi-p{fill:none;stroke:var(--ink);stroke-width:3.2}
+svg.pi .pi-s{fill:none;stroke:var(--ink-2);stroke-width:1.6}
+svg.pi .pi-thick{stroke:var(--ink);stroke-width:2.4}
+svg.pi .pi-dash{stroke-dasharray:7 5}
+svg.pi .pi-k,svg.pi .pi-v{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+svg.pi .pi-ves{fill:var(--surface-2);stroke:var(--ink);stroke-width:2}
+svg.pi text{font-family:var(--f-ui)}
+svg.pi .pi-l{font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+svg.pi .pi-n{font-size:12.5px;fill:var(--ink);text-anchor:middle}
+svg.pi .pi-t{font-size:14px;font-weight:600;fill:var(--ink)}
+svg.pi .pi-m{font-size:13px;fill:var(--ink-2)}
+svg.pi .pi-c{text-anchor:middle;font-weight:600;fill:var(--ink)}
+svg.pi .pi-dot{fill:var(--ink-2)}
+svg.pi .pi-ar{fill:var(--ink)}
+.pi-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:8px 0 14px}
+.pi-legend figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pi-legend svg.pi{height:58px;width:auto;max-width:100%;margin:0 auto}
+.pi-legend figcaption{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.pi-wid{margin:8px 0 6px}
+.pi-wid>.seg{margin-bottom:8px}
+.pi-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pi-opts .seg{flex:1 1 280px}
+.pi-opts .seg[hidden]{display:none}
+.pi-fig{margin:0 0 8px}
+.pi-items{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.pi-items li{margin:3px 0}
+table.jobs.pi-letters{margin:0 0 12px}
+table.jobs.pi-letters td:first-child{width:4.5em;min-width:0;font-family:var(--f-num);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.pi-dec{padding:14px}
+.pi-dec .fld{max-width:320px}
+.pi-name{font-size:17px;margin:4px 0 8px}
+#pidv{padding:4px 0}
+#pidv .pi-items{font-size:14.5px}
+.pi-fig>div{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pi-swipe{display:none}
+@media (max-width:560px){
+  .pi-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pi-opts .seg button{white-space:normal}
+  .pi-fig svg.pi{min-width:470px}
+  svg.pi .pi-l{font-size:16px} svg.pi .pi-n{font-size:14px} svg.pi .pi-t{font-size:15.5px} svg.pi .pi-m{font-size:14.5px}
+  .pi-swipe{display:block;margin:4px 0 0}
+}
+
 </style>
 </head>
 <body data-page="partie-2">
@@ -495,7 +543,7 @@ table.jobs.tf-table td:first-child{min-width:0}
 <main id="top">
 <section class="hero wrap">
   <h1>Aller plus loin</h1>
-  <p>Tu connais le P, le I et le D. Cette partie donne les outils du technicien et de l’ingénieur&nbsp;: choisir le sens d’action, identifier un procédé sur sa courbe, passer d’une forme de PID à l’autre, lire un diagramme de Bode, monter une cascade ou une anticipation, choisir capteurs et vannes, et comprendre les règles des appareils médicaux. Chaque notion se teste dans le <a href="composeur.html">composeur de boucles</a>.</p>
+  <p>Tu connais le P, le I et le D. Cette partie donne les outils du technicien et de l’ingénieur&nbsp;: choisir le sens d’action, identifier un procédé sur sa courbe, passer d’une forme de PID à l’autre, lire un diagramme de Bode, monter une cascade ou une anticipation, choisir capteurs et vannes, lire un schéma P&amp;ID et comprendre les règles des appareils médicaux. Chaque notion se teste dans le <a href="composeur.html">composeur de boucles</a>.</p>
   <ol class="toc toc2">
     <li><a href="#sens">Le sens d’action</a></li>
     <li><a href="#identification">Identifier un procédé</a></li>
@@ -503,6 +551,7 @@ table.jobs.tf-table td:first-child{min-width:0}
     <li><a href="#bode">Laplace, Bode et stabilité</a></li>
     <li><a href="#montages">Cascade, anticipation, partage d’étendue</a></li>
     <li><a href="#instrumentation">Capteurs et vannes</a></li>
+    <li><a href="#schemas">Lire un schéma P&amp;ID</a></li>
     <li><a href="#medical">Les appareils médicaux</a></li>
     <li><a href="#exercices2">Exercices corrigés</a></li>
     <li><a href="#quiz2">Quiz</a></li>
@@ -712,8 +761,97 @@ table.jobs.tf-table td:first-child{min-width:0}
   </div>
 </section>
 
+<section class="ch wrap" id="schemas">
+  <h2>20. Lire un schéma P&amp;ID</h2>
+  <p class="lead">Sur les plans d’une usine, une boucle de régulation ne se dessine pas en blocs mais sur le schéma de tuyauterie et d’instrumentation, le P&amp;ID (Piping and Instrumentation Diagram). Chaque instrument y porte un repère, comme TIC 101, qui dit ce qu’il mesure et ce qu’il fait.</p>
+  <div class="cols">
+    <div>
+      <h3>Un repère&nbsp;: des lettres et un numéro</h3>
+      <p>Les lettres suivent la norme ISA-5.1, utilisée dans le monde entier. La <b>première lettre</b> donne la grandeur mesurée. Les <b>lettres suivantes</b> disent ce que fait l’appareil. Le <b>numéro</b> est celui de la boucle&nbsp;: tous les instruments d’une boucle portent le même numéro.</p>
+      <div class="formula">TIC 101 = T + I + C, boucle 101<small>T&nbsp;: température&nbsp;; I&nbsp;: indicateur&nbsp;; C&nbsp;: régulateur. En français, on lit les fonctions à l’envers&nbsp;: régulateur indicateur de température. Un préfixe peut donner la zone de l’usine (12-TIC-101), et une lettre finale distingue deux appareils de la même boucle (TV 101A et TV 101B).</small></div>
+      <p class="note"><b>Le piège.</b> La première lettre est celle de la boucle, pas celle de l’appareil. Dans une boucle de température, la vanne s’appelle TV 101, même si elle règle un débit de gaz. Dans une cascade, la vanne est commandée par la boucle de débit&nbsp;: elle s’appelle FV.</p>
+      <p class="hint">Une lettre placée juste après la première précise la grandeur&nbsp;: D pour une différence (PDT&nbsp;: transmetteur de pression différentielle), F pour un rapport, Q pour un total (FQI&nbsp;: indicateur totalisateur de débit, un compteur), S pour la sécurité (PSV&nbsp;: soupape de sûreté).</p>
+    </div>
+    <div>
+      <table class="jobs tf-table pi-letters">
+        <thead><tr><th>Première lettre</th><th>Grandeur mesurée</th></tr></thead>
+        <tbody>
+          <tr><td>T</td><td>température</td></tr>
+          <tr><td>P</td><td>pression</td></tr>
+          <tr><td>F</td><td>débit</td></tr>
+          <tr><td>L</td><td>niveau</td></tr>
+          <tr><td>A</td><td>analyse&nbsp;: pH, oxygène, conductivité…</td></tr>
+          <tr><td>S</td><td>vitesse ou fréquence</td></tr>
+          <tr><td>W</td><td>poids ou force</td></tr>
+          <tr><td>Z</td><td>position</td></tr>
+          <tr><td>E, I, J</td><td>tension, courant, puissance électriques</td></tr>
+          <tr><td>H</td><td>commande manuelle</td></tr>
+        </tbody>
+      </table>
+      <table class="jobs tf-table pi-letters">
+        <thead><tr><th>Lettres suivantes</th><th>Fonction</th></tr></thead>
+        <tbody>
+          <tr><td>E</td><td>élément sensible&nbsp;: la sonde elle-même</td></tr>
+          <tr><td>T</td><td>transmetteur&nbsp;: envoie la mesure, souvent en 4-20&nbsp;mA</td></tr>
+          <tr><td>I</td><td>indicateur&nbsp;: affiche la valeur</td></tr>
+          <tr><td>R</td><td>enregistreur</td></tr>
+          <tr><td>C</td><td>régulateur</td></tr>
+          <tr><td>V</td><td>vanne</td></tr>
+          <tr><td>Y</td><td>relais, calcul ou convertisseur, par exemple du courant vers l’air comprimé</td></tr>
+          <tr><td>A</td><td>alarme</td></tr>
+          <tr><td>S</td><td>contact&nbsp;: un seuil tout ou rien</td></tr>
+          <tr><td>H, L</td><td>après A ou S&nbsp;: seuil haut ou bas&nbsp;; HH et LL&nbsp;: très haut, très bas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Les symboles</h3>
+  <div class="pi-legend" id="pi-legend">
+    <figure><div data-sym="terrain"></div><figcaption>Cercle seul&nbsp;: appareil sur le terrain, monté sur l’installation.</figcaption></figure>
+    <figure><div data-sym="salle"></div><figcaption>Cercle barré&nbsp;: en salle de contrôle, à portée de l’opérateur.</figcaption></figure>
+    <figure><div data-sym="local"></div><figcaption>Deux traits&nbsp;: sur un tableau local, près de la machine.</figcaption></figure>
+    <figure><div data-sym="cache"></div><figcaption>Trait pointillé&nbsp;: caché, derrière un tableau.</figcaption></figure>
+    <figure><div data-sym="numerique"></div><figcaption>Cercle dans un carré&nbsp;: fonction d’un système numérique de contrôle-commande, affichée sur un écran partagé.</figcaption></figure>
+    <figure><div data-sym="automate"></div><figcaption>Losange dans un carré&nbsp;: fonction réalisée par un automate.</figcaption></figure>
+    <figure><div data-sym="calcul"></div><figcaption>Hexagone&nbsp;: calcul fait par un ordinateur.</figcaption></figure>
+    <figure><div data-sym="vanne"></div><figcaption>Vanne de régulation&nbsp;: deux triangles et, au-dessus, la membrane de son actionneur.</figcaption></figure>
+    <figure><div data-sym="process"></div><figcaption>Trait épais&nbsp;: tuyauterie du procédé, avec le sens du fluide.</figcaption></figure>
+    <figure><div data-sym="conn"></div><figcaption>Trait fin&nbsp;: raccordement d’un instrument au procédé.</figcaption></figure>
+    <figure><div data-sym="elec"></div><figcaption>Pointillés&nbsp;: signal électrique, en général 4-20&nbsp;mA.</figcaption></figure>
+    <figure><div data-sym="pneu"></div><figcaption>Doubles barres&nbsp;: signal pneumatique, de l’air comprimé entre 0,2 et 1&nbsp;bar.</figcaption></figure>
+    <figure><div data-sym="num"></div><figcaption>Petits cercles&nbsp;: liaison numérique ou logicielle.</figcaption></figure>
+  </div>
+  <p>À côté d’une vanne, <b>FC</b> (fail closed) veut dire qu’elle se ferme si l’air ou le signal manque&nbsp;: c’est la vanne normalement fermée (NF) du chapitre 14. <b>FO</b> (fail open)&nbsp;: elle s’ouvre, c’est la vanne normalement ouverte (NO).</p>
+
+  <h3>Les boucles du cours, en P&amp;ID</h3>
+  <div class="pi-wid">
+    <div class="seg" role="group" aria-label="Boucle" id="pi-kind">
+      <button type="button" data-k="simple" aria-pressed="true">Simple</button><button type="button" data-k="cascade" aria-pressed="false">Cascade</button><button type="button" data-k="anticipation" aria-pressed="false">Anticipation</button><button type="button" data-k="partage" aria-pressed="false">Partage</button>
+    </div>
+    <div class="pi-opts">
+      <div class="seg sm" role="group" aria-label="Actionneur" id="pi-act"><button type="button" data-k="FC" aria-pressed="true">Vanne FC</button><button type="button" data-k="FO" aria-pressed="false">Vanne FO</button><button type="button" data-k="relais" aria-pressed="false">Relais statique</button></div>
+      <div class="seg sm" role="group" aria-label="Emplacement du régulateur" id="pi-loc"><button type="button" data-k="salle" aria-pressed="true">Salle de contrôle</button><button type="button" data-k="numerique" aria-pressed="false">Système numérique</button><button type="button" data-k="automate" aria-pressed="false">Automate</button></div>
+    </div>
+    <figure class="fig pi-fig"><div id="pi-fig"></div><p class="hint pi-swipe">Fais glisser le schéma pour le voir en entier.</p><figcaption id="pi-note"></figcaption></figure>
+    <ul class="pi-items" id="pi-items"></ul>
+    <div class="try"><a class="btn sm" id="pi-open" href="composeur.html#p=four">Ouvrir cette boucle dans le composeur</a></div>
+  </div>
+  <p class="hint">Dans le composeur, l’onglet «&nbsp;P&amp;ID&nbsp;» dessine aussi le schéma de la boucle que tu as composée.</p>
+
+  <h3>Décoder un repère</h3>
+  <div class="card pi-dec">
+    <label class="fld"><span>Repère à décoder</span><span class="inp"><input id="pi-tag" value="TIC 101" autocomplete="off" autocapitalize="characters" spellcheck="false"></span></label>
+    <div class="chips" id="pi-chips"><button type="button" class="chip">TIC 101</button><button type="button" class="chip">FT 102</button><button type="button" class="chip">LSHH 201</button><button type="button" class="chip">PDT 105</button><button type="button" class="chip">TV 101</button><button type="button" class="chip">PSV 301</button><button type="button" class="chip">FQI 410</button><button type="button" class="chip">TAH 101</button></div>
+    <div id="pi-dec" aria-live="polite"></div>
+  </div>
+
+  <h3>Alarmes et sécurités</h3>
+  <p>Une <b>alarme</b> prévient l’opérateur&nbsp;: TAH 101 se déclenche quand la température dépasse un seuil haut. Une <b>sécurité</b> agit seule, sans passer par le régulateur&nbsp;: un contact TSHH coupe le chauffage si la température devient très haute, même si le régulateur est en panne ou mal réglé, et une soupape PSV s’ouvre si la pression monte trop. C’est le principe des appareils médicaux (chapitre 21)&nbsp;: la boucle règle, une sécurité indépendante protège.</p>
+</section>
+
 <section class="ch wrap" id="medical">
-  <h2>20. La régulation des appareils médicaux</h2>
+  <h2>21. La régulation des appareils médicaux</h2>
   <p class="lead">Dans un appareil médical, la boucle agit sur un patient. Les normes imposent de la concevoir, de la tester et de la documenter avec un soin particulier.</p>
   <div class="cols">
     <div>
@@ -736,7 +874,7 @@ table.jobs.tf-table td:first-child{min-width:0}
 </section>
 
 <section class="ch wrap" id="exercices2">
-  <h2>21. Exercices corrigés</h2>
+  <h2>22. Exercices corrigés</h2>
   <p class="lead">Plusieurs exercices se font sur une courbe, comme sur le terrain&nbsp;: lis les valeurs sur le graphique, calcule, puis vérifie.</p>
   <div class="exos">
   <article class="card exo" data-mcq>
@@ -839,11 +977,37 @@ table.jobs.tf-table td:first-child{min-width:0}
     <p class="fb" aria-live="polite"></p>
     <details class="sol"><summary>Voir la correction</summary><ol><li>τ ÷ L = 120 ÷ 40 = <b>3</b>&nbsp;: entre 2 et 5, le repère conseille un PID.</li><li>Kp = (3 + 0,4) ÷ (1,2 × 0,5) = 3,4 ÷ 0,6 ≈ <b>5,7</b>.</li><li>Ti = 120 + 0,4 × 40 = <b>136&nbsp;s</b>.</li><li>Td = 120 × 40 ÷ (2,5 × 120 + 40) = 4 800 ÷ 340 ≈ <b>14,1&nbsp;s</b>.</li><li>Sur un régulateur en forme série, le tableau donne Kp = 0,85 × 120 ÷ (0,5 × 40) = 5,1, Ti = 120&nbsp;s, Td = 0,4 × 40 = 16&nbsp;s. Converti en forme standard (exercice 5), c’est presque le même PID&nbsp;: Kp ≈ 5,8, Ti = 136&nbsp;s, Td ≈ 14,1&nbsp;s.</li></ol><a class="btn sm" href="composeur.html#p=identification">Essayer les réglages de Broïda dans le composeur</a></details>
   </article>
+
+  <article class="card exo" data-mcq>
+    <h3>Exercice 12. Lire un repère</h3>
+    <p>Sur un schéma P&amp;ID, tu lis FV 205 à côté d’une vanne. Qu’en déduis-tu&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="x12" value="a"> <span>La vanne mesure un débit.</span></label>
+      <label><input type="radio" name="x12" value="b" data-correct> <span>C’est la vanne de la boucle de débit 205&nbsp;: un régulateur FIC 205 la commande.</span></label>
+      <label><input type="radio" name="x12" value="c"> <span>C’est une vanne de sécurité qui s’ouvre en cas de surpression.</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p><b>La vanne de la boucle de débit 205.</b> F donne la grandeur de la boucle, V la fonction, 205 le numéro. Une vanne ne mesure rien&nbsp;: elle porte la première lettre de la boucle qui la commande, avec son transmetteur FT 205 et son régulateur FIC 205. Une soupape de sûreté s’écrirait PSV.</p><a class="btn sm" href="#schemas">Relire le chapitre 20</a></details>
+  </article>
+
+  <article class="card exo" data-mcq>
+    <h3>Exercice 13. Une vanne FC sans air</h3>
+    <p>La vanne de vapeur TV 310, marquée FC, chauffe un réacteur. L’air comprimé de l’usine est coupé. Que se passe-t-il&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="x13" value="a"> <span>La vanne s’ouvre en grand et le réacteur surchauffe.</span></label>
+      <label><input type="radio" name="x13" value="b" data-correct> <span>La vanne se ferme&nbsp;: la vapeur est coupée et le réacteur refroidit.</span></label>
+      <label><input type="radio" name="x13" value="c"> <span>La vanne reste dans sa dernière position.</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p><b>Elle se ferme.</b> FC (fail closed)&nbsp;: sans air, le ressort de l’actionneur ferme la vanne. Pour un chauffage, c’est la position sûre. On choisit une vanne FO quand c’est l’ouverture qui protège, par exemple pour une eau de refroidissement.</p><a class="btn sm" href="composeur.html#p=vanne-no">Voir une vanne NO dans le composeur</a></details>
+  </article>
   </div>
 </section>
 
 <section class="ch wrap" id="quiz2">
-  <h2>22. Quiz</h2>
+  <h2>23. Quiz</h2>
   <p class="lead">Huit questions sur la partie 2. Réponds à tout, puis corrige.</p>
   <form class="quiz" id="quiz2-form">
     <fieldset class="card q"><legend>1. Refroidissement avec une vanne d’eau glacée normalement fermée&nbsp;: quel sens d’action&nbsp;?</legend>
@@ -870,6 +1034,12 @@ table.jobs.tf-table td:first-child{min-width:0}
     <fieldset class="card q"><legend>8. La norme IEC 60601-1-10 concerne…</legend>
       <div class="opts"><label><input type="radio" name="r8" value="a"> les automates industriels</label><label><input type="radio" name="r8" value="b" data-correct> les régulateurs en boucle fermée qui agissent sur une grandeur du patient</label><label><input type="radio" name="r8" value="c"> les capteurs de température</label></div>
       <p class="why" hidden>Elle encadre le développement des régulateurs en boucle fermée physiologique (PCLC) des appareils médicaux.</p></fieldset>
+    <fieldset class="card q"><legend>9. Que signifie le repère TIC 101&nbsp;?</legend>
+      <div class="opts"><label><input type="radio" name="r9" value="a"> transmetteur indicateur de température</label><label><input type="radio" name="r9" value="b" data-correct> régulateur indicateur de température, boucle 101</label><label><input type="radio" name="r9" value="c"> capteur de température, d’intensité et de courant</label></div>
+      <p class="why" hidden>T donne la grandeur, I l’affichage, C la fonction de régulateur&nbsp;; 101 est le numéro de la boucle.</p></fieldset>
+    <fieldset class="card q"><legend>10. Dans une boucle de température, la vanne s’appelle…</legend>
+      <div class="opts"><label><input type="radio" name="r10" value="a"> FV, puisqu’elle règle un débit</label><label><input type="radio" name="r10" value="b" data-correct> TV, comme toute la boucle de température</label><label><input type="radio" name="r10" value="c"> VT, la fonction d’abord</label></div>
+      <p class="why" hidden>La première lettre est celle de la boucle. Elle ne devient FV que si une boucle de débit la commande, par exemple dans une cascade.</p></fieldset>
     <div class="quiz-end">
       <button type="submit" class="btn primary">Corriger le quiz</button>
       <button type="button" class="btn" data-quiz-reset hidden>Recommencer</button>
@@ -890,6 +1060,7 @@ table.jobs.tf-table td:first-child{min-width:0}
       <li>IEC 60601-1-10, <a href="https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60601-1-10%7Bed1.2%7Db.pdf">aperçu officiel (domaine d’application)</a>&nbsp;; IEC 60601-2-19, <a href="https://knowledge.bsigroup.com/products/medical-electrical-equipment-particular-requirements-for-the-basic-safety-and-essential-performance-of-infant-incubators">fiche de la norme sur les couveuses</a>.</li>
       <li>Méthode de Broïda (28&nbsp;% et 40&nbsp;%)&nbsp;: <a href="https://perso.crans.org/dandrimont/rapports/Montage-25-CorrectionSystemeBoucle.pdf">document de cours sur la correction des systèmes bouclés</a>.</li>
       <li>Réglages de Broïda et choix du régulateur selon τ ÷ L&nbsp;: M. Bouakkaz, <a href="https://dspace.univ-annaba.dz//bitstreams/40be7e95-97c6-45fd-94ad-4be665faac73/download">support de cours «&nbsp;Régulation industrielle&nbsp;»</a>, université Badji Mokhtar d’Annaba, tableaux 3.5 et 3.6&nbsp;; I. Roudil, <a href="https://slidetodoc.com/http-stielec-acaixmarseille-fr-identification-par-modle-de/">«&nbsp;Identification par modèle de Broïda&nbsp;»</a>, séminaire BTS, académie d’Aix-Marseille, 2006.</li>
+      <li>Repères et symboles P&amp;ID&nbsp;: ANSI/ISA-5.1-2024, <a href="https://www.automation.com/en-us/articles/november-2024/document-projects-updated-isa51-standard">présentation de la révision 2024</a>&nbsp;; T. R. Kuphaldt, <i>Lessons In Industrial Instrumentation</i>, <a href="https://control.com/textbook/instrumentation-documents/instrument-identification-tags/">chapitre sur les repères d’instruments</a>.</li>
       <li>S. Skogestad, «&nbsp;Simple analytic rules for model reduction and PID controller tuning&nbsp;», <i>Journal of Process Control</i>, 2003 (méthode SIMC).</li>
       <li>J. G. Ziegler et N. B. Nichols, «&nbsp;Optimum settings for automatic controllers&nbsp;», 1942&nbsp;; K. J. Åström et T. Hägglund, <i>PID Controllers: Theory, Design, and Tuning</i>, 1995.</li>
     </ul>
@@ -1637,6 +1808,217 @@ const Kit = (() => {
   return { $, $$, RM, fmt, fmtP, fmtA, num, nb, esc, par, axis, chart, bodePlot, bodeText, reglab, exercises, quiz };
 })();
 
+/* ---- pidsym.js ---- */
+/* Schémas P&ID (lettres ISA-5.1) : décodage des repères et dessin des quatre boucles du cours.
+   Utilisé par la partie 2 (chapitre 20) et par le composeur (onglet P&ID). */
+const Pid = (() => {
+  /* ---------- lettres ---------- */
+  const VAR = { A: 'analyse (pH, oxygène, conductivité…)', B: 'brûleur, combustion', C: 'grandeur au choix de l’utilisateur', D: 'grandeur au choix de l’utilisateur',
+    E: 'tension électrique', F: 'débit', G: 'grandeur au choix de l’utilisateur', H: 'commande manuelle', I: 'courant électrique', J: 'puissance', K: 'temps, programme horaire',
+    L: 'niveau', M: 'grandeur au choix (souvent l’humidité)', N: 'grandeur au choix de l’utilisateur', O: 'grandeur au choix de l’utilisateur', P: 'pression', Q: 'quantité',
+    R: 'rayonnement', S: 'vitesse, fréquence', T: 'température', U: 'plusieurs grandeurs', V: 'vibration', W: 'poids, force', X: 'grandeur non classée',
+    Y: 'événement, état, présence', Z: 'position, dimension' };
+  const SHORT = { A: 'analyse', B: 'combustion', E: 'tension', F: 'débit', H: 'commande manuelle', I: 'courant', J: 'puissance', K: 'temps', L: 'niveau', M: 'humidité',
+    P: 'pression', Q: 'quantité', R: 'rayonnement', S: 'vitesse', T: 'température', U: 'plusieurs grandeurs', V: 'vibration', W: 'poids', X: 'grandeur non classée',
+    Y: 'événement', Z: 'position' };
+  const MOD = { D: 'différence', F: 'rapport', Q: 'totalisation', S: 'sécurité', K: 'vitesse de variation', J: 'balayage' };
+  const FN = { A: ['alarme', 'alarme'], C: ['régulateur', 'régulateur'], E: ['élément sensible (la sonde elle-même)', 'élément sensible'], G: ['voyant, indicateur local', 'voyant'],
+    I: ['indicateur (affiche la valeur)', 'indicateur'], K: ['poste de commande', 'poste de commande'], L: ['voyant lumineux', 'voyant lumineux'], O: ['orifice, restriction', 'orifice'],
+    P: ['point de mesure (prise d’essai)', 'prise d’essai'], Q: ['totalisateur', 'totalisateur'], R: ['enregistreur', 'enregistreur'], S: ['contact (seuil tout ou rien)', 'contact'],
+    T: ['transmetteur (envoie la mesure)', 'transmetteur'], U: ['multifonction', 'appareil multifonction'], V: ['vanne, registre', 'vanne'], W: ['doigt de gant, puits', 'doigt de gant'],
+    X: ['fonction non classée', 'appareil'], Y: ['relais, calcul ou convertisseur', 'relais ou convertisseur'], Z: ['actionneur', 'actionneur'] };
+  const LEVEL = { H: 'haut', L: 'bas', M: 'milieu' };
+  const de = w => (/^[aeéèêiîoôuyh]/i.test(w) ? 'd’' : 'de ') + w;
+
+  function decode(raw) {
+    const s = String(raw || '').toUpperCase().replace(/\s+/g, '');
+    const m = s.match(/^(?:(\d+)-?)?([A-Z]{1,6})-?(\d+)?([A-Z])?$/);
+    if (!m || !VAR[m[2][0]]) return null;
+    const [, area, L, num, suf] = m, rows = [], fns = [];
+    rows.push([L[0], 'grandeur mesurée', VAR[L[0]]]);
+    let i = 1, mod = null;
+    if (L.length >= 3 || (L.length === 2 && 'D'.includes(L[1]))) {
+      const c = L[1];
+      if (c === 'D' || c === 'F' || c === 'K' || c === 'J' || (c === 'Q' && L.length >= 3) || (c === 'S' && /^[VE]/.test(L.slice(2)))) { mod = c; rows.push([c, 'précision sur la grandeur', MOD[c]]); i = 2; }
+    }
+    let lvl = '', prev = '';
+    for (; i < L.length; i++) {
+      const c = L[i];
+      if ((c === 'H' || c === 'L' || c === 'M') && (prev === 'A' || prev === 'S' || prev === 'H' || prev === 'L')) {
+        lvl += (lvl ? ' ' : '') + LEVEL[c]; rows.push([c, 'seuil', LEVEL[c] + (prev === c ? ' (deuxième seuil, plus extrême)' : '')]); prev = c; continue;
+      }
+      if (!FN[c]) { rows.push([c, 'lettre', 'non reconnue']); prev = c; continue; }
+      fns.push(c); rows.push([c, 'fonction', FN[c][0]]); prev = c;
+    }
+    const v = SHORT[L[0]] || 'grandeur au choix';
+    let name;
+    if (L[0] === 'P' && mod === 'S' && fns[fns.length - 1] === 'V') name = 'soupape de sûreté (pression)';
+    else if (mod === 'S' && fns[fns.length - 1] === 'E') name = 'disque de rupture (sécurité)';
+    else if (!fns.length) name = 'appareil ' + de(v);
+    else {
+      const main = FN[fns[fns.length - 1]][1], adj = fns.slice(0, -1).reverse().map(c => FN[c][1]);
+      if (mod === 'Q' && !adj.includes('totalisateur') && main !== 'totalisateur') adj.push('totalisateur');
+      let gv = v;
+      if (mod === 'D') gv = L[0] === 'P' ? 'pression différentielle' : 'différence ' + de(v);
+      else if (mod === 'F') gv = 'rapport ' + de(L[0] === 'F' ? 'débits' : v);
+      else if (mod === 'K') gv = 'vitesse de variation ' + de(v);
+      else if (mod === 'S') gv = v + ' (sécurité)';
+      name = [main].concat(adj).join(' ') + ' ' + (main === 'vanne' || main === 'actionneur' || main === 'relais ou convertisseur' ? 'de la boucle ' + de(gv) : de(gv));
+      if (lvl) name += ', seuil ' + lvl.replace('haut haut', 'très haut').replace('bas bas', 'très bas');
+    }
+    return { tag: [area ? area + '-' : '', L, num ? ' ' + num + (suf || '') : ''].join(''), letters: L, area: area || '', loop: num || '', suffix: suf || '', rows, name };
+  }
+
+  /* ---------- dessin ---------- */
+  let uid = 0;
+  const r = 22, f1 = n => Math.round(n * 10) / 10;
+  const LOC = { terrain: 'sur le terrain', salle: 'en salle de contrôle', numerique: 'dans le système numérique de contrôle-commande', automate: 'dans un automate', local: 'sur un tableau local', cache: 'derrière un tableau' };
+  function bubble(x, y, letters, num, loc, cls) {
+    let g = `<g class="pi-b${cls ? ' ' + cls : ''}">`;
+    if (loc === 'numerique') g += `<rect class="pi-k" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/><circle class="pi-k" cx="${x}" cy="${y}" r="${r}"/>`;
+    else if (loc === 'automate') g += `<rect class="pi-k" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/><path class="pi-k" d="M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z"/>`;
+    else if (loc === 'calcul') g += `<path class="pi-k" d="M${x - r} ${y}L${x - r / 2} ${y - r}H${x + r / 2}L${x + r} ${y}L${x + r / 2} ${y + r}H${x - r / 2}Z"/>`;
+    else g += `<circle class="pi-k" cx="${x}" cy="${y}" r="${r}"/>`;
+    const line = loc !== 'terrain';
+    if (loc === 'local') g += `<path class="pi-s" d="M${x - r} ${y - 2}H${x + r}M${x - r} ${y + 2}H${x + r}"/>`;
+    else if (loc === 'cache') g += `<path class="pi-s pi-dash" d="M${x - r} ${y}H${x + r}"/>`;
+    else if (line) g += `<path class="pi-s" d="M${x - r} ${y}H${x + r}"/>`;
+    g += `<text class="pi-l" x="${x}" y="${line ? y - 5 : y - 2}">${letters}</text>`;
+    if (num) g += `<text class="pi-n" x="${x}" y="${line ? y + 15 : y + 13}">${num}</text>`;
+    return g + '</g>';
+  }
+  function valve(x, y, fail, tag, extra) {
+    let g = `<path class="pi-v" d="M${x - 14} ${y - 9}L${x} ${y}L${x - 14} ${y + 9}ZM${x + 14} ${y - 9}L${x} ${y}L${x + 14} ${y + 9}Z"/>`;
+    g += `<path class="pi-s" d="M${x} ${y}V${y - 20}"/><path class="pi-v" d="M${x - 13} ${y - 20}A13 11 0 0 1 ${x + 13} ${y - 20}Z"/>`;
+    g += `<text class="pi-t" x="${x + 18}" y="${y - 22}">${tag}</text>`;
+    if (extra) g += `<text class="pi-m" x="${x + 18}" y="${y - 8}">${extra}</text>`;
+    if (fail) g += `<text class="pi-m pi-c" x="${x}" y="${y + 24}">${fail}</text>`;
+    return g;
+  }
+  const VTOP = 31;                                   // hauteur de la vanne : sommet de la membrane
+  const proc = (d, id, end = true) => `<path class="pi-p" d="${d}"${end ? ` marker-end="url(#${id}a)"` : ''}/>`;
+  const conn = d => `<path class="pi-s" d="${d}"/>`;
+  function sig(d, kind) {
+    if (kind === 'num') return `<path class="pi-s pi-data" d="${d}"/>`;
+    if (kind === 'pneu') return `<path class="pi-s" d="${d}"/>`;
+    return `<path class="pi-s pi-dash" d="${d}"/>`;
+  }
+  // repères le long d'une polyligne : petits cercles (liaison numérique) ou doubles barres (pneumatique)
+  function marks(pts, kind, step = 26) {
+    let g = '', acc = step / 2;
+    for (let k = 1; k < pts.length; k++) {
+      const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], L = Math.hypot(x1 - x0, y1 - y0);
+      for (; acc < L; acc += step) {
+        const t = acc / L, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+        if (kind === 'num') g += `<circle class="pi-dot" cx="${f1(x)}" cy="${f1(y)}" r="2.6"/>`;
+        else { const ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = -uy, ny = ux; [-2.5, 2.5].forEach(o => { const cx = x + ux * o, cy = y + uy * o; g += `<path class="pi-s" d="M${f1(cx - nx * 5 - ux * 3)} ${f1(cy - ny * 5 - uy * 3)}L${f1(cx + nx * 5 + ux * 3)} ${f1(cy + ny * 5 + uy * 3)}"/>`; }); }
+      }
+      acc -= L;
+    }
+    return g;
+  }
+  const lab = (x, y, t, cls = 'pi-m', anchor) => `<text class="${cls}"${anchor ? ` text-anchor="${anchor}"` : ''} x="${x}" y="${y}">${t}</text>`;
+  function vessel(x, y, w, h, name, shape) {
+    let g = shape === 'cuve'
+      ? `<path class="pi-ves" d="M${x} ${y}V${y + h - 22}Q${x} ${y + h} ${x + 22} ${y + h}H${x + w - 22}Q${x + w} ${y + h} ${x + w} ${y + h - 22}V${y}"/><path class="pi-s" d="M${x} ${y}H${x + w}"/>`
+      : `<rect class="pi-ves" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+    return g + lab(x + w / 2, y + 26, name, 'pi-t', 'middle');
+  }
+  const heater = (x, y, kind) => kind === 'moteur'
+    ? `<circle class="pi-v" cx="${x}" cy="${y}" r="14"/>` + lab(x, y + 5, 'M', 'pi-t', 'middle') + lab(x, y + 32, 'moteur', 'pi-m', 'middle')
+    : `<rect class="pi-v" x="${x - 20}" y="${y - 7}" width="40" height="14"/>` + lab(x, y + 26, 'résistance', 'pi-m', 'middle');
+  const pump = (x, y) => `<circle class="pi-v" cx="${x}" cy="${y}" r="14"/><path class="pi-s" d="M${x - 6} ${y - 9}L${x + 11} ${y}L${x - 6} ${y + 9}Z"/>`;
+  const coil = (x, y, w) => { let d = `M${x} ${y}`; for (let k = 0; k < 6; k++) d += `l${w / 12} -10l${w / 12} 10`; return `<path class="pi-s" d="${d}"/>`; };
+  const hopH = (x, y) => `H${x + 6}a6 6 0 0 0 -12 0`;     // saut d'une ligne horizontale qui va vers la gauche
+  const hopV = (x, y) => `V${y - 6}a6 6 0 0 1 0 12`;      // saut d'une ligne verticale qui descend
+
+  function draw(sp) {
+    const id = 'pi' + (++uid), v = sp.v || 'T', n = sp.n || 101, loc = sp.loc || 'salle', kind = loc === 'salle' ? 'elec' : 'num';
+    const items = [], tag = (L, k = n, s = '') => L + ' ' + k + s;
+    const vName = SHORT[v] || 'grandeur';
+    let g = `<defs><marker id="${id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="pi-ar"/></marker></defs>`;
+    const T = sp.ttX || 455;
+    const ctl = (x, y, L = v + 'IC', k = n) => bubble(x, y, L, k, loc);
+    const failTxt = f => f === 'FO' ? 'FO : s’ouvre si l’air manque (vanne NO)' : 'FC : se ferme si l’air manque (vanne NF)';
+    const sens = (k = n, L = v) => { g += bubble(T, 108, L + 'T', k, 'terrain') + conn(`M${T} 130V165`); items.push([tag(L + 'T', k), `transmetteur ${de(SHORT[L] || 'grandeur')}. Il mesure sur le procédé et envoie la valeur au régulateur, en général en 4-20 mA`]); };
+    const kindName = kind === 'num' ? 'liaison numérique' : 'signal électrique 4-20 mA';
+
+    if (sp.kind === 'cascade') {
+      const iv = (sp.inner && sp.inner.v) || 'F', ik = (sp.inner && sp.inner.n) || n + 1, util = (sp.inner && sp.inner.util) || sp.util || 'vapeur';
+      g += vessel(340, 170, 170, 110, sp.name || 'Échangeur', sp.shape) + coil(360, 262, 130);
+      g += proc('M24 245H340', id) + lab(30, 235, util) + proc('M510 195H588', id) + lab(586, 185, sp.out || 'sortie', 'pi-m', 'end');
+      g += `<path class="pi-s pi-thick" d="M91 233V257M99 233V257"/>` + bubble(95, 180, iv + 'T', ik, 'terrain') + conn('M95 233V202');
+      g += valve(235, 245, sp.fail || 'FC', tag(iv + 'V', ik));
+      g += ctl(170, 100, iv + 'IC', ik) + sig('M95 158V100H148', 'elec') + sig(`M192 100H235V${245 - VTOP}`, 'elec');
+      g += bubble(455, 115, v + 'T', n, 'terrain') + conn('M455 137V170') + ctl(330, 52) + sig('M455 93V52H352', 'elec');
+      g += sig('M308 52H170V78', kind) + (kind === 'num' ? marks([[308, 52], [170, 52], [170, 78]], 'num') : '') + lab(245, 44, 'consigne', 'pi-m', 'middle');
+      items.push([tag(v + 'T'), `transmetteur ${de(vName)} du procédé (boucle maître)`], [tag(v + 'IC'), `régulateur maître ${de(vName)}, ${LOC[loc]}. Sa sortie est la consigne du régulateur esclave`],
+        [tag(iv + 'T', ik), `transmetteur ${de(SHORT[iv] || 'grandeur')} (boucle esclave), ici sur un organe déprimogène (les deux barres)`], [tag(iv + 'IC', ik), `régulateur esclave ${de(SHORT[iv] || 'grandeur')}, ${LOC[loc]}`],
+        [tag(iv + 'V', ik), `vanne de la boucle ${ik}. Elle porte la lettre ${iv} parce que c’est la boucle ${de(SHORT[iv] || 'grandeur')} qui la commande. ${failTxt(sp.fail)}`]);
+    } else if (sp.kind === 'partage') {
+      const s = sp.split || {};
+      g += vessel(360, 150, 170, 135, sp.name || 'Salle', sp.shape) + coil(380, 232, 130) + coil(380, 270, 130);
+      g += proc('M24 200H360', id) + lab(30, 190, s.b || 'eau chaude') + proc('M24 262H360', id) + lab(30, 252, s.a || 'eau glacée');
+      g += valve(240, 200, sp.fail || 'FC', tag(v + 'V', n, 'B'), '50 à 100 %') + valve(120, 262, sp.fail || 'FC', tag(v + 'V', n, 'A'), '0 à 50 %');
+      g += bubble(T, 100, v + 'T', n, 'terrain') + conn(`M${T} 122V150`) + ctl(300, 58) + sig(`M${T} 78V58H322`, 'elec');
+      g += sig(`M278 58H240V${200 - VTOP}`, 'elec') + sig(`M240 58H120${hopV(120, 200)}V${262 - VTOP}`, 'elec') + `<circle class="pi-dot" cx="240" cy="58" r="3.4"/>`;
+      items.push([tag(v + 'T'), `transmetteur ${de(vName)}`], [tag(v + 'IC'), `régulateur ${de(vName)}, ${LOC[loc]}. Une seule sortie, de 0 à 100 %, commande les deux vannes`],
+        [tag(v + 'V', n, 'A'), `vanne ${de(s.a || 'eau glacée')}, active de 0 à 50 % de la commande. Elle est grande ouverte à 0 % et fermée à 50 %`], [tag(v + 'V', n, 'B'), `vanne ${de(s.b || 'eau chaude')}, active de 50 à 100 %. Elle est fermée à 50 % et grande ouverte à 100 %. Les lettres A et B distinguent deux appareils de la même boucle`]);
+    } else {
+      const ff = sp.kind === 'anticipation', relay = sp.act === 'relais' || sp.act === 'variateur', pmp = sp.act === 'pompe';
+      g += vessel(340, 165, 170, 115, sp.name || 'Procédé', sp.shape);
+      sens();
+      g += ctl(300, 58) + sig(`M${T} 86V58H322`, 'elec') + lab(390, 50, kind === 'num' ? '4-20 mA' : '4-20 mA', 'pi-m', 'middle');
+      items.push([tag(v + 'IC'), `régulateur indicateur ${de(vName)}, ${LOC[loc]}`]);
+      let yOut = relay ? 218 : pmp ? 148 : 240 - VTOP;
+      if (ff) {
+        const fv = (sp.ff && sp.ff.v) || 'Z', ffn = (sp.ff && sp.ff.f) || 'S', fk = (sp.ff && sp.ff.n) || n + 2;
+        g += bubble(185, 140, v + 'Y', n + (relay ? 'A' : ''), loc) + `<rect class="pi-k" x="207" y="104" width="20" height="20"/>` + lab(217, 119, 'Σ', 'pi-t', 'middle');
+        g += sig('M278 58H185V118', kind) + (kind === 'num' ? marks([[278, 58], [185, 58], [185, 118]], 'num') : '') + sig(`M185 162V${yOut}`, 'elec');
+        g += bubble(565, 205, fv + ffn, fk, 'terrain') + conn('M510 205H543') + lab(528, 196, (sp.ff && sp.ff.label) || 'porte', 'pi-m', 'middle');
+        g += sig(`M565 183V150${hopH(T, 150)}H205`, 'elec');
+        items.push([tag(v + 'Y', n, relay ? 'A' : ''), `relais de calcul de la boucle ${n}. Le Σ dit qu’il additionne : il ajoute la part d’anticipation à la sortie du régulateur`],
+          [tag(fv + ffn, fk), `${FN[ffn] ? FN[ffn][1] : 'capteur'} ${de(SHORT[fv] || 'grandeur')} qui mesure la perturbation (${(sp.ff && sp.ff.label) || 'porte'}) avant qu’elle n’agisse sur la mesure`]);
+      } else g += sig(`M278 58H185V${yOut}`, 'elec');
+      if (pmp) {
+        g += proc('M24 240H340', id) + lab(30, 230, sp.util || 'eau') + pump(185, 240) + bubble(185, 170, v + 'Y', n, 'terrain') + `<path class="pi-s pi-dash" d="M185 192V226"/>`;
+        items.push([tag(v + 'Y'), `variateur de vitesse de la pompe. La commande du régulateur règle sa vitesse, donc le débit qui entre`]);
+      } else if (relay) {
+        g += `<path class="pi-s" d="M24 240H163M207 240H${370}"/>` + lab(30, 230, sp.util || 'alimentation 230 V') + bubble(185, 240, v + 'Y', n + (ff ? 'B' : ''), 'terrain') + heater(392, 240, sp.load);
+        items.push([tag(v + 'Y', n, ff ? 'B' : ''), sp.act === 'variateur' ? `variateur de la boucle ${n}. Il dose en continu la puissance envoyée ${sp.load === 'moteur' ? 'au moteur' : 'à la résistance'}` : `relais statique de la boucle ${n}. Il allume la résistance un pourcentage du temps (train d’ondes)`]);
+      } else {
+        g += proc('M24 240H340', id) + lab(30, 230, sp.util || 'gaz') + valve(185, 240, sp.fail || 'FC', tag(v + 'V'));
+        items.push([tag(v + 'V'), `vanne de régulation de la boucle ${n}, sur ${sp.util ? 'la ligne de ' + sp.util : 'le fluide qui agit sur le procédé'}. ${failTxt(sp.fail)}`]);
+      }
+      if (sp.out) g += proc('M510 225H588', id) + lab(586, 215, sp.out, 'pi-m', 'end');
+    }
+    const dataLink = kind === 'num' && (sp.kind === 'cascade' || sp.kind === 'anticipation');
+    const sigTxt = 'Pointillés : signal électrique 4-20 mA.' + (dataLink ? ' Trait à petits cercles : liaison numérique entre deux fonctions du système de contrôle-commande.' : '');
+    const svg = `<svg class="pi" viewBox="8 24 592 274" role="img" aria-label="${sp.aria || 'Schéma P&ID'}">${g}</svg>`;
+    return { svg, items, note: sigTxt };
+  }
+
+  /* ---------- petits symboles pour la légende ---------- */
+  function symbol(kind) {
+    const w = 120, h = 64, c = 'class="pi"';
+    const b = loc => `<svg ${c} viewBox="0 0 ${w} ${h}" aria-hidden="true">${bubble(60, 32, 'TIC', '101', loc)}</svg>`;
+    const line = (inner) => `<svg ${c} viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+    switch (kind) {
+      case 'terrain': return `<svg ${c} viewBox="0 0 ${w} ${h}" aria-hidden="true">${bubble(60, 32, 'TT', '101', 'terrain')}</svg>`;
+      case 'salle': case 'local': case 'cache': case 'numerique': case 'automate': return b(kind);
+      case 'calcul': return `<svg ${c} viewBox="0 0 ${w} ${h}" aria-hidden="true">${bubble(60, 32, 'TY', '101', 'calcul')}</svg>`;
+      case 'process': return line(`<path class="pi-p" d="M10 32H110"/>`);
+      case 'conn': return line(`<path class="pi-s" d="M10 32H110"/>`);
+      case 'elec': return line(sig('M10 32H110', 'elec'));
+      case 'pneu': return line(sig('M10 32H110', 'pneu') + marks([[10, 32], [110, 32]], 'pneu', 34));
+      case 'num': return line(sig('M10 32H110', 'num') + marks([[10, 32], [110, 32]], 'num', 20));
+      case 'vanne': return line(`<path class="pi-p" d="M10 50H110"/>` + valve(60, 50, '', '').replace(/<text[^>]*>[^<]*<\/text>/g, ''));
+      default: return '';
+    }
+  }
+  return { decode, draw, symbol, VAR, FN, MOD, LOC };
+})();
+
 /* ---- nav.js ---- */
 /* Sommaire commun aux pages du cours (tiroir), chapitre en cours, barre de progression et « chapitre suivant ». */
 (() => {
@@ -1649,8 +2031,8 @@ const Kit = (() => {
       ['exercices', '12. Exercices corrigés'], ['quiz', '13. Quiz']] },
     { title: 'Partie 2 : aller plus loin', page: 'partie-2', href: 'partie-2.html', items: [
       ['sens', '14. Le sens d’action'], ['identification', '15. Identifier un procédé'], ['formes', '16. Les formes du PID'], ['bode', '17. Laplace, Bode et stabilité'],
-      ['montages', '18. Cascade, anticipation, partage d’étendue'], ['instrumentation', '19. Capteurs et vannes'], ['medical', '20. Les appareils médicaux'],
-      ['exercices2', '21. Exercices corrigés'], ['quiz2', '22. Quiz']] },
+      ['montages', '18. Cascade, anticipation, partage d’étendue'], ['instrumentation', '19. Capteurs et vannes'], ['schemas', '20. Lire un schéma P&ID'],
+      ['medical', '21. Les appareils médicaux'], ['exercices2', '22. Exercices corrigés'], ['quiz2', '23. Quiz']] },
     { title: 'Outil', page: 'composeur', href: 'composeur.html', items: [['', 'Composeur de boucles']] }
   ];
   const link = (sec, id) => (sec.page === PAGE ? (id ? '#' + id : '#top') : sec.href + (id ? '#' + id : ''));
@@ -1835,6 +2217,46 @@ const Kit = (() => {
   /* ---------- démarrage ---------- */
   if (/\.github\.io$/.test(location.hostname)) $('#top-act').insertAdjacentHTML('afterbegin', '<a class="btn sm" href="../">COLIN H-TECH</a>');
   $$('table.stack').forEach(t => { const th = $$('thead th', t).map(x => x.textContent); $$('tbody tr', t).forEach(tr => [...tr.cells].forEach((td, k) => td.setAttribute('data-label', th[k] || ''))); });
+
+  /* ---------- schémas P&ID (chapitre 20) ---------- */
+  (function pidSchemas() {
+    if (!$('#pi-fig') || typeof Pid === 'undefined') return;
+    $$('#pi-legend [data-sym]').forEach(d => { d.innerHTML = Pid.symbol(d.dataset.sym); });
+    const st = { kind: 'simple', act: 'FC', loc: 'salle' };
+    const SPEC = {
+      simple: () => st.act === 'relais' ? { name: 'Four électrique', act: 'relais', util: 'alimentation 230 V', link: 'train-ondes' }
+        : st.act === 'FO' ? { name: 'Réservoir chauffé', fail: 'FO', util: 'vapeur', link: 'vanne-no' } : { name: 'Four à gaz', fail: 'FC', util: 'gaz', link: 'four' },
+      cascade: () => ({ name: 'Échangeur à vapeur', util: 'vapeur', out: 'eau chaude', inner: { v: 'F', n: 102 }, link: 'cascade' }),
+      anticipation: () => ({ name: 'Four à gaz', util: 'gaz', ff: { v: 'Z', f: 'S', n: 103, label: 'porte' }, link: 'anticipation' }),
+      partage: () => ({ name: 'Salle', split: { a: 'eau glacée', b: 'eau chaude' }, link: 'partage' })
+    };
+    const ARIA = { simple: 'Boucle simple de température en P&ID', cascade: 'Cascade température et débit de vapeur en P&ID', anticipation: 'Boucle avec anticipation en P&ID', partage: 'Partage d’étendue avec deux vannes en P&ID' };
+    function render() {
+      const b = SPEC[st.kind](), r = Pid.draw(Object.assign({ kind: st.kind, v: 'T', n: 101, loc: st.loc, fail: 'FC', aria: ARIA[st.kind] }, b));
+      $('#pi-fig').innerHTML = r.svg; $('#pi-note').textContent = nb(r.note);
+      $('#pi-items').innerHTML = r.items.map(([t, d]) => `<li><b>${t}</b> : ${nb(d)}</li>`).join('');
+      $('#pi-open').href = 'composeur.html#p=' + b.link; $('#pi-act').hidden = st.kind !== 'simple';
+    }
+    [['#pi-kind', 'kind'], ['#pi-act', 'act'], ['#pi-loc', 'loc']].forEach(([sel, key]) => $(sel).addEventListener('click', e => {
+      const btn = e.target.closest('button[data-k]'); if (!btn) return;
+      st[key] = btn.dataset.k; $$(sel + ' button').forEach(x => x.setAttribute('aria-pressed', String(x === btn))); render();
+    }));
+    render();
+    const ROLE = { 'grandeur mesurée': 'Grandeur', 'précision sur la grandeur': 'Précision', fonction: 'Fonction', seuil: 'Seuil', lettre: '?' };
+    function dec() {
+      const d = Pid.decode($('#pi-tag').value), out = $('#pi-dec');
+      if (!d) { out.innerHTML = `<p class="hint">${nb('Écris un repère comme TIC 101 : des lettres, puis le numéro de la boucle.')}</p>`; return; }
+      let h = `<p class="pi-name"><b>${d.tag}</b> : ${nb(d.name)}${d.loop ? ', boucle ' + d.loop : ''}.</p>`;
+      h += `<table class="jobs tf-table pi-letters"><thead><tr><th>Lettre</th><th>Rôle</th><th>Sens</th></tr></thead><tbody>${d.rows.map(([l, r, m]) => `<tr><td>${l}</td><td>${ROLE[r] || r}</td><td>${m}</td></tr>`).join('')}</tbody></table>`;
+      if (d.area) h += `<p class="hint">${nb(`Préfixe ${d.area} : la zone de l’usine.`)}</p>`;
+      if (d.suffix) h += `<p class="hint">${nb(`Lettre finale ${d.suffix} : elle distingue deux appareils de la même boucle.`)}</p>`;
+      if (d.rows.some(x => x[1] === 'lettre')) h += `<p class="hint">${nb('Une lettre n’est pas reconnue : vérifie le repère ou la légende du schéma.')}</p>`;
+      out.innerHTML = h;
+    }
+    $('#pi-tag').addEventListener('input', dec);
+    $('#pi-chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { $('#pi-tag').value = c.textContent; dec(); } });
+    dec();
+  })();
   Kit.exercises($('#exercices2')); Kit.quiz($('#quiz2-form'));
   idUpdate(); cvUpdate(); bwUpdate(); pt('t'); kv();
 })();
