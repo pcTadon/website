@@ -1199,7 +1199,8 @@ const Voix = (() => {
     const i = P.voice ? voices.findIndex(v => v.name === P.voice) : -1;
     return i < 0 ? voices : [voices[i], ...voices.slice(0, i), ...voices.slice(i + 1)];
   };
-  /* narrateur : voix préférée ; interlocuteur : une voix du bon genre si possible ; toi : une autre voix */
+  /* narrateur : voix préférée ; interlocuteur : une voix du bon genre si possible ;
+     toi : une autre voix, de l'autre genre quand c'est possible, pour bien distinguer les deux personnes */
   const themVoice = (g, L) => (g && L.find(v => gender(v) === g)) || L[0] || null;
   function cast(it) {
     const L = ranked();
@@ -1209,7 +1210,8 @@ const Voix = (() => {
     }
     if (it.role === 'me') {
       const taken = (it.vs || []).filter(g => g !== undefined).map(g => themVoice(g, L)).filter(Boolean);
-      const other = L.find(x => !taken.includes(x));
+      const tg = new Set(taken.map(gender).filter(Boolean));
+      const other = (tg.size === 1 && L.find(x => !taken.includes(x) && gender(x) && !tg.has(gender(x)))) || L.find(x => !taken.includes(x));
       if (other || !L.length) return { v: other || null, pitch: 1 };
       const tp = cast({ role: 'them', g: (it.vs || [])[0] }).pitch;   // une seule voix : on change la hauteur
       return { v: L[0], pitch: tp < 1 ? 1.15 : 0.85 };
