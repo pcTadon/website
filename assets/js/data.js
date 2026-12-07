@@ -251,8 +251,8 @@ window.SITE_DATA = {
   news: [
     { id: "cours-pid", date: "2026-12", cat: "nouveaute", img: "auto-hmi", link: "regulation-pid/",
       title: { fr: "Nouveau : le cours de régulation PID, avec simulateur", en: "New: the PID control course, with a simulator" },
-      text: { fr: "Tout ou rien, P, PI et PID expliqués pas à pas : on règle un four, une cuve et une couveuse dans un simulateur, chaque calcul est détaillé, avec exercices corrigés, quiz, exemples réels, métiers et diplômes.",
-              en: "On-off, P, PI and PID explained step by step: tune an oven, a tank and an incubator in a simulator, with every calculation detailed, worked exercises, a quiz, real-life examples, jobs and degrees." },
+      text: { fr: "Tout ou rien, P, PI et PID expliqués pas à pas : on règle un four, une cuve et une couveuse dans un simulateur, chaque calcul est détaillé, avec exercices corrigés, quiz, exemples réels, métiers et diplômes. Une partie 2 (sens d’action, identification, Bode, cascade, capteurs et vannes, appareils médicaux) et un composeur pour simuler vos propres boucles complètent le cours.",
+              en: "On-off, P, PI and PID explained step by step: tune an oven, a tank and an incubator in a simulator, with every calculation detailed, worked exercises, a quiz, real-life examples, jobs and degrees. A part 2 (control action, identification, Bode, cascade, sensors and valves, medical devices) and a composer to simulate your own loops complete the course." },
       cta: { fr: "Ouvrir le cours", en: "Open the course" } },
     { id: "diagramme-air-humide", date: "2026-12", cat: "nouveaute", img: "med-or", link: "diagramme/",
       title: { fr: "Le diagramme de l’air humide est en ligne", en: "The psychrometric chart is online" },

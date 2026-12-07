@@ -21,13 +21,13 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=202612030402">
-<link rel="stylesheet" href="assets/css/cv.css?v=202612030402">
+<link rel="stylesheet" href="assets/css/site.css?v=202612071135">
+<link rel="stylesheet" href="assets/css/cv.css?v=202612071135">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.getAttribute('data-remote')&&!t.getAttribute('data-fb')){t.setAttribute('data-fb','1');t.src=t.getAttribute('data-remote');}},true);</script>
 
 </head>
 <body>
-<script src="assets/js/icons.js?v=202612030402"></script>
+<script src="assets/js/icons.js?v=202612071135"></script>
 
 <a class="skip" href="#main"><span data-i18n="kb6ce5faa6">Aller au contenu</span></a>
 <div class="announce" id="announce" hidden>
@@ -69,34 +69,46 @@
   <div class="container">
     <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:ke2fad1972"><a href="index.html"><span data-i18n="k74fe31b59">Accueil</span></a><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg><span><span data-i18n="k7a095a841">Outils</span></span></nav>
     <h1 data-i18n="k146023b8f">Outils gratuits</h1>
-    <p data-i18n="k09e423f59" class="lead">CV, factures et devis, QR codes, configurateur de projet et calculs techniques : gratuits, sans inscription, et vos données restent sur votre appareil.</p>
-    <div class="jump"><a href="cv.html"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span data-i18n="kf442c3cd6">CV gratuit</span></a><a href="#factures"><svg class="i" aria-hidden="true"><use href="#i-receipt-euro"/></svg><span data-i18n="k7669bfa28">Factures & devis</span></a><a href="#qr-code"><svg class="i" aria-hidden="true"><use href="#i-qr-code"/></svg><span data-i18n="kb95950da5">QR codes</span></a><a href="#configurateur"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-i18n="kcdbedfdd0">Configurateur</span></a><a href="#convertisseur"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg><span data-i18n="k02f1e5f0c">Convertisseur</span></a><a href="#ohm"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg><span data-i18n="k117e42fbc">Loi d’Ohm</span></a><a href="#resistances"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg><span data-i18n="k91c5e18e6">Résistances</span></a><a href="#indice-ip"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-i18n="ke832fcac3">Indice IP</span></a><a href="diagramme/"><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg><span data-i18n="k6698d8148">Air humide</span></a><a href="regulation-pid/"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><span data-i18n="k4c6934aff">Régulation PID</span></a><a href="#ressources"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span data-i18n="k6c13df2fe">Ressources</span></a></div>
+    <p data-i18n="kb76ff55cd" class="lead">CV, factures et devis, QR codes, calculs techniques et cours en ligne : gratuits, sans inscription, et vos données restent sur votre appareil.</p>
+    
   </div>
 </section>
-<section class="section">
+<section class="section" id="choisir" data-rail="Choisir un outil|Choose a tool" data-tour="Choisissez un outil : il s’ouvre juste en dessous, un seul à la fois.|Choose a tool: it opens just below, one at a time.">
   <div class="container">
-    <a class="free big banner reveal" href="cv.html" data-bubbles="dark" data-bubbles-density=".5">
-      <span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg></span>
-      <span class="banner-text"><h3 data-i18n="k9dca47834">Créez votre CV et votre lettre de motivation gratuitement</h3><p data-i18n="kdd4c76a3e">Guidé selon votre métier, 5 modèles professionnels, PDF prêt à envoyer.</p></span>
-      <span class="go"><span data-i18n="ke6edc51c0">Créer mon CV</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-    </a>
-    <div class="tool reveal" id="factures" data-rail="Factures & devis|Invoices & quotes" data-tour="Remplissez vos coordonnées une fois : elles sont gardées pour la facture suivante.|Fill in your details once: they are kept for the next invoice."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-receipt-euro"/></svg></span><div><h2 data-i18n="k7669bfa28">Factures & devis</h2><p data-i18n="k16a2eef31">Pour indépendants et PME : TVA belge, communication structurée, QR code de paiement, PDF.</p></div></div><div id="invoice-tool"></div></div>
-    <div class="tool reveal" id="qr-code" data-rail="Générateur de QR code|QR code generator" data-tour="Choisissez le type de QR code, complétez les champs, puis téléchargez-le.|Choose the QR code type, fill in the fields, then download it."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-qr-code"/></svg></span><div><h2 data-i18n="k894675445">Générateur de QR code</h2><p data-i18n="k7dfbeb573">Lien, carte de contact, Wi-Fi ou virement SEPA, à télécharger en PNG ou SVG.</p></div></div><div id="qr-tool"></div></div>
-    <div class="tool reveal" id="configurateur" data-rail="Configurateur de projet|Project builder" data-tour="Cochez votre type de projet et vos options : le résumé à droite s’envoie en un clic.|Tick your project type and options: the summary on the right is sent in one click."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><div><h2 data-i18n="kdc140f807">Configurateur de projet</h2><p data-i18n="k7fe283f98">Décrivez votre projet en une minute : nous vous répondons sous 24 h.</p></div></div><div id="configurator"></div></div>
-    <div class="tool reveal" id="convertisseur" data-rail="Convertisseur d’unités industrielles|Industrial unit converter" data-tour="Choisissez une grandeur, entrez une valeur : toutes les unités s’affichent.|Choose a quantity, enter a value: every unit is displayed."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg></span><div><h2 data-i18n="k93a6c3654">Convertisseur d’unités industrielles</h2><p data-i18n="k9ae9a9dfb">Pression, température, puissance, débit, énergie, longueur et couple.</p></div></div><div id="converter"></div></div>
-    <div class="tool reveal" id="ohm" data-rail="Loi d’Ohm & puissance|Ohm’s law & power" data-tour="Deux valeurs suffisent ; les préfixes (mA, kΩ…) sont gérés automatiquement.|Two values are enough; prefixes (mA, kΩ…) are handled automatically."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></span><div><h2 data-i18n="ka03735bc8">Loi d’Ohm & puissance</h2><p data-i18n="kc24314712">Entrez deux valeurs parmi U, I, R et P : les deux autres sont calculées.</p></div></div><div id="ohm-tool"></div></div>
-    <div class="tool reveal" id="resistances" data-rail="Code couleur des résistances|Resistor colour code" data-tour="Choisissez les couleurs des anneaux : la valeur et la tolérance s’affichent.|Pick the band colours: the value and tolerance are shown."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg></span><div><h2 data-i18n="ked92cb697">Code couleur des résistances</h2><p data-i18n="k143ac80a8">Lisez la valeur d’une résistance à 4 ou 5 anneaux.</p></div></div><div id="resistor-tool"></div></div>
-    <div class="tool reveal" id="indice-ip" data-rail="Indice de protection IP|IP rating" data-tour="Tapez un code (ex. IP65) ou choisissez les deux chiffres.|Type a code (e.g. IP65) or choose the two digits."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><div><h2 data-i18n="k30888cadd">Indice de protection IP</h2><p data-i18n="k254f5cef3">Ce que signifient les deux chiffres, selon la norme IEC 60529.</p></div></div><div id="ip-tool"></div></div>
-    <a class="free big banner reveal" href="diagramme/" data-bubbles="dark" data-bubbles-density=".5">
-      <span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg></span>
-      <span class="banner-text"><h3 data-i18n="k1252875df">Diagramme de l’air humide : le logiciel en ligne</h3><p data-i18n="k6b81e265a">Diagrammes de Carrier et de Mollier, évolutions de l’air avec leurs puissances, dimensionnement de centrale de traitement d’air, et chaque calcul expliqué pas à pas.</p></span>
-      <span class="go"><span data-i18n="k2f91cccd6">Ouvrir le diagramme</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-    </a>
-    <a class="free big banner reveal" href="regulation-pid/" data-bubbles="dark" data-bubbles-density=".5">
-      <span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span>
-      <span class="banner-text"><h3 data-i18n="k4195224b9">Cours de régulation PID, avec simulateur</h3><p data-i18n="kdc22d0494">Tout ou rien, P, PI et PID expliqués pas à pas sur un four, une cuve et une couveuse : exercices corrigés, quiz, exemples réels, métiers et diplômes.</p></span>
-      <span class="go"><span data-i18n="ka093e64b3">Ouvrir le cours</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-    </a>
+    <p data-i18n="k14e311708" class="muted tool-hint">Choisissez un outil : il s’ouvre juste en dessous, un seul à la fois. Les cours et le diagramme s’ouvrent sur leur propre page.</p>
+    <div class="tool-groups" data-tool-grid>
+      <div class="tg"><h2 data-i18n="kf28128b38" class="tg-title">Documents</h2><div class="tool-grid">
+        <a class="free mini reveal" href="cv.html"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg></span><h3 data-i18n="k22464812c">CV et lettre de motivation</h3><p data-i18n="k6e7d5e898">Guidé selon votre métier, 5 modèles, PDF prêt à envoyer.</p></a>
+        <a class="free mini reveal" href="#factures" data-open="factures"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-receipt-euro"/></svg></span><h3 data-i18n="k7669bfa28">Factures & devis</h3><p data-i18n="k278409091">TVA belge, communication structurée, QR code de paiement.</p></a>
+        <a class="free mini reveal" href="#qr-code" data-open="qr-code"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-qr-code"/></svg></span><h3 data-i18n="kb95950da5">QR codes</h3><p data-i18n="k3aa3b5d14">Lien, contact, Wi-Fi ou virement, en PNG ou SVG.</p></a>
+      </div></div>
+      <div class="tg"><h2 data-i18n="k683aa9561" class="tg-title">Projet</h2><div class="tool-grid">
+        <a class="free mini reveal" href="#configurateur" data-open="configurateur"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3 data-i18n="kdc140f807">Configurateur de projet</h3><p data-i18n="k5435d9c06">Décrivez votre projet en une minute.</p></a>
+      </div></div>
+      <div class="tg"><h2 data-i18n="k12f8f6ea4" class="tg-title">Calculs techniques</h2><div class="tool-grid">
+        <a class="free mini reveal" href="#convertisseur" data-open="convertisseur"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg></span><h3 data-i18n="k66bb157f2">Convertisseur d’unités</h3><p data-i18n="k85e832ebc">Pression, température, puissance, débit, énergie, couple.</p></a>
+        <a class="free mini reveal" href="#ohm" data-open="ohm"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></span><h3 data-i18n="ka03735bc8">Loi d’Ohm & puissance</h3><p data-i18n="ke1ea87561">Deux valeurs parmi U, I, R et P suffisent.</p></a>
+        <a class="free mini reveal" href="#resistances" data-open="resistances"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg></span><h3 data-i18n="ked92cb697">Code couleur des résistances</h3><p data-i18n="kb6bbe1697">Valeur d’une résistance à 4 ou 5 anneaux.</p></a>
+        <a class="free mini reveal" href="#indice-ip" data-open="indice-ip"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3 data-i18n="k30888cadd">Indice de protection IP</h3><p data-i18n="kd06f24a35">Les deux chiffres expliqués (IEC 60529).</p></a>
+      </div></div>
+      <div class="tg"><h2 data-i18n="kdef387151" class="tg-title">Apprendre</h2><div class="tool-grid">
+        <a class="free mini reveal" href="diagramme/"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg></span><h3 data-i18n="k6809ed3e9">Diagramme de l’air humide</h3><p data-i18n="k96c109732">Carrier, Mollier et centrale de traitement d’air, calculs expliqués.</p></a>
+        <a class="free mini reveal" href="regulation-pid/"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><h3 data-i18n="kbc89e92c7">Cours de régulation PID</h3><p data-i18n="ke7231be31">Simulateur, deux parties de cours, exercices corrigés et quiz.</p></a>
+        <a class="free mini reveal" href="regulation-pid/composeur.html"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg></span><h3 data-i18n="k06aa152d9">Composeur de boucles</h3><p data-i18n="k5c5552765">Assemblez et simulez vos propres boucles de régulation.</p></a>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="section tool-view" id="outil-ouvert" hidden>
+  <div class="container">
+    <div class="tool-bar"><button type="button" class="btn btn-secondary btn-sm" data-close-tool><span data-i18n="k088312278">Revenir à tous les outils</span></button></div>
+    <div class="tool" id="factures" data-tour="Remplissez vos coordonnées une fois : elles sont gardées pour la facture suivante.|Fill in your details once: they are kept for the next invoice."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-receipt-euro"/></svg></span><div><h2 data-i18n="k7669bfa28">Factures & devis</h2><p data-i18n="k16a2eef31">Pour indépendants et PME : TVA belge, communication structurée, QR code de paiement, PDF.</p></div></div><div id="invoice-tool"></div></div>
+    <div class="tool" id="qr-code" data-tour="Choisissez le type de QR code, complétez les champs, puis téléchargez-le.|Choose the QR code type, fill in the fields, then download it."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-qr-code"/></svg></span><div><h2 data-i18n="k894675445">Générateur de QR code</h2><p data-i18n="k7dfbeb573">Lien, carte de contact, Wi-Fi ou virement SEPA, à télécharger en PNG ou SVG.</p></div></div><div id="qr-tool"></div></div>
+    <div class="tool" id="configurateur" data-tour="Cochez votre type de projet et vos options : le résumé à droite s’envoie en un clic.|Tick your project type and options: the summary on the right is sent in one click."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><div><h2 data-i18n="kdc140f807">Configurateur de projet</h2><p data-i18n="k7fe283f98">Décrivez votre projet en une minute : nous vous répondons sous 24 h.</p></div></div><div id="configurator"></div></div>
+    <div class="tool" id="convertisseur" data-tour="Choisissez une grandeur, entrez une valeur : toutes les unités s’affichent.|Choose a quantity, enter a value: every unit is displayed."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg></span><div><h2 data-i18n="k93a6c3654">Convertisseur d’unités industrielles</h2><p data-i18n="k9ae9a9dfb">Pression, température, puissance, débit, énergie, longueur et couple.</p></div></div><div id="converter"></div></div>
+    <div class="tool" id="ohm" data-tour="Deux valeurs suffisent ; les préfixes (mA, kΩ…) sont gérés automatiquement.|Two values are enough; prefixes (mA, kΩ…) are handled automatically."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></span><div><h2 data-i18n="ka03735bc8">Loi d’Ohm & puissance</h2><p data-i18n="kc24314712">Entrez deux valeurs parmi U, I, R et P : les deux autres sont calculées.</p></div></div><div id="ohm-tool"></div></div>
+    <div class="tool" id="resistances" data-tour="Choisissez les couleurs des anneaux : la valeur et la tolérance s’affichent.|Pick the band colours: the value and tolerance are shown."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg></span><div><h2 data-i18n="ked92cb697">Code couleur des résistances</h2><p data-i18n="k143ac80a8">Lisez la valeur d’une résistance à 4 ou 5 anneaux.</p></div></div><div id="resistor-tool"></div></div>
+    <div class="tool" id="indice-ip" data-tour="Tapez un code (ex. IP65) ou choisissez les deux chiffres.|Type a code (e.g. IP65) or choose the two digits."><div class="tool-head"><span class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><div><h2 data-i18n="k30888cadd">Indice de protection IP</h2><p data-i18n="k254f5cef3">Ce que signifient les deux chiffres, selon la norme IEC 60529.</p></div></div><div id="ip-tool"></div></div>
     <p data-i18n="k865da5174" class="muted" style="margin-top:22px;font-size:.92rem">Résultats donnés à titre indicatif : vérifiez toujours les valeurs critiques avec la documentation du fabricant et les normes en vigueur.</p>
   </div>
 </section>
@@ -172,6 +184,6 @@
   <button type="button" class="btn btn-secondary btn-sm"><span data-i18n="kb7436e387">D’accord</span></button>
 </div>
 
-<script src="assets/vendor/qrcode/qrcode.js?v=202612030402"></script><script src="assets/js/config.js?v=202612030402"></script><script src="assets/js/data.js?v=202612030402"></script><script src="assets/js/i18n.js?v=202612030402"></script><script src="assets/js/app.js?v=202612030402"></script><script src="assets/js/assistant.js?v=202612030402"></script><script src="assets/js/effects.js?v=202612030402"></script><script src="assets/js/tools.js?v=202612030402"></script><script src="assets/js/biz.js?v=202612030402"></script>
+<script src="assets/vendor/qrcode/qrcode.js?v=202612071135"></script><script src="assets/js/config.js?v=202612071135"></script><script src="assets/js/data.js?v=202612071135"></script><script src="assets/js/i18n.js?v=202612071135"></script><script src="assets/js/app.js?v=202612071135"></script><script src="assets/js/assistant.js?v=202612071135"></script><script src="assets/js/effects.js?v=202612071135"></script><script src="assets/js/tools.js?v=202612071135"></script><script src="assets/js/biz.js?v=202612071135"></script>
 </body>
 </html>

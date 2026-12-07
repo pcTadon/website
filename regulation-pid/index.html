@@ -204,6 +204,9 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;pa
 .toc{counter-reset:toc}
 .toc li{counter-increment:toc}
 .toc a::before{content:counter(toc) ". ";color:var(--ink-3)}
+.toc.toc2{counter-reset:toc 13}
+.toc.toc3 a::before{content:none}
+.toc-wrap .toc-group{margin:16px 0 0}
 .ch h3{font-size:19px;line-height:1.3;margin:20px 0 6px}
 .ch .cols>div>h3:first-child{margin-top:0}
 .ch .ex h3,.ch .exo h3{margin:0 0 4px}
@@ -281,6 +284,170 @@ details.sol .btn{margin-top:10px}
   .ind strong{font-size:21px}
 }
 
+/* ===== commun aux trois pages : sommaire, progression, chapitre suivant ===== */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.drawer{position:fixed;inset:0;z-index:60}
+.drawer-back{position:absolute;inset:0;background:rgba(10,17,23,.45)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;padding:14px 18px 26px;box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.drawer-head b{font-size:18px}
+.drawer-part{margin:16px 0 4px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15.5px}
+.drawer li a:hover{background:var(--surface-2)}
+.drawer li a.on{background:var(--accent-2);color:var(--accent);font-weight:600}
+.drawer-foot{margin-top:18px;font-size:14px}
+html.drawer-open{overflow:hidden}
+.next-ch{margin:26px 0 0;text-align:right}
+.next-ch a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--accent);font-weight:600}
+.next-ch a:hover{border-color:var(--accent)}
+.toc-group{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.part-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.part-card a.card{display:block;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.part-card a.card:hover{border-color:var(--accent)}
+.part-card b{display:block;font-size:18px;margin-bottom:4px;color:var(--accent)}
+.part-card span{color:var(--ink-2);font-size:15px}
+
+/* ===== courbes : séries supplémentaires ===== */
+:root{--c-ghost:#8394A2;--c-cold:#1C8FBF;--c-heat:#C8382B;--c-w2:#8B4FC4;--c-y2:#2E8B57}
+.chart .l-ghost{fill:none;stroke:var(--c-ghost);stroke-width:2;stroke-dasharray:6 5}
+.chart .l-w2{fill:none;stroke:var(--c-w2);stroke-width:1.6;stroke-dasharray:5 4}
+.chart .l-y2{fill:none;stroke:var(--c-y2);stroke-width:2}
+.chart .l-a{fill:none;stroke:var(--c-u);stroke-width:1.4;stroke-dasharray:3 3;opacity:.85}
+.chart .l-ff{fill:none;stroke:var(--c-i);stroke-width:1.6}
+.chart .l-cold{fill:none;stroke:var(--c-cold);stroke-width:2}
+.chart .l-heat{fill:none;stroke:var(--c-heat);stroke-width:2}
+.chart .tg,.fg .tg{stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:5 4}
+.chart .pk,.fg .pk{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart .pkt,.fg .pkt{font:600 12.5px var(--f-num);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.chart .axt{font:500 12.5px var(--f-num);fill:var(--ink-3)}
+.chart .cur circle{fill:var(--ink)}
+.chart .cur circle.cd-y{fill:var(--c-y)} .chart .cur circle.cd-u{fill:var(--c-u)}
+.chart .ref{stroke:var(--ink-2);stroke-width:1.2}
+.chart .grid .minor{stroke:var(--line);opacity:.5}
+.chart .dl2{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4}
+.chart .mlin{stroke:var(--accent);stroke-width:2.2}
+.lg.l-ghost{border-top:2px dashed var(--c-ghost)} .lg.l-w2{border-top:2px dashed var(--c-w2)} .lg.l-y2{border-color:var(--c-y2)}
+.lg.l-a{border-top:2px dashed var(--c-u)} .lg.l-ff{border-color:var(--c-i)} .lg.l-cold{border-color:var(--c-cold)} .lg.l-heat{border-color:var(--c-heat)} .lg.tg{border-top:2px dashed var(--ink-2)}
+.verdict.info{background:var(--accent-2);color:var(--accent)}
+
+/* ===== composeur ===== */
+.comp-head{padding-block:clamp(18px,3vw,34px) 6px}
+.comp-head h1{font-size:clamp(30px,4.4vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 8px}
+.comp-head p{margin:0;max-width:72ch;color:var(--ink-2);font-size:17px}
+.comp-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;padding:12px 14px;margin-top:14px}
+.comp-bar .field{min-width:min(100%,260px)}
+.comp-bar .seg button{padding:7px 10px;font-size:14.5px;white-space:nowrap}
+.bar-act{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.preset-desc{margin:10px 2px 0;color:var(--ink-2);font-size:15.5px;max-width:90ch;min-height:1.6em}
+.comp-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"schema side" "chart side" "res side";grid-template-rows:auto auto 1fr;gap:14px;margin-top:12px;align-items:start}
+.schema-card{grid-area:schema;padding:8px 10px}
+.comp-grid .chart-card{grid-area:chart}
+.comp-side{grid-area:side;position:sticky;top:70px;max-height:calc(100vh - 84px);overflow-y:auto;padding:12px 14px 16px}
+.comp-grid .res{grid-area:res;align-self:stretch}
+.comp-side h2{font-size:16px;margin:2px 0 8px}
+.schema{display:block;width:100%;min-width:720px;height:auto;font-family:var(--f-ui)}
+.schema .blk{cursor:pointer}
+.schema .blk rect{fill:var(--surface-2);stroke:var(--line);stroke-width:1.3}
+.schema .blk:hover rect,.schema .blk:focus-visible rect{stroke:var(--accent)}
+.schema .blk.on rect{fill:var(--accent-2);stroke:var(--accent);stroke-width:1.8}
+.schema .blk:focus{outline:none}
+.schema .bt{font:600 16px var(--f-ui);fill:var(--ink)}
+.schema .bs{font:500 14.5px var(--f-num);fill:var(--ink-2)}
+.schema .ln{fill:none;stroke:var(--ink-2);stroke-width:1.6}
+.schema marker path{fill:var(--ink-2)}
+.schema .sm{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.6}
+.schema .sg{font:600 14px var(--f-num);fill:var(--ink-2)}
+.schema .lb{font:600 14px var(--f-num);fill:var(--accent)}
+.tabs{display:flex;gap:4px;padding:2px 2px 8px}
+.tabs button{border:1px solid transparent;background:transparent;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:14.5px;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:var(--surface-2);border-color:var(--line);color:var(--ink);font-weight:600}
+.chart.bode{height:420px}
+.bode-text{font-size:15px;padding:6px 6px 2px}
+.bode-text p{margin:0 0 8px}
+.ind.ind5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grp{border-top:1px solid var(--line)}
+.grp>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:1px;padding:9px 2px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary b{font-size:15.5px;display:flex;justify-content:space-between}
+.grp>summary b::after{content:"+";color:var(--ink-3);font-weight:400}
+.grp[open]>summary b::after{content:"−"}
+.grp>summary small{font:500 14px var(--f-num);color:var(--ink-2)}
+.grp-body{display:flex;flex-direction:column;gap:9px;padding:2px 0 14px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--ink-2)}
+.fld>span:first-child{display:block}
+.inp{display:flex;align-items:center;gap:6px}
+.inp input{flex:1;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 9px;font:600 16px var(--f-num);color:var(--ink);text-align:right}
+.inp input[type=text]{text-align:left;font:400 15px var(--f-ui)}
+.inp i{font-style:normal;font-size:13.5px;color:var(--ink-3);min-width:3.2em}
+.seg.sm button{padding:6px 4px;font-size:13.5px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent);margin:0;flex:none}
+.hint{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.hint.eq{font-family:var(--f-num);font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.el{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:7px;background:var(--surface-2)}
+.el-head{display:flex;justify-content:space-between;align-items:center;font-size:14.5px}
+.el-head span{display:flex;gap:4px}
+.ib{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;background:var(--surface);cursor:pointer;font-size:15px;line-height:1;color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.add{display:flex;gap:8px}
+.add .sel{flex:1;padding:6px 8px;font-size:15px}
+.ident{font-size:15px}
+.ident h3{font-size:17px;margin:12px 0 6px}
+.ident p{margin:0 0 8px}
+.save{margin-top:18px;padding:16px 18px}
+.save h2{font-size:19px;margin:0 0 10px}
+.save-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.save-row .field{flex:1;min-width:min(100%,260px)}
+input.txt{font:400 15.5px var(--f-ui);text-align:left}
+#share-url{width:100%;margin-top:6px}
+.btn.file{position:relative;overflow:hidden}
+.btn.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+ul.saved{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.saved li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+ul.saved li span{flex:1;font-weight:600}
+@media (max-width:1080px){
+  .comp-grid{display:flex;flex-direction:column;align-items:stretch}
+  .comp-grid .chart-card{position:sticky;top:59px;z-index:6;box-shadow:0 8px 18px -10px rgba(19,33,44,.35)}
+  .comp-side{position:static;max-height:none;overflow:visible;order:3}
+  .comp-grid .res{order:4}
+  .bar-act{margin-left:0}
+  .ind.ind5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ind.ind5 div:nth-child(3),.ind.ind5 div:nth-child(5){border-left:0}
+  .ind.ind5 div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .comp-grid .chart-card .chart{height:250px}
+  .chart.bode{height:340px}
+  .comp-bar .seg{flex-wrap:wrap}
+  .comp-bar .seg button{flex:1 1 45%}
+}
+
+/* ===== partie 2 ===== */
+.chart.small{height:320px}
+.chart.bode.small-bode{height:380px}
+.wid-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:8px}
+.wid-row .field{min-width:min(100%,220px)}
+.wid-row .fld{width:110px}
+.bode-wid{padding:14px 16px;margin-top:16px}
+.conv{padding:14px 16px;align-self:start}
+.conv h3,.calc-card h3{margin:0 0 8px;font-size:17px}
+.conv-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.conv-out table{margin:4px 0 8px}
+.calc-card{padding:12px 14px;margin-top:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+table.jobs.tune-table,table.jobs.sens-table{min-width:560px}
+table.jobs.tf-table{min-width:0;width:100%;margin:8px 0}
+table.jobs.tf-table td:first-child{min-width:0}
+.fig figcaption b{color:var(--ink)}
+@media (max-width:600px){
+  .conv-in,.row3{grid-template-columns:1fr 1fr}
+  .chart.small{height:280px}
+  .chart.bode.small-bode,.bode-wid .chart.bode{height:330px}
+  .wid-row .fld{width:calc(50% - 7px)}
+}
+
 @media (max-width:700px){
   table.stack{min-width:0;border:0;background:transparent;border-radius:0}
   table.stack thead{display:none}
@@ -298,7 +465,7 @@ details.sol .btn{margin-top:10px}
 
 </style>
 </head>
-<body>
+<body data-page="index">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -307,9 +474,11 @@ details.sol .btn{margin-top:10px}
     </a>
     <nav class="top-act" id="top-act" aria-label="Accès rapide">
       <a class="btn sm ghost" href="#exercices">Exercices</a>
-      <a class="btn sm ghost" href="#quiz">Quiz</a>
+      <a class="btn sm ghost" href="composeur.html">Composeur</a>
+      <button type="button" class="btn sm" id="nav-btn">Sommaire</button>
     </nav>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <main id="top">
@@ -399,6 +568,20 @@ details.sol .btn{margin-top:10px}
     <li><a href="#exercices">Exercices corrigés</a></li>
     <li><a href="#quiz">Quiz</a></li>
   </ol>
+  <p class="toc-group">Partie 2&nbsp;: aller plus loin</p>
+  <ol class="toc toc2">
+    <li><a href="partie-2.html#sens">Le sens d’action</a></li>
+    <li><a href="partie-2.html#identification">Identifier un procédé</a></li>
+    <li><a href="partie-2.html#formes">Les formes du PID</a></li>
+    <li><a href="partie-2.html#bode">Laplace, Bode et stabilité</a></li>
+    <li><a href="partie-2.html#montages">Cascade, anticipation, partage d’étendue</a></li>
+    <li><a href="partie-2.html#instrumentation">Capteurs et vannes</a></li>
+    <li><a href="partie-2.html#medical">Les appareils médicaux</a></li>
+    <li><a href="partie-2.html#exercices2">Exercices corrigés</a></li>
+    <li><a href="partie-2.html#quiz2">Quiz</a></li>
+  </ol>
+  <p class="toc-group">Outil</p>
+  <ul class="toc toc3"><li><a href="composeur.html">Composeur de boucles&nbsp;: assemble et simule tes propres boucles</a></li></ul>
 </nav>
 
 <section class="ch wrap" id="pourquoi">
@@ -919,6 +1102,10 @@ u := LIMIT(0.0, P + I + D, 100.0);</code></pre>
       <p class="score" id="quiz-score" aria-live="polite"></p>
     </div>
   </form>
+  <div class="part-card">
+    <a class="card" href="partie-2.html"><b>Partie 2&nbsp;: aller plus loin</b><span>Sens d’action, identification sur courbe, formes du PID, Bode et marges, cascade, capteurs et vannes, appareils médicaux.</span></a>
+    <a class="card" href="composeur.html"><b>Composeur de boucles</b><span>Assemble et simule tes propres boucles&nbsp;: procédé, régulateur, actionneur, capteur, cascade, anticipation, partage d’étendue.</span></a>
+  </div>
 </section>
 </main>
 
@@ -940,6 +1127,7 @@ u := LIMIT(0.0, P + I + D, 100.0);</code></pre>
 <button type="button" class="btn primary back-btn" id="back-btn" hidden>Revenir au cours</button>
 
 <script>
+/* ---- pid.js ---- */
 /* Moteur de simulation d'une boucle de régulation (procédé + régulateur TOR, P, PI ou PID).
    Pas de temps fixe, intégration d'Euler ; commande bornée entre 0 et 100 %. */
 const Sim = (() => {
@@ -1038,11 +1226,16 @@ const Sim = (() => {
     if (P.Kint && !P.L) return null;
     const ratio = Kp => {
       const R = run({ proc, mode: 'p', Kp, w: P.y0 + 1, dist: false, noise: false, linear: true, raw: true });
-      const e = R.y.map(y => P.y0 + 1 - y), pk = [];
-      for (let i = 1; i < e.length - 1; i++) if (R.t[i] > P.tStep && e[i] > e[i - 1] && e[i] >= e[i + 1] && Math.abs(e[i]) > 1e-9) pk.push(i);
-      if (pk.length < 4) return { r: 0, T: null };
-      const a = Math.abs(e[pk[1]]), b = Math.abs(e[pk[pk.length - 1]]);
-      return { r: Math.pow(b / a, 1 / (pk.length - 2)), T: (R.t[pk[pk.length - 1]] - R.t[pk[1]]) / (pk.length - 2) };
+      const e = R.y.map(y => P.y0 + 1 - y), ext = [], mx = [];
+      for (let i = 1; i < e.length - 1; i++) if (R.t[i] > P.tStep) {
+        const up = e[i] > e[i - 1] && e[i] >= e[i + 1], dn = e[i] < e[i - 1] && e[i] <= e[i + 1];
+        if (up || dn) ext.push(i); if (up) mx.push(i);
+      }
+      // amplitudes crête à crête successives : insensibles au décalage (erreur statique) de la réponse
+      const amp = []; for (let j = 1; j < ext.length; j++) amp.push(Math.abs(e[ext[j]] - e[ext[j - 1]]));
+      if (amp.length < 6 || !Number.isFinite(amp[amp.length - 1])) return { r: amp.length < 6 ? 0 : 2, T: null };
+      const a = amp[1], b = amp[amp.length - 1];
+      return { r: Math.pow(b / a, 1 / (amp.length - 2)), T: mx.length > 2 ? (R.t[mx[mx.length - 1]] - R.t[mx[1]]) / (mx.length - 2) : null };
     };
     let lo = P.range.Kp[0] / 10, hi = P.range.Kp[1] * 50;
     if (ratio(hi).r < 1) return null;
@@ -1053,7 +1246,7 @@ const Sim = (() => {
   return { PROCS, run, ultimate };
 })();
 
-
+/* ---- app.js ---- */
 /* Cours de régulation PID : simulateur interactif, figures, exercices et quiz. Utilise Sim (pid.js). */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1425,6 +1618,68 @@ $('#quiz-reset').addEventListener('click', () => {
 $$('table.stack').forEach(t => { const th = $$('thead th', t).map(x => x.textContent); $$('tbody tr', t).forEach(tr => [...tr.cells].forEach((td, k) => td.setAttribute('data-label', th[k] || ''))); });
 if (/\.github\.io$/.test(location.hostname)) $('#top-act').insertAdjacentHTML('afterbegin', '<a class="btn sm" href="../">COLIN H-TECH</a>');
 syncControls(); simulate(); figTau(); figBP();
+
+/* ---- nav.js ---- */
+/* Sommaire commun aux pages du cours (tiroir), chapitre en cours, barre de progression et « chapitre suivant ». */
+(() => {
+  const PAGE = document.body.dataset.page || 'index';
+  const NAV = [
+    { title: 'Partie 1 : les bases', page: 'index', href: 'index.html', items: [
+      ['simulateur', 'Le simulateur'], ['pourquoi', '1. Pourquoi réguler'], ['boucle', '2. La boucle et son vocabulaire'], ['tor', '3. Le tout ou rien'],
+      ['p', '4. L’action proportionnelle'], ['i', '5. L’action intégrale'], ['d', '6. L’action dérivée'], ['juger', '7. Juger un réglage'],
+      ['regler', '8. Régler un PID'], ['automate', '9. Le PID dans un automate'], ['vraie-vie', '10. Dans la vraie vie'], ['metiers', '11. Métiers et diplômes'],
+      ['exercices', '12. Exercices corrigés'], ['quiz', '13. Quiz']] },
+    { title: 'Partie 2 : aller plus loin', page: 'partie-2', href: 'partie-2.html', items: [
+      ['sens', '14. Le sens d’action'], ['identification', '15. Identifier un procédé'], ['formes', '16. Les formes du PID'], ['bode', '17. Laplace, Bode et stabilité'],
+      ['montages', '18. Cascade, anticipation, partage d’étendue'], ['instrumentation', '19. Capteurs et vannes'], ['medical', '20. Les appareils médicaux'],
+      ['exercices2', '21. Exercices corrigés'], ['quiz2', '22. Quiz']] },
+    { title: 'Outil', page: 'composeur', href: 'composeur.html', items: [['', 'Composeur de boucles']] }
+  ];
+  const link = (sec, id) => (sec.page === PAGE ? (id ? '#' + id : '#top') : sec.href + (id ? '#' + id : ''));
+  const flat = []; NAV.forEach(s => s.items.forEach(([id, label]) => flat.push({ sec: s, id, label })));
+  const btn = document.getElementById('nav-btn');
+  if (!btn) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'drawer'; wrap.id = 'nav-drawer'; wrap.hidden = true;
+  wrap.innerHTML = `<div class="drawer-back" data-close></div><nav class="drawer-panel" aria-label="Sommaire du cours" tabindex="-1">
+    <div class="drawer-head"><b>Sommaire</b><button type="button" class="btn sm ghost" data-close>Fermer</button></div>
+    ${NAV.map(s => `<p class="drawer-part">${s.title}</p><ul>${s.items.map(([id, label]) => `<li><a href="${link(s, id)}" data-id="${s.page === PAGE ? id : ''}">${label}</a></li>`).join('')}</ul>`).join('')}
+    <p class="drawer-foot"><a href="https://pctadon.github.io/website/">COLIN H-TECH</a></p></nav>`;
+  document.body.appendChild(wrap);
+  btn.setAttribute('aria-controls', 'nav-drawer'); btn.setAttribute('aria-expanded', 'false');
+  const panel = wrap.querySelector('.drawer-panel');
+  function open(o) {
+    wrap.hidden = !o; btn.setAttribute('aria-expanded', String(o)); document.documentElement.classList.toggle('drawer-open', o);
+    if (o) { const on = panel.querySelector('a.on') || panel.querySelector('a'); on.focus({ preventScroll: true }); on.scrollIntoView({ block: 'center' }); } else btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', () => open(wrap.hidden));
+  wrap.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a')) open(false); });
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+
+  /* chapitre en cours et progression */
+  const secs = flat.filter(f => f.sec.page === PAGE && f.id).map(f => ({ f, el: document.getElementById(f.id) })).filter(x => x.el);
+  const bar = document.getElementById('progress');
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    const y = innerHeight * 0.35; let cur = null;
+    for (const s of secs) if (s.el.getBoundingClientRect().top < y) cur = s.f.id;
+    panel.querySelectorAll('a[data-id]').forEach(a => a.classList.toggle('on', !!cur && a.dataset.id === cur));
+    if (bar) { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+
+  /* « chapitre suivant » à la fin de chaque chapitre */
+  document.querySelectorAll('section.ch[id]').forEach(sec => {
+    const k = flat.findIndex(f => f.sec.page === PAGE && f.id === sec.id), nx = k >= 0 ? flat[k + 1] : null;
+    if (!nx) return;
+    const p = document.createElement('p'); p.className = 'next-ch';
+    p.innerHTML = `<a href="${link(nx.sec, nx.id)}">Chapitre suivant : ${nx.label.replace(/^\d+\.\s*/, '')}</a>`;
+    if (!nx.id) p.firstChild.textContent = 'Ensuite : le composeur de boucles';
+    sec.appendChild(p);
+  });
+})();
 
 </script>
 </body>

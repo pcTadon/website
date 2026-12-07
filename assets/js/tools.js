@@ -340,3 +340,35 @@
   function init() { initConfigurator(); initConverter(); initOhm(); initResistor(); initIP(); initQuiz(); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* Outils : un seul outil ouvert à la fois, choisi dans la grille ; les liens outils.html#factures restent valables */
+(function toolPicker() {
+  const grid = document.querySelector("[data-tool-grid]"), view = document.getElementById("outil-ouvert");
+  if (!grid || !view) return;
+  const tools = Array.from(view.querySelectorAll(".tool[id]")), ids = tools.map(t => t.id);
+  const smooth = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function show(id, scroll) {
+    const ok = ids.indexOf(id) >= 0;
+    view.hidden = !ok;
+    tools.forEach(t => { t.hidden = t.id !== id; });
+    grid.querySelectorAll("[data-open]").forEach(a => { if (a.dataset.open === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (!ok) return;
+    window.dispatchEvent(new Event("resize"));
+    if (scroll) {
+      const h = document.getElementById(id).querySelector("h2");
+      view.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+  }
+  grid.addEventListener("click", e => {
+    const a = e.target.closest("[data-open]"); if (!a) return;
+    e.preventDefault(); history.pushState(null, "", "#" + a.dataset.open); show(a.dataset.open, true);
+  });
+  view.querySelector("[data-close-tool]").addEventListener("click", () => {
+    history.pushState(null, "", location.pathname + location.search); show(null);
+    document.getElementById("choisir").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  });
+  addEventListener("hashchange", () => show(location.hash.slice(1), true));
+  addEventListener("popstate", () => show(location.hash.slice(1), false));
+  if (location.hash) setTimeout(() => show(location.hash.slice(1), true), 60);
+})();
