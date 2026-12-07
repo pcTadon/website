@@ -1794,7 +1794,9 @@ const Schem = (() => {
     switch (p.type) {
       case 'R': x = `Loi d’Ohm : U = R × I = ${fR(p.R)} × ${fI(ai)} = ${fU(av)}. Puissance : P = U × I = ${fP(av * ai)}, pour ${fP(p.Pmax)} au maximum.`; break;
       case 'LAMP': { const Rl = p.Un * p.Un / p.Pn; x = rp.state.burnt ? 'La lampe a grillé : son filament est coupé, plus aucun courant ne passe.' : `Résistance de la lampe : R = Un² ÷ Pn = ${fU(p.Un)}² ÷ ${fP(p.Pn)} = ${fR(Rl)}. Elle reçoit ${fP(av * ai)}, soit ${Math.round(100 * av * ai / p.Pn)} % de sa puissance nominale.`; break; }
-      case 'V': x = `Le générateur fournit P = U × I = ${fU(av)} × ${fI(ai)} = ${fP(av * ai)}. Sa tension à vide est E = ${fU(p.U)} ; en débitant, il perd r × I = ${fR(p.r)} × ${fI(ai)} = ${fU(p.r * ai)} dans sa résistance interne.`; break;
+      case 'V': x = v * i > 1e-12
+        ? `Ici, le générateur reçoit de l’énergie : P = U × I = ${fU(av)} × ${fI(ai)} = ${fP(av * ai)}. Le courant entre par sa borne +, comme dans une batterie qu’on recharge. Sa tension à vide est E = ${fU(p.U)} ; à ses bornes, on lit E + r × I = ${fU(p.U)} + ${fR(p.r)} × ${fI(ai)} = ${eng(p.U + p.r * ai, 'V', 5)}.`
+        : `Le générateur fournit P = U × I = ${fU(av)} × ${fI(ai)} = ${fP(av * ai)}. Sa tension à vide est E = ${fU(p.U)} ; en débitant, il perd r × I = ${fR(p.r)} × ${fI(ai)} = ${fU(p.r * ai)} dans sa résistance interne.`; break;
       case 'AC': x = `Tension efficace ${fU(p.U)}, soit une crête de ${fU(p.U * Math.SQRT2)} (U × √2), à ${eng(p.f, 'Hz')} : une période dure ${eng(1 / p.f, 's')}.`; break;
       case 'C': x = `Charge stockée : Q = C × U = ${eng(p.C, 'F')} × ${fU(av)} = ${eng(p.C * av, 'C')}. Énergie : ½ C U² = ${eng(0.5 * p.C * v * v, 'J')}. Le courant n’existe que pendant que la tension change.`; break;
       case 'L': x = `Énergie stockée : ½ L I² = ${eng(0.5 * p.L * i * i, 'J')}. Une bobine s’oppose aux variations du courant : en continu établi, elle se comporte comme un fil.`; break;
@@ -1882,7 +1884,9 @@ const Schem = (() => {
     }
     if (E.power && E.power.gen.length) {
       const pg = E.power.gen.reduce((s, x) => s + x.P, 0), pr = E.power.rec.reduce((s, x) => s + x.P, 0), pi = E.power.gen.reduce((s, x) => s + x.Pi, 0);
-      h += `<h3>Bilan de puissance</h3><p>${nb(`Les générateurs fournissent ${fP(pg + pi)}, dont ${fP(pi)} perdus dans leur résistance interne. Les récepteurs consomment ${E.power.rec.map(x => `${fP(x.P)} (${x.p.label})`).join(' + ') || '0 W'}, soit ${fP(pr)} : rien ne se perd, rien ne se crée.`)}</p>`;
+      const gl = E.power.gen.map(x => ({ l: x.p.label, Pe: x.P + x.Pi })), rc = gl.filter(x => x.Pe < -1e-9);
+      const det = gl.length < 2 ? '' : `${gl.map(x => x.Pe < -1e-9 ? `${x.l} reçoit ${fP(-x.Pe)}` : `${x.l} fournit ${fP(x.Pe)}`).join(', ')}${rc.length ? ` : le courant entre dans ${rc.map(x => x.l).join(' et ')} par la borne +, comme dans une batterie qu’on recharge` : ''}. Au total, l`;
+      h += `<h3>Bilan de puissance</h3><p>${nb(`${det || 'L'}es générateurs fournissent ${fP(pg + pi)}, dont ${fP(pi)} perdus dans leur résistance interne. Les récepteurs consomment ${E.power.rec.map(x => `${fP(x.P)} (${x.p.label})`).join(' + ') || '0 W'}, soit ${fP(pr)} : rien ne se perd, rien ne se crée.`)}</p>`;
     }
     box.innerHTML = h;
   }
