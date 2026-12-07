@@ -202,7 +202,8 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;pa
 .toc{counter-reset:toc}
 .toc li{counter-increment:toc}
 .toc a::before{content:counter(toc) ". ";color:var(--ink-3)}
-.toc.toc2{counter-reset:toc 13}
+.toc.toc2{counter-reset:toc 17}
+.toc.toc4{counter-reset:toc 29}
 .toc.toc3 a::before{content:none}
 .toc-wrap .toc-group{margin:16px 0 0}
 .ch h3{font-size:19px;line-height:1.3;margin:20px 0 6px}
@@ -661,9 +662,93 @@ ul.tips li{margin:5px 0}
 .legend-txt .sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
 .legend-txt .sw.k{border-color:var(--ink-2)}.legend-txt .sw.r{border-color:var(--c-p)}.legend-txt .sw.g{border-color:var(--c-i)}.legend-txt .sw.b{border-color:var(--c-y)}
 
+/* ---------- partie 3 : schémas de commande, logique, compteurs, capteurs ---------- */
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
+.stack-gap{margin-top:16px}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+table.mini-t{min-width:0;width:auto}
+table.mini-t td:first-child{min-width:0}
+table.jobs.mini-t th,table.jobs.mini-t td{padding:7px 12px}
+.sch-h{font:600 14px var(--f-ui);fill:var(--ink)}
+.sch-t{font:600 13px var(--f-ui);fill:var(--ink)}
+.sch-s{font:500 12px var(--f-num);fill:var(--ink-2)}
+.sch-m{font:600 16px var(--f-ui);fill:var(--ink)}
+.sch-j{fill:var(--ink)}
+.sch2{display:flex;gap:6px;align-items:flex-start}
+.sch2 svg.sch-p{flex:0 0 40%;width:40%;height:auto}
+.sch2 svg.sch-c{flex:1 1 auto;width:56%;height:auto}
+@media (max-width:560px){.sch2{flex-direction:column;align-items:center}.sch2 svg.sch-p{width:min(100%,240px);flex:none}.sch2 svg.sch-c{width:min(100%,330px);flex:none}}
+.am-fig svg,.lg-fig svg,.pn-fig svg,.cpl-fig svg,.cnt-fig svg{display:block;width:100%;height:auto}
+.sch2 [data-tag]{cursor:pointer}
+.sch2 [data-tag].hl .sc-l,.sch2 [data-tag].hl .sc-b{stroke:var(--accent);stroke-width:3}
+.sch2 [data-tag].hl text{fill:var(--accent)}
+.sch-txt{margin:4px 0 0;font-size:15px;min-height:4.8em}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2);font-weight:600}
+.cw{fill:none;stroke:var(--ink-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cw.on{stroke:var(--accent);stroke-width:3.2}
+.coil{fill:var(--surface);stroke:var(--ink);stroke-width:2.2}
+.coil.on{fill:var(--accent-2);stroke:var(--accent)}
+.lamp{fill:var(--surface);stroke:var(--ink);stroke-width:2.2}
+.lamp.go{fill:#46C97A;stroke:var(--ok)}
+.lamp.bad{fill:#F2685C;stroke:var(--bad)}
+.am-fig{margin-top:8px}
+.am-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.am-push{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.am-push.go{border-color:var(--ok);color:var(--ok);font-weight:600}
+.am-push.stop{border-color:var(--bad);color:var(--bad);font-weight:600}
+.am-push.go.down{background:var(--ok-bg)}
+.am-push.stop.down{background:var(--bad-bg)}
+.am-push.down{transform:translateY(1px)}
+.am-btns .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2)}
+.am-btns .btn[data-t="f1"][aria-pressed="true"]{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.am-state{display:inline-block;margin:8px 0 2px;padding:4px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.am-state.run{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.cpl-gap{margin-top:8px}
+.cpl-fig{max-width:360px;margin:10px 0 2px}
+.cpl-plate{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
+.cpl-t{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.cpl-bar{fill:var(--c-u);opacity:.9}
+.cpl-bar.bad{fill:var(--bad)}
+.lg-sym{font:600 22px var(--f-num);fill:var(--ink)}
+.lg-led{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.lg-led.on{fill:var(--accent);stroke:var(--accent)}
+.lg-fig{margin-top:8px}
+.lg-in{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.lg-in .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lg-tt tr.on td{background:var(--accent-2);font-weight:600}
+.km-grid{position:relative;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:5px;max-width:420px;margin:6px 0}
+.km-h{font:600 13px var(--f-num);color:var(--ink-2);display:flex;align-items:center;justify-content:center;padding:2px 6px}
+.km-corner{font-size:12px;white-space:nowrap}
+.km-c{position:relative;min-height:48px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font:600 20px var(--f-num);color:var(--ink-3);cursor:pointer;padding:0}
+.km-c.v1{color:var(--ink);background:var(--accent-2)}
+.km-c.v2{color:var(--c-u)}
+.km-c small{position:absolute;right:6px;bottom:2px;font:500 10.5px var(--f-num);color:var(--ink-3)}
+.km-ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.km-g{fill:none;stroke-width:2.6}
+.km-g.g0{stroke:var(--c-y)}.km-g.g1{stroke:var(--c-u)}.km-g.g2{stroke:var(--c-i)}.km-g.g3{stroke:var(--c-d)}.km-g.g4{stroke:var(--c-p)}
+.km-act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.km-act .btn.ghost{display:inline-flex;border-color:var(--line)}
+.km-eq{font:600 21px var(--f-num);margin:10px 0 2px}
+.cnt-fig{margin-top:8px}
+.cnt-w{fill:none;stroke:var(--c-y);stroke-width:2.2;stroke-linejoin:round}
+.cnt-w.clk{stroke:var(--ink-2)}
+.cnt-val{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
+.cnt-val b{font:600 34px var(--f-num)}
+.cnt-val span{font:500 15px var(--f-num);color:var(--ink-2)}
+.cnt-act{display:flex;flex-wrap:wrap;gap:8px}
+.cnt-act .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2)}
+.pn-fig{margin-top:8px}
+.pn-box{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
+.cw.bn{stroke:#8B5A2B}.cw.bu{stroke:#2F6FD6}.cw.bk{stroke:var(--ink)}
+.cw.bn,.cw.bu,.cw.bk{opacity:.7;stroke-width:2.6}
+.cw.bn.on,.cw.bu.on,.cw.bk.on{opacity:1;stroke-width:4.2}
+.pn-led{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pn-led.on{fill:#46C97A;stroke:var(--ok)}
+.pn-part{fill:var(--c-u);opacity:.85}
+
 </style>
 <title>Électricité et électronique</title>
-<meta name="description" content="Cours interactif d’électricité : courant, tension, loi d’Ohm, puissance, série et parallèle, Kirchhoff, condensateurs, alternatif, triphasé, moteurs et sécurité électrique en Belgique, avec circuits calculés en direct, exercices corrigés et quiz.">
+<meta name="description" content="Cours interactif d’électricité : courant, tension, loi d’Ohm, puissance, série et parallèle, Kirchhoff, Thévenin et Norton, condensateurs, alternatif, triphasé, magnétisme, moteurs et sécurité électrique en Belgique, avec circuits calculés en direct, exercices corrigés et quiz.">
 </head>
 <body data-page="index">
 <header class="top">
@@ -684,7 +769,7 @@ ul.tips li{margin:5px 0}
 <main id="top">
 <section class="hero wrap">
   <h1>Électricité et électronique</h1>
-  <p>De la pile à la prise de courant, du moteur à la LED&nbsp;: ce cours part de zéro et va jusqu’au triphasé et à l’électronique. Chaque circuit est calculé en direct, chaque formule est appliquée sur un exemple, et un simulateur te laisse monter tes propres circuits.</p>
+  <p>De la pile à la prise de courant, du moteur à la LED&nbsp;: ce cours part de zéro et va jusqu’au triphasé, à l’électronique, aux automatismes câblés et à la logique numérique. Chaque circuit est calculé en direct, chaque formule est appliquée sur un exemple, et un simulateur te laisse monter tes propres circuits.</p>
   <p class="toc-group">Partie 1&nbsp;: électricité</p>
   <ol class="toc">
     <li><a href="#courant">Courant, tension, résistance</a></li>
@@ -693,10 +778,12 @@ ul.tips li{margin:5px 0}
     <li><a href="#serie-parallele">Série et parallèle</a></li>
     <li><a href="#kirchhoff">Les lois de Kirchhoff</a></li>
     <li><a href="#generateurs">Générateurs réels</a></li>
+    <li><a href="#theoremes">Superposition, Thévenin et Norton</a></li>
     <li><a href="#condensateur">Condensateurs et bobines</a></li>
     <li><a href="#alternatif">Le courant alternatif</a></li>
     <li><a href="#impedance">Impédance et puissances</a></li>
     <li><a href="#triphase">Le triphasé</a></li>
+    <li><a href="#magnetisme">Magnétisme et induction</a></li>
     <li><a href="#machines">Transformateurs et moteurs</a></li>
     <li><a href="#securite">Sécurité électrique</a></li>
     <li><a href="#metiers">Métiers et formations</a></li>
@@ -717,6 +804,21 @@ ul.tips li{margin:5px 0}
     <li><a href="electronique.html#medical">L’électronique médicale</a></li>
     <li><a href="electronique.html#exercices2">Exercices corrigés</a></li>
     <li><a href="electronique.html#quiz2">Quiz</a></li>
+  </ol>
+  <p class="toc-group">Partie 3&nbsp;: électricité industrielle et électronique numérique</p>
+  <ol class="toc toc4">
+    <li><a href="industrie-numerique.html#schemas">Lire un schéma électrique</a></li>
+    <li><a href="industrie-numerique.html#contacteurs">Relais, contacteurs et auto-maintien</a></li>
+    <li><a href="industrie-numerique.html#moteurs">Démarrer et protéger un moteur</a></li>
+    <li><a href="industrie-numerique.html#puissance-elec">L’électronique de puissance</a></li>
+    <li><a href="industrie-numerique.html#comparateurs">Comparateur, Schmitt et intégrateur</a></li>
+    <li><a href="industrie-numerique.html#ne555">Oscillateurs et NE555</a></li>
+    <li><a href="industrie-numerique.html#logique">Portes logiques et algèbre de Boole</a></li>
+    <li><a href="industrie-numerique.html#karnaugh">Les tableaux de Karnaugh</a></li>
+    <li><a href="industrie-numerique.html#bascules">Bascules, compteurs et registres</a></li>
+    <li><a href="industrie-numerique.html#microcontroleurs">Microcontrôleurs et entrées-sorties</a></li>
+    <li><a href="industrie-numerique.html#exercices3">Exercices corrigés</a></li>
+    <li><a href="industrie-numerique.html#quiz3">Quiz</a></li>
   </ol>
   <p class="toc-group">Outil</p>
   <ul class="toc toc3"><li><a href="simulateur.html">Simulateur de circuits&nbsp;: monte et calcule tes propres circuits</a></li></ul>
@@ -775,7 +877,7 @@ ul.tips li{margin:5px 0}
         <div class="row3"><label class="fld"><span>Longueur</span><span class="inp"><input id="fil-l" value="20" inputmode="decimal" autocomplete="off"><i>m</i></span></label><label class="fld"><span>Section</span><span class="inp"><input id="fil-s" value="1,5" inputmode="decimal" autocomplete="off"><i>mm²</i></span></label><label class="fld"><span>Métal</span><select class="sel" id="fil-m"><option>cuivre</option><option>aluminium</option><option>fer</option><option>nichrome</option></select></label></div>
         <p class="hint" id="fil-out" aria-live="polite"></p>
       </div>
-      <p class="note"><b>Dans la vraie vie.</b> Une rallonge trop longue et trop fine chauffe et fait chuter la tension&nbsp;: c’est pour ça que la section des câbles dépend du courant (chapitre 12). Pour lire la valeur d’une résistance à anneaux, utilise <a href="../outils.html#resistances">l’outil code couleur</a> du site.</p>
+      <p class="note"><b>Dans la vraie vie.</b> Une rallonge trop longue et trop fine chauffe et fait chuter la tension&nbsp;: c’est pour ça que la section des câbles dépend du courant (chapitre 14). Pour lire la valeur d’une résistance à anneaux, utilise <a href="../outils.html#resistances">l’outil code couleur</a> du site.</p>
     </div>
     <div>
       <div class="card live-card"><h3>Change U et R</h3><div id="lv-ohm"></div></div>
@@ -884,7 +986,7 @@ ul.tips li{margin:5px 0}
       <p>Un générateur réel se représente par une force électromotrice E, sa tension à vide, en série avec une petite résistance interne r.</p>
       <div class="formula">U = E − r × I<small>À vide (I = 0), U = E. En court-circuit (U = 0), I = Icc = E ÷ r&nbsp;: le courant maximal, dangereux pour la pile et pour les fils.</small></div>
       <p><b>Associer des piles.</b> En série, les tensions s’additionnent&nbsp;: quatre piles de 1,5&nbsp;V donnent 6&nbsp;V. En parallèle, la tension reste la même, mais l’ensemble peut fournir plus de courant, à condition que les piles soient identiques.</p>
-      <p><b>Le théorème de Thévenin.</b> Vu de deux bornes, tout circuit linéaire se comporte comme un générateur Eth en série avec une résistance Rth. On peut ainsi étudier une charge sans recalculer tout le circuit.</p>
+      <p><b>Et un circuit entier&nbsp;?</b> Vu de deux bornes, tout un circuit linéaire se comporte lui aussi comme un générateur réel&nbsp;: c’est le théorème de Thévenin, au <a href="#theoremes">chapitre suivant</a>.</p>
     </div>
     <div class="card">
       <div class="chart small" id="gen-chart" tabindex="0" role="img" aria-label="Tension et puissance d’un générateur réel en fonction du courant"></div>
@@ -901,8 +1003,41 @@ ul.tips li{margin:5px 0}
   </article>
 </section>
 
+<section class="ch wrap" id="theoremes">
+  <h2>7. Superposition, Thévenin et Norton</h2>
+  <p class="lead">Trois outils pour calculer un circuit sans écrire tout le système d’équations&nbsp;: additionner l’effet de chaque source, ou remplacer tout un réseau par un seul générateur équivalent.</p>
+  <div class="cols">
+    <div>
+      <h3>La superposition</h3>
+      <p>Dans un circuit linéaire (résistances, condensateurs, bobines et sources), l’effet de plusieurs sources est la somme des effets de chaque source agissant seule. Pour «&nbsp;éteindre&nbsp;» une source de tension, on la remplace par un fil&nbsp;; une source de courant, par un circuit ouvert.</p>
+      <p class="note"><b>Attention.</b> On additionne des courants et des tensions, jamais des puissances&nbsp;: la puissance varie comme le carré du courant.</p>
+      <h3>Le théorème de Thévenin</h3>
+      <p>Vu de deux bornes A et B, tout circuit linéaire se comporte comme une source Eth en série avec une résistance Rth&nbsp;:</p>
+      <ol>
+        <li><b>Eth</b>&nbsp;: la tension entre A et B, charge débranchée (à vide).</li>
+        <li><b>Rth</b>&nbsp;: la résistance vue entre A et B quand on éteint toutes les sources.</li>
+        <li>Le courant dans une charge R vaut alors I = Eth ÷ (Rth + R).</li>
+      </ol>
+      <h3>Le théorème de Norton</h3>
+      <p>Le même circuit équivaut aussi à une source de courant IN en parallèle avec RN = Rth. IN est le courant de court-circuit entre A et B&nbsp;: IN = Eth ÷ Rth. On passe de l’un à l’autre en une ligne.</p>
+      <h3>Le théorème de Millman</h3>
+      <p>Quand plusieurs branches, chacune faite d’un générateur E et d’une résistance R en série, arrivent au même nœud, la tension de ce nœud vaut&nbsp;:</p>
+      <div class="formula">V = (Σ E ÷ R) ÷ (Σ 1 ÷ R)<small>Une branche sans générateur compte avec E = 0. Pour le circuit à deux générateurs du chapitre 5&nbsp;: V = (12 ÷ 100 + 6 ÷ 220) ÷ (1 ÷ 100 + 1 ÷ 220 + 1 ÷ 330) ≈ 8,38&nbsp;V, en une seule ligne.</small></div>
+      <p class="note"><b>Dans la vraie vie.</b> Thévenin explique pourquoi une batterie fatiguée s’effondre quand on démarre la voiture&nbsp;: sa résistance interne a grandi. Il dit aussi qu’un appareil de mesure doit avoir une résistance d’entrée très grande devant le Rth du circuit mesuré, sinon il fausse la mesure.</p>
+    </div>
+    <div class="card live-card"><h3>Le même courant, deux circuits</h3><div id="lv-thev"></div></div>
+  </div>
+  <article class="card exo mini" data-hint="Eth : la tension à vide du diviseur. Rth : éteins la source (un fil), les deux résistances se retrouvent en parallèle.">
+    <h3>À toi</h3>
+    <p>Un diviseur de deux résistances de 1&nbsp;kΩ est alimenté sous 10&nbsp;V. Vu de la sortie, aux bornes de la résistance du bas, que valent Eth et Rth&nbsp;?</p>
+    <div class="answer"><label>Eth <input class="num" data-ans="5" data-tol="0.01" inputmode="decimal" autocomplete="off"></label><span class="unit">V</span><label>Rth <input class="num" data-ans="500" data-tol="1" inputmode="decimal" autocomplete="off"></label><span class="unit">Ω</span><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><ol><li>À vide, le diviseur donne Eth = 10 × 1 ÷ 2 = <b>5&nbsp;V</b>.</li><li>Source éteinte, elle devient un fil&nbsp;: vues de la sortie, les deux résistances sont en parallèle. Rth = 1&nbsp;kΩ // 1&nbsp;kΩ = <b>500&nbsp;Ω</b>.</li><li>Une charge de 500&nbsp;Ω recevrait donc 5 × 500 ÷ 1 000 = 2,5&nbsp;V.</li></ol></details>
+  </article>
+</section>
+
 <section class="ch wrap" id="condensateur">
-  <h2>7. Condensateurs et bobines</h2>
+  <h2>8. Condensateurs et bobines</h2>
   <p class="lead">Le condensateur stocke des charges, la bobine stocke de l’énergie dans un champ magnétique. Tous deux font évoluer les circuits dans le temps.</p>
   <div class="cols">
     <div>
@@ -933,14 +1068,14 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="alternatif">
-  <h2>8. Le courant alternatif</h2>
+  <h2>9. Le courant alternatif</h2>
   <p class="lead">Le réseau fournit une tension qui change de sens cent fois par seconde&nbsp;: le courant alternatif sinusoïdal.</p>
   <div class="cols">
     <div>
       <div class="formula">u(t) = Û × sin(2π × f × t)<small>Û&nbsp;: valeur crête. f&nbsp;: fréquence, en hertz (Hz). T = 1 ÷ f&nbsp;: période. En Europe, f = 50&nbsp;Hz, donc T = 20&nbsp;ms.</small></div>
       <div class="formula">U = Û ÷ √2<small>U&nbsp;: valeur efficace, celle qu’affiche un multimètre et qu’on écrit sur les appareils. 230&nbsp;V efficaces correspondent à une crête de 325&nbsp;V.</small></div>
       <p>La valeur efficace est la tension continue qui chaufferait autant une résistance. Avec elle, P = U × I reste vrai en alternatif pour une résistance.</p>
-      <p><b>Pourquoi l’alternatif&nbsp;?</b> Parce qu’un transformateur élève ou abaisse facilement sa tension (chapitre 11). On transporte l’énergie en très haute tension pour réduire le courant, donc les pertes R × I² dans les lignes, puis on l’abaisse près des maisons.</p>
+      <p><b>Pourquoi l’alternatif&nbsp;?</b> Parce qu’un transformateur élève ou abaisse facilement sa tension (chapitre 13). On transporte l’énergie en très haute tension pour réduire le courant, donc les pertes R × I² dans les lignes, puis on l’abaisse près des maisons.</p>
       <p><b>Lire un oscilloscope.</b> On compte les carreaux verticaux pour la tension (en volts par carreau) et les carreaux horizontaux pour le temps (en millisecondes par carreau). La période se lit entre deux sommets.</p>
     </div>
     <div class="card">
@@ -959,7 +1094,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="impedance">
-  <h2>9. Impédance et puissances en alternatif</h2>
+  <h2>10. Impédance et puissances en alternatif</h2>
   <p class="lead">En alternatif, bobines et condensateurs s’opposent au courant sans le consommer, et décalent le courant par rapport à la tension.</p>
   <div class="scroll">
     <table class="jobs stack tf-table">
@@ -996,7 +1131,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="triphase">
-  <h2>10. Le triphasé</h2>
+  <h2>11. Le triphasé</h2>
   <p class="lead">L’industrie et le réseau utilisent trois tensions alternatives décalées d’un tiers de période&nbsp;: le triphasé.</p>
   <div class="cols">
     <div>
@@ -1025,8 +1160,42 @@ ul.tips li{margin:5px 0}
   </article>
 </section>
 
+<section class="ch wrap" id="magnetisme">
+  <h2>12. Magnétisme et induction</h2>
+  <p class="lead">Un courant crée un champ magnétique, et un champ magnétique qui varie crée une tension. Ces deux effets collent les relais, font tourner les moteurs et fonctionner les transformateurs et les IRM.</p>
+  <div class="cols">
+    <div>
+      <h3>Le champ magnétique</h3>
+      <p>Le champ magnétique B se mesure en teslas (T). Le champ terrestre vaut environ 50 µT&nbsp;; une IRM d’hôpital crée 1,5 T ou 3 T, soit 30 000 à 60 000 fois plus.</p>
+      <p>Tout courant crée un champ autour de lui. Enroulé en bobine, le fil concentre ce champ&nbsp;; un noyau de fer le multiplie encore par des centaines ou des milliers, jusqu’à ce que le fer sature, vers 1,5 à 2 T. C’est l’<b>électroaimant</b> des relais, des contacteurs, des gâches électriques et des électrovannes.</p>
+      <div class="formula">B = µ0 × N × I ÷ ℓ<small>Bobine longue sans noyau&nbsp;: N spires, courant I, longueur ℓ&nbsp;; µ0 = 4π × 10⁻⁷. Exemple&nbsp;: 500 spires et 0,5&nbsp;A sur 5&nbsp;cm donnent 6,3 mT.</small></div>
+      <h3>La force de Laplace</h3>
+      <p>Un conducteur parcouru par un courant et placé dans un champ subit une force. C’est elle qui fait tourner les moteurs et vibrer la membrane d’un haut-parleur.</p>
+      <div class="formula">F = B × I × L<small>Conducteur de longueur L perpendiculaire au champ. Avec 0,5 T, 10&nbsp;A et 20&nbsp;cm&nbsp;: F = 1 N.</small></div>
+      <h3>L’induction</h3>
+      <p>Le flux Φ = B × S mesure le champ qui traverse une spire de surface S&nbsp;; il s’exprime en webers (Wb). Quand ce flux varie, une tension apparaît aux bornes de la bobine&nbsp;: c’est la loi de Faraday. Cette tension s’oppose à la variation qui la crée&nbsp;: c’est la loi de Lenz.</p>
+      <div class="formula">e = −N × ΔΦ ÷ Δt<small>Plus la variation est rapide et plus il y a de spires, plus la tension est grande.</small></div>
+      <p>L’induction fait fonctionner l’alternateur des centrales, le transformateur (chapitre suivant), la plaque à induction, le chargeur sans fil et le détecteur de proximité inductif des machines. Elle explique aussi la surtension d’une bobine qu’on coupe (chapitre 8).</p>
+      <p class="note"><b>À l’hôpital.</b> Dans une IRM, le champ permanent attire violemment tout objet en fer&nbsp;: une paire de ciseaux devient un projectile. Les gradients, des champs qui varient très vite, induisent de petits courants dans le corps du patient et peuvent stimuler ses nerfs. C’est pourquoi l’accès à la salle suit des règles strictes.</p>
+    </div>
+    <div class="card">
+      <h3>Un aimant traverse une bobine</h3>
+      <div class="chart small" id="ind-chart" tabindex="0" role="img" aria-label="Flux et tension induite quand un aimant traverse une bobine"></div>
+      <div class="lv-ctl" id="ind-ctl"></div>
+      <div id="ind-txt" aria-live="polite"></div>
+    </div>
+  </div>
+  <article class="card exo mini" data-hint="e = N × ΔΦ ÷ Δt, en valeur absolue.">
+    <h3>À toi</h3>
+    <p>Le flux dans une bobine de 200 spires passe de 0 à 5 mWb en 0,1&nbsp;s. Quelle tension apparaît à ses bornes&nbsp;?</p>
+    <div class="answer"><label>e <input class="num" data-ans="10" data-tol="0.05" inputmode="decimal" autocomplete="off"></label><span class="unit">V</span><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>e = 200 × 0,005 ÷ 0,1 = <b>10&nbsp;V</b>. Si le flux redescend à 0 aussi vite, la tension change de signe&nbsp;: −10&nbsp;V. C’est ce qui se passe quand un aimant entre dans la bobine puis en ressort.</p></details>
+  </article>
+</section>
+
 <section class="ch wrap" id="machines">
-  <h2>11. Transformateurs et moteurs</h2>
+  <h2>13. Transformateurs et moteurs</h2>
   <p class="lead">Le transformateur change la tension&nbsp;; le moteur transforme l’énergie électrique en mouvement.</p>
   <div class="cols">
     <div>
@@ -1061,7 +1230,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="securite">
-  <h2>12. Sécurité électrique</h2>
+  <h2>14. Sécurité électrique</h2>
   <p class="lead">Le courant devient dangereux dès quelques dizaines de milliampères. Les protections d’une installation existent pour les personnes autant que pour les biens.</p>
   <div class="cols">
     <div>
@@ -1140,7 +1309,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="metiers">
-  <h2>13. Métiers et formations</h2>
+  <h2>15. Métiers et formations</h2>
   <p class="lead">L’électricité et l’électronique mènent à des métiers très demandés, du chantier à l’hôpital. Voici les principaux en Belgique francophone.</p>
   <div class="scroll">
     <table class="jobs stack">
@@ -1170,7 +1339,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="exercices">
-  <h2>14. Exercices corrigés</h2>
+  <h2>16. Exercices corrigés</h2>
   <p class="lead">Calcule, vérifie, puis compare ta démarche avec la correction. Beaucoup se refont dans le simulateur.</p>
   <div class="exos">
   <article class="card exo" data-hint="Commence par R2 // R3 = (R2 × R3) ÷ (R2 + R3), ajoute R1, puis I = U ÷ Req.">
@@ -1234,12 +1403,26 @@ ul.tips li{margin:5px 0}
     <p class="fb" aria-live="polite"></p>
     <details class="sol"><summary>Voir la correction</summary><p>E = 2 × 5 × 30 = <b>300&nbsp;kWh</b>&nbsp;; coût = 300 × 0,30 = <b>90&nbsp;€</b>.</p></details>
   </article>
+  <article class="card exo" data-hint="L’appareil et la résistance interne du capteur forment un diviseur : U = Eth × Rentrée ÷ (Rth + Rentrée).">
+    <h3>Exercice 9. L’appareil fausse-t-il la mesure&nbsp;?</h3>
+    <p>Un capteur se comporte comme un générateur de Thévenin&nbsp;: Eth = 2&nbsp;V et Rth = 10&nbsp;kΩ. On lit sa tension avec un appareil dont la résistance d’entrée vaut 90&nbsp;kΩ, puis avec un multimètre de 10&nbsp;MΩ. Quelles tensions lit-on&nbsp;?</p>
+    <div class="answer"><label>90&nbsp;kΩ <input class="num" data-ans="1.8" data-tol="0.005" inputmode="decimal" autocomplete="off"></label><span class="unit">V</span><label>10&nbsp;MΩ <input class="num" data-ans="1.998" data-tol="0.0015" inputmode="decimal" autocomplete="off"></label><span class="unit">V</span><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><ol><li>Avec 90&nbsp;kΩ&nbsp;: U = 2 × 90 ÷ (10 + 90) = <b>1,8&nbsp;V</b>, une erreur de 10&nbsp;%.</li><li>Avec 10&nbsp;MΩ&nbsp;: U = 2 × 10 000 ÷ 10 010 ≈ <b>1,998&nbsp;V</b>, une erreur de 0,1&nbsp;%.</li><li>Règle pratique&nbsp;: la résistance d’entrée doit valoir au moins cent fois Rth.</li></ol></details>
+  </article>
+  <article class="card exo" data-hint="Éteins E2 (un fil) et calcule la tension du nœud, puis éteins E1 ; additionne. Ou applique Millman.">
+    <h3>Exercice 10. Deux sources, une superposition</h3>
+    <p>E1 = 10&nbsp;V alimente un nœud à travers R1 = 1&nbsp;kΩ, E2 = 5&nbsp;V à travers R2 = 1&nbsp;kΩ, et R3 = 1&nbsp;kΩ relie ce nœud à la masse. Quelle est la tension du nœud&nbsp;?</p>
+    <div class="answer"><label>V <input class="num" data-ans="5" data-tol="0.02" inputmode="decimal" autocomplete="off"></label><span class="unit">V</span><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><ol><li>E1 seule&nbsp;: R2 et R3 sont en parallèle (500&nbsp;Ω), V1 = 10 × 500 ÷ 1 500 ≈ 3,33&nbsp;V.</li><li>E2 seule&nbsp;: de même, V2 = 5 × 500 ÷ 1 500 ≈ 1,67&nbsp;V.</li><li>Ensemble&nbsp;: V = 3,33 + 1,67 = <b>5&nbsp;V</b>. Millman donne la même chose en une ligne&nbsp;: (10 ÷ 1 k + 5 ÷ 1 k) ÷ (3 ÷ 1 k) = 5&nbsp;V.</li></ol></details>
+  </article>
   </div>
 </section>
 
 <section class="ch wrap" id="quiz">
-  <h2>15. Quiz</h2>
-  <p class="lead">Dix questions pour vérifier que l’essentiel est acquis.</p>
+  <h2>17. Quiz</h2>
+  <p class="lead">Douze questions pour vérifier que l’essentiel est acquis.</p>
   <form class="quiz" id="quiz-form">
     <fieldset class="card q"><legend>1. En quelle unité mesure-t-on l’intensité du courant&nbsp;?</legend>
       <div class="opts"><label><input type="radio" name="q1" value="a"> le volt</label><label><input type="radio" name="q1" value="b" data-correct> l’ampère</label><label><input type="radio" name="q1" value="c"> le watt</label></div>
@@ -1271,6 +1454,12 @@ ul.tips li{margin:5px 0}
     <fieldset class="card q"><legend>10. En Belgique, le conducteur vert-jaune est…</legend>
       <div class="opts"><label><input type="radio" name="q10" value="a"> le neutre</label><label><input type="radio" name="q10" value="b"> une phase</label><label><input type="radio" name="q10" value="c" data-correct> le conducteur de protection, relié à la terre</label></div>
       <p class="why" hidden>Le vert-jaune est réservé à la terre&nbsp;; le neutre est bleu.</p></fieldset>
+    <fieldset class="card q"><legend>11. Pour calculer Rth, que fait-on des sources de tension du circuit&nbsp;?</legend>
+      <div class="opts"><label><input type="radio" name="q11" value="a" data-correct> on les remplace par un fil</label><label><input type="radio" name="q11" value="b"> on les enlève en laissant le circuit ouvert</label><label><input type="radio" name="q11" value="c"> on double leur tension</label></div>
+      <p class="why" hidden>Une source de tension éteinte impose 0&nbsp;V&nbsp;: c’est un fil. Une source de courant éteinte impose 0&nbsp;A&nbsp;: c’est un circuit ouvert.</p></fieldset>
+    <fieldset class="card q"><legend>12. Pourquoi un transformateur ne fonctionne-t-il pas en courant continu&nbsp;?</legend>
+      <div class="opts"><label><input type="radio" name="q12" value="a"> parce que le fer chauffe trop</label><label><input type="radio" name="q12" value="b" data-correct> parce qu’il faut un flux qui varie pour induire une tension</label><label><input type="radio" name="q12" value="c"> parce que le courant continu ne traverse pas le cuivre</label></div>
+      <p class="why" hidden>Loi de Faraday&nbsp;: la tension induite dépend de la variation du flux. En continu, le flux est constant&nbsp;: rien au secondaire, et le primaire, réduit à sa résistance, chaufferait.</p></fieldset>
     <div class="quiz-end">
       <button type="submit" class="btn primary">Corriger le quiz</button>
       <button type="button" class="btn" data-quiz-reset hidden>Recommencer</button>
@@ -1341,7 +1530,7 @@ const Kit = (() => {
       const geo = S.panes.map((p, k) => { const h = Math.round(inner * (p.frac || 1 / np)); const r = { y, h }; y += h + gap; return r; });
       geo.forEach((r, k) => { g += `<clipPath id="${cid}${k}"><rect x="${x0}" y="${r.y}" width="${x1 - x0}" height="${r.h}"/></clipPath>`; });
       g += '</defs>';
-      const At = axis(0, T, x1 - x0, 64);
+      const At = axis(0, T, x1 - x0, 64); At.ticks = At.ticks.filter(v => v <= T * 1.0001);   // pas de graduation au-delà de la fin
       const Ys = [];
       S.panes.forEach((p, k) => {
         const r = geo[k];
@@ -2137,13 +2326,18 @@ const Wg = (() => {
   const NAV = [
     { title: 'Partie 1 : électricité', page: 'index', href: 'index.html', items: [
       ['courant', '1. Courant, tension, résistance'], ['ohm', '2. La loi d’Ohm'], ['puissance', '3. Puissance et énergie'], ['serie-parallele', '4. Série et parallèle'],
-      ['kirchhoff', '5. Les lois de Kirchhoff'], ['generateurs', '6. Générateurs réels'], ['condensateur', '7. Condensateurs et bobines'], ['alternatif', '8. Le courant alternatif'],
-      ['impedance', '9. Impédance et puissances'], ['triphase', '10. Le triphasé'], ['machines', '11. Transformateurs et moteurs'], ['securite', '12. Sécurité électrique'],
-      ['metiers', '13. Métiers et formations'], ['exercices', '14. Exercices corrigés'], ['quiz', '15. Quiz']] },
+      ['kirchhoff', '5. Les lois de Kirchhoff'], ['generateurs', '6. Générateurs réels'], ['theoremes', '7. Superposition, Thévenin et Norton'], ['condensateur', '8. Condensateurs et bobines'],
+      ['alternatif', '9. Le courant alternatif'], ['impedance', '10. Impédance et puissances'], ['triphase', '11. Le triphasé'], ['magnetisme', '12. Magnétisme et induction'],
+      ['machines', '13. Transformateurs et moteurs'], ['securite', '14. Sécurité électrique'], ['metiers', '15. Métiers et formations'], ['exercices', '16. Exercices corrigés'], ['quiz', '17. Quiz']] },
     { title: 'Partie 2 : électronique', page: 'electronique', href: 'electronique.html', items: [
-      ['diode', '16. La diode et la LED'], ['zener', '17. Zener et régulateurs'], ['redressement', '18. Redressement et alimentation'], ['transistor', '19. Le transistor bipolaire'],
-      ['mosfet', '20. Le MOSFET'], ['aop', '21. L’amplificateur opérationnel'], ['filtres', '22. Les filtres'], ['capteurs', '23. Capteurs et conditionnement'],
-      ['numerique', '24. De l’analogique au numérique'], ['medical', '25. L’électronique médicale'], ['exercices2', '26. Exercices corrigés'], ['quiz2', '27. Quiz']] },
+      ['diode', '18. La diode et la LED'], ['zener', '19. Zener et régulateurs'], ['redressement', '20. Redressement et alimentation'], ['transistor', '21. Le transistor bipolaire'],
+      ['mosfet', '22. Le MOSFET'], ['aop', '23. L’amplificateur opérationnel'], ['filtres', '24. Les filtres'], ['capteurs', '25. Capteurs et conditionnement'],
+      ['numerique', '26. De l’analogique au numérique'], ['medical', '27. L’électronique médicale'], ['exercices2', '28. Exercices corrigés'], ['quiz2', '29. Quiz']] },
+    { title: 'Partie 3 : électricité industrielle et électronique numérique', page: 'industrie', href: 'industrie-numerique.html', items: [
+      ['schemas', '30. Lire un schéma électrique'], ['contacteurs', '31. Relais, contacteurs et auto-maintien'], ['moteurs', '32. Démarrer et protéger un moteur'],
+      ['puissance-elec', '33. L’électronique de puissance'], ['comparateurs', '34. Comparateur, trigger de Schmitt et intégrateur'], ['ne555', '35. Oscillateurs et NE555'],
+      ['logique', '36. Portes logiques et algèbre de Boole'], ['karnaugh', '37. Les tableaux de Karnaugh'], ['bascules', '38. Bascules, compteurs et registres'],
+      ['microcontroleurs', '39. Microcontrôleurs et entrées-sorties'], ['exercices3', '40. Exercices corrigés'], ['quiz3', '41. Quiz']] },
     { title: 'Outil', page: 'simulateur', href: 'simulateur.html', items: [['', 'Simulateur de circuits']] }
   ];
   const link = (sec, id) => (sec.page === PAGE ? (id ? '#' + id : '#top') : sec.href + (id ? '#' + id : ''));
@@ -2249,7 +2443,28 @@ const Wg = (() => {
       $('#gen-txt').innerHTML = nb(`<p>Avec R = ${fR(v.R)} : I = E ÷ (R + r) = ${fU(v.E)} ÷ ${fR(v.R + v.r)} = <b>${fI(Iop)}</b>, et U = E − r × I = <b>${fU(v.E - v.r * Iop)}</b>. Court-circuit : Icc = E ÷ r = ${fI(Icc)}. La charge reçoit le plus de puissance quand R = r (${fP(v.E * v.E / (4 * v.r))}), mais la moitié est alors perdue dans le générateur.</p>`);
     });
   })();
-  /* ch. 7 : charge d'un condensateur */
+  /* ch. 7 : Thévenin, le même courant dans le circuit réel et dans son équivalent */
+  (function thev() {
+    const E = 12, R1 = 1000, R2 = 2200, R3 = 470, Eth = E * R2 / (R1 + R2), R12 = R1 * R2 / (R1 + R2), Rth = R12 + R3;
+    live('#lv-thev', {
+      aria: 'Un réseau de trois résistances alimente une charge RL, ou bien son équivalent de Thévenin', cropRight: 110,
+      seg: { k: 'mode', label: 'Circuit affiché', opts: [['reel', 'Circuit réel'], ['thev', 'Équivalent de Thévenin']] }, state: { mode: 'reel' },
+      controls: [{ k: 'RL', label: 'Charge RL', v: 1000, min: 100, max: 10000, log: true, round: x => +x.toPrecision(2), unit: 'Ω' }],
+      parts: v => {
+        const tail = [P('am', 'A', [5, 1], [7, 1]), P('rl', 'R', [7, 1], [7, 4], { R: v.RL, Pmax: 1, label: 'RL' }), ...W([7, 4], [0, 4])];
+        return v.mode === 'reel'
+          ? [P('g', 'V', [0, 1], [0, 4], { U: E, r: 0.001, label: 'E' }), P('r1', 'R', [0, 1], [3, 1], { R: R1, Pmax: 1, label: 'R1' }), P('r2', 'R', [3, 1], [3, 4], { R: R2, Pmax: 1, label: 'R2' }), P('r3', 'R', [3, 1], [5, 1], { R: R3, Pmax: 1, label: 'R3' }), ...tail]
+          : [P('g', 'V', [0, 1], [0, 4], { U: +Eth.toFixed(3), r: 0.001, label: 'Eth' }), P('rth', 'R', [0, 1], [3, 1], { R: +Rth.toFixed(1), Pmax: 1, label: 'Rth' }), ...W([3, 1], [5, 1]), ...tail];
+      },
+      text: (r, v) => {
+        const I = Eth / (Rth + v.RL), im = Math.abs(get(r, 'am'));
+        return nb(`<p><b>Eth</b> = E × R2 ÷ (R1 + R2) = 12 V × 2,2 kΩ ÷ 3,2 kΩ = <b>${fU(Eth)}</b> : la tension à vide, charge débranchée.</p>`
+          + `<p><b>Rth</b> = R1 // R2 + R3 = ${fR(R12)} + 470 Ω = <b>${fR(Rth)}</b>, pile remplacée par un fil. Norton : IN = Eth ÷ Rth = ${fI(Eth / Rth)}.</p>`
+          + `<p>I = Eth ÷ (Rth + RL) = ${fU(Eth)} ÷ ${fR(Rth + v.RL)} = <b>${fI(I)}</b>. ${v.mode === 'reel' ? 'Le circuit réel' : 'L’équivalent'} donne ${fI(im)} dans l’ampèremètre : passe d’un circuit à l’autre, le courant dans RL ne change pas.</p>`);
+      }
+    });
+  })();
+  /* ch. 8 : charge d'un condensateur */
   (function rc() {
     const box = $('#rc-chart'); if (!box) return; const ch = Kit.chart(box, { t: [0], T: 1, panes: [] });
     sliders('#rc-ctl', [{ k: 'R', label: 'Résistance R', v: 10000, min: 100, max: 100000, log: true, round: x => +x.toPrecision(2), unit: 'Ω' }, { k: 'C', label: 'Capacité C', v: 100e-6, min: 1e-6, max: 1e-3, log: true, round: x => +x.toPrecision(2), unit: 'F' }], v => {
@@ -2359,6 +2574,22 @@ const Wg = (() => {
     const show = k => { $('.prot-out', box).innerHTML = nb(`<p><b>Situation.</b> ${S[k][0]}</p><p><b>Qui protège ?</b> ${S[k][1]}</p>`); };
     box.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; $$('[data-p]', box).forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(b.dataset.p); });
     show('surcharge');
+  })();
+
+  /* ch. 12 : un aimant traverse une bobine (loi de Faraday) */
+  (function ind() {
+    const box = $('#ind-chart'); if (!box) return; const ch = Kit.chart(box, { t: [0], T: 1, panes: [] });
+    const PHI = 50e-6, LEN = 0.03;                       // flux maximal 50 µWb, longueur caractéristique 3 cm
+    sliders('#ind-ctl', [{ k: 'v', label: 'Vitesse de l’aimant', v: 1, min: 0.2, max: 5, log: true, round: x => +x.toPrecision(2), fmt: x => String(x).replace('.', ',') + ' m/s' },
+      { k: 'N', label: 'Nombre de spires', v: 500, min: 50, max: 1000, step: 50, fmt: x => x + ' spires' }], v => {
+      const w = LEN / v.v, T = 8 * w, t = lin(0, T, 401);
+      const phi = t.map(x => PHI * 1e6 * Math.exp(-(((x - T / 2) / w) ** 2)));
+      const e = t.map(x => { const u = (x - T / 2) / w; return v.N * PHI * 2 * u / w * Math.exp(-u * u); });
+      const ep = v.N * PHI * Math.sqrt(2 / Math.E) / w;
+      ch.set({ t, T, tu: { k: 1000, u: 'ms' }, panes: [{ title: 'Flux dans la bobine, en µWb', series: [{ y: phi, cls: 'l-y', cursor: true }], include: [0, 50] },
+        { title: 'Tension induite e, en V', series: [{ y: e, cls: 'l-u', cursor: true }], include: [-0.1, 0.1] }] }, 300);
+      $('#ind-txt').innerHTML = nb(`<p>L’aimant entre dans la bobine : le flux monte et une tension apparaît ; il ressort : le flux redescend et la tension change de signe. Pic : <b>±${fU(ep)}</b>, sur environ ${eng(4 * w, 's')}.</p><p class="hint">Deux fois plus vite, la tension double mais dure deux fois moins longtemps. Deux fois plus de spires : deux fois plus de tension. C’est le principe de l’alternateur, du capteur de vitesse inductif et de la dynamo de vélo.</p>`);
+    });
   })();
 
   Kit.exercises(document); if ($('#quiz-form')) Kit.quiz($('#quiz-form'));

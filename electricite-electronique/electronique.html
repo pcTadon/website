@@ -202,7 +202,8 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;pa
 .toc{counter-reset:toc}
 .toc li{counter-increment:toc}
 .toc a::before{content:counter(toc) ". ";color:var(--ink-3)}
-.toc.toc2{counter-reset:toc 13}
+.toc.toc2{counter-reset:toc 17}
+.toc.toc4{counter-reset:toc 29}
 .toc.toc3 a::before{content:none}
 .toc-wrap .toc-group{margin:16px 0 0}
 .ch h3{font-size:19px;line-height:1.3;margin:20px 0 6px}
@@ -661,6 +662,90 @@ ul.tips li{margin:5px 0}
 .legend-txt .sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
 .legend-txt .sw.k{border-color:var(--ink-2)}.legend-txt .sw.r{border-color:var(--c-p)}.legend-txt .sw.g{border-color:var(--c-i)}.legend-txt .sw.b{border-color:var(--c-y)}
 
+/* ---------- partie 3 : schémas de commande, logique, compteurs, capteurs ---------- */
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
+.stack-gap{margin-top:16px}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+table.mini-t{min-width:0;width:auto}
+table.mini-t td:first-child{min-width:0}
+table.jobs.mini-t th,table.jobs.mini-t td{padding:7px 12px}
+.sch-h{font:600 14px var(--f-ui);fill:var(--ink)}
+.sch-t{font:600 13px var(--f-ui);fill:var(--ink)}
+.sch-s{font:500 12px var(--f-num);fill:var(--ink-2)}
+.sch-m{font:600 16px var(--f-ui);fill:var(--ink)}
+.sch-j{fill:var(--ink)}
+.sch2{display:flex;gap:6px;align-items:flex-start}
+.sch2 svg.sch-p{flex:0 0 40%;width:40%;height:auto}
+.sch2 svg.sch-c{flex:1 1 auto;width:56%;height:auto}
+@media (max-width:560px){.sch2{flex-direction:column;align-items:center}.sch2 svg.sch-p{width:min(100%,240px);flex:none}.sch2 svg.sch-c{width:min(100%,330px);flex:none}}
+.am-fig svg,.lg-fig svg,.pn-fig svg,.cpl-fig svg,.cnt-fig svg{display:block;width:100%;height:auto}
+.sch2 [data-tag]{cursor:pointer}
+.sch2 [data-tag].hl .sc-l,.sch2 [data-tag].hl .sc-b{stroke:var(--accent);stroke-width:3}
+.sch2 [data-tag].hl text{fill:var(--accent)}
+.sch-txt{margin:4px 0 0;font-size:15px;min-height:4.8em}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2);font-weight:600}
+.cw{fill:none;stroke:var(--ink-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cw.on{stroke:var(--accent);stroke-width:3.2}
+.coil{fill:var(--surface);stroke:var(--ink);stroke-width:2.2}
+.coil.on{fill:var(--accent-2);stroke:var(--accent)}
+.lamp{fill:var(--surface);stroke:var(--ink);stroke-width:2.2}
+.lamp.go{fill:#46C97A;stroke:var(--ok)}
+.lamp.bad{fill:#F2685C;stroke:var(--bad)}
+.am-fig{margin-top:8px}
+.am-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.am-push{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.am-push.go{border-color:var(--ok);color:var(--ok);font-weight:600}
+.am-push.stop{border-color:var(--bad);color:var(--bad);font-weight:600}
+.am-push.go.down{background:var(--ok-bg)}
+.am-push.stop.down{background:var(--bad-bg)}
+.am-push.down{transform:translateY(1px)}
+.am-btns .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2)}
+.am-btns .btn[data-t="f1"][aria-pressed="true"]{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.am-state{display:inline-block;margin:8px 0 2px;padding:4px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.am-state.run{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.cpl-gap{margin-top:8px}
+.cpl-fig{max-width:360px;margin:10px 0 2px}
+.cpl-plate{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
+.cpl-t{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.cpl-bar{fill:var(--c-u);opacity:.9}
+.cpl-bar.bad{fill:var(--bad)}
+.lg-sym{font:600 22px var(--f-num);fill:var(--ink)}
+.lg-led{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.lg-led.on{fill:var(--accent);stroke:var(--accent)}
+.lg-fig{margin-top:8px}
+.lg-in{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.lg-in .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lg-tt tr.on td{background:var(--accent-2);font-weight:600}
+.km-grid{position:relative;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:5px;max-width:420px;margin:6px 0}
+.km-h{font:600 13px var(--f-num);color:var(--ink-2);display:flex;align-items:center;justify-content:center;padding:2px 6px}
+.km-corner{font-size:12px;white-space:nowrap}
+.km-c{position:relative;min-height:48px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font:600 20px var(--f-num);color:var(--ink-3);cursor:pointer;padding:0}
+.km-c.v1{color:var(--ink);background:var(--accent-2)}
+.km-c.v2{color:var(--c-u)}
+.km-c small{position:absolute;right:6px;bottom:2px;font:500 10.5px var(--f-num);color:var(--ink-3)}
+.km-ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.km-g{fill:none;stroke-width:2.6}
+.km-g.g0{stroke:var(--c-y)}.km-g.g1{stroke:var(--c-u)}.km-g.g2{stroke:var(--c-i)}.km-g.g3{stroke:var(--c-d)}.km-g.g4{stroke:var(--c-p)}
+.km-act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.km-act .btn.ghost{display:inline-flex;border-color:var(--line)}
+.km-eq{font:600 21px var(--f-num);margin:10px 0 2px}
+.cnt-fig{margin-top:8px}
+.cnt-w{fill:none;stroke:var(--c-y);stroke-width:2.2;stroke-linejoin:round}
+.cnt-w.clk{stroke:var(--ink-2)}
+.cnt-val{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
+.cnt-val b{font:600 34px var(--f-num)}
+.cnt-val span{font:500 15px var(--f-num);color:var(--ink-2)}
+.cnt-act{display:flex;flex-wrap:wrap;gap:8px}
+.cnt-act .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2)}
+.pn-fig{margin-top:8px}
+.pn-box{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
+.cw.bn{stroke:#8B5A2B}.cw.bu{stroke:#2F6FD6}.cw.bk{stroke:var(--ink)}
+.cw.bn,.cw.bu,.cw.bk{opacity:.7;stroke-width:2.6}
+.cw.bn.on,.cw.bu.on,.cw.bk.on{opacity:1;stroke-width:4.2}
+.pn-led{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pn-led.on{fill:#46C97A;stroke:var(--ok)}
+.pn-part{fill:var(--c-u);opacity:.85}
+
 </style>
 <title>Électronique&nbsp;: partie 2</title>
 <meta name="description" content="Cours interactif d’électronique : diode, LED, Zener, redressement, transistor, MOSFET et PWM, amplificateur opérationnel, filtres, capteurs, 4-20 mA, conversion analogique-numérique et électronique médicale, avec graphiques en direct, exercices corrigés et quiz.">
@@ -702,7 +787,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="diode">
-  <h2>16. La diode et la LED</h2>
+  <h2>18. La diode et la LED</h2>
   <p class="lead">La diode est un clapet anti-retour pour le courant&nbsp;: elle le laisse passer dans un sens et le bloque dans l’autre.</p>
   <div class="cols">
     <div>
@@ -721,7 +806,7 @@ ul.tips li{margin:5px 0}
     </div>
     <div>
       <div class="card live-card"><h3>Une LED sur 5&nbsp;V</h3><div id="lv-led"></div></div>
-      <p><b>Où trouve-t-on des diodes&nbsp;?</b> Pour protéger un appareil contre une pile mise à l’envers, comme diode de roue libre aux bornes d’une bobine (chapitre 7), pour redresser le courant alternatif (chapitre 18), et bien sûr dans les LED et les photodiodes, qui détectent la lumière.</p>
+      <p><b>Où trouve-t-on des diodes&nbsp;?</b> Pour protéger un appareil contre une pile mise à l’envers, comme diode de roue libre aux bornes d’une bobine (chapitre 8), pour redresser le courant alternatif (chapitre 20), et bien sûr dans les LED et les photodiodes, qui détectent la lumière.</p>
     </div>
   </div>
   <article class="card exo mini" data-hint="R = (U − U LED) ÷ I, avec I en ampères.">
@@ -734,7 +819,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="zener">
-  <h2>17. Diode Zener et régulateurs</h2>
+  <h2>19. Diode Zener et régulateurs</h2>
   <p class="lead">Un circuit électronique veut une tension stable, quelle que soit la charge. La diode Zener et les régulateurs s’en chargent.</p>
   <div class="cols">
     <div>
@@ -755,12 +840,12 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="redressement">
-  <h2>18. Redressement et alimentation</h2>
+  <h2>20. Redressement et alimentation</h2>
   <p class="lead">Pour alimenter un circuit électronique depuis le secteur, on abaisse la tension, on la redresse, on la filtre, puis on la régule.</p>
   <div class="cols">
     <div>
       <ol>
-        <li><b>Transformateur</b>&nbsp;: 230&nbsp;V deviennent par exemple 12&nbsp;V alternatifs (chapitre 11).</li>
+        <li><b>Transformateur</b>&nbsp;: 230&nbsp;V deviennent par exemple 12&nbsp;V alternatifs (chapitre 13).</li>
         <li><b>Redressement</b>&nbsp;: des diodes remettent toutes les alternances dans le même sens.</li>
         <li><b>Filtrage</b>&nbsp;: un gros condensateur se charge aux sommets et comble les creux.</li>
         <li><b>Régulation</b>&nbsp;: une Zener ou un régulateur rend la tension parfaitement stable.</li>
@@ -788,7 +873,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="transistor">
-  <h2>19. Le transistor bipolaire</h2>
+  <h2>21. Le transistor bipolaire</h2>
   <p class="lead">Le transistor permet à un petit courant d’en commander un grand. C’est la brique de base de l’électronique.</p>
   <div class="cols">
     <div>
@@ -796,7 +881,7 @@ ul.tips li{margin:5px 0}
       <div class="formula">Ic = β × Ib<small>β (ou hFE), le gain en courant, vaut souvent 100 à 300 pour un petit transistor. Entre la base et l’émetteur, on retrouve environ 0,7&nbsp;V, comme une diode.</small></div>
       <p>En <b>commutation</b>, on l’utilise comme un interrupteur&nbsp;: bloqué (aucun courant de base) ou saturé (assez de courant de base pour que Vce tombe à environ 0,2&nbsp;V). Entre les deux, il amplifie, mais il chauffe.</p>
       <div class="formula">Ib &gt; Ic ÷ β &nbsp; Rb = (Vc − 0,7) ÷ Ib<small>On garde une marge&nbsp;: un courant de base deux à cinq fois plus grand que Ic ÷ β, pour être sûr de saturer malgré la dispersion de β.</small></div>
-      <p class="note"><b>Dans la vraie vie.</b> Une sortie de microcontrôleur ne fournit que quelques milliampères. Pour piloter un relais, un buzzer ou une bande de LED, on passe par un transistor, et la diode de roue libre protège le transistor de la surtension de la bobine (chapitre 7).</p>
+      <p class="note"><b>Dans la vraie vie.</b> Une sortie de microcontrôleur ne fournit que quelques milliampères. Pour piloter un relais, un buzzer ou une bande de LED, on passe par un transistor, et la diode de roue libre protège le transistor de la surtension de la bobine (chapitre 8).</p>
     </div>
     <div class="card">
       <div class="fig-sc" id="tr-fig"></div>
@@ -814,7 +899,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="mosfet">
-  <h2>20. Le MOSFET et la commande de puissance</h2>
+  <h2>22. Le MOSFET et la commande de puissance</h2>
   <p class="lead">Le MOSFET est l’interrupteur électronique des fortes puissances&nbsp;: moteurs, LED de puissance, alimentations à découpage.</p>
   <div class="cols">
     <div>
@@ -841,7 +926,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="aop">
-  <h2>21. L’amplificateur opérationnel</h2>
+  <h2>23. L’amplificateur opérationnel</h2>
   <p class="lead">L’amplificateur opérationnel (AOP) amplifie la différence entre ses deux entrées. Avec deux résistances, il devient un amplificateur précis.</p>
   <div class="cols">
     <div>
@@ -877,14 +962,14 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="filtres">
-  <h2>22. Les filtres</h2>
+  <h2>24. Les filtres</h2>
   <p class="lead">Un filtre laisse passer certaines fréquences et en atténue d’autres. Le plus simple se fait avec une résistance et un condensateur.</p>
   <div class="cols">
     <div>
       <p><b>Passe-bas</b>&nbsp;: la sortie est prise aux bornes du condensateur. Aux basses fréquences, il se comporte presque comme un circuit ouvert et tout passe&nbsp;; aux hautes, il court-circuite le signal. <b>Passe-haut</b>&nbsp;: on échange R et C.</p>
       <div class="formula">fc = 1 ÷ (2π × R × C)<small>À fc, la sortie vaut 70,7&nbsp;% de l’entrée, soit −3&nbsp;dB, avec un déphasage de 45°. Au-delà, l’atténuation augmente de 20&nbsp;dB par décade.</small></div>
       <p>Le <b>diagramme de Bode</b> montre le gain en décibels en fonction de la fréquence, sur une échelle logarithmique. Le gain en décibels vaut 20 × log(Us ÷ Ue)&nbsp;: −20&nbsp;dB, c’est une tension divisée par 10.</p>
-      <p>On filtre pour lisser la mesure d’un capteur, retirer le bruit avant un convertisseur (chapitre 24), bloquer la composante continue d’un signal audio ou isoler la bande utile d’un ECG (chapitre 25).</p>
+      <p>On filtre pour lisser la mesure d’un capteur, retirer le bruit avant un convertisseur (chapitre 26), bloquer la composante continue d’un signal audio ou isoler la bande utile d’un ECG (chapitre 27).</p>
       <div class="try"><a class="btn sm" href="simulateur.html#p=filtre-rc">Filtre RC dans le simulateur</a></div>
     </div>
     <div class="card">
@@ -904,7 +989,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="capteurs">
-  <h2>23. Capteurs et conditionnement</h2>
+  <h2>25. Capteurs et conditionnement</h2>
   <p class="lead">Un capteur transforme une grandeur physique en grandeur électrique. Le conditionnement la rend lisible par un automate ou un microcontrôleur.</p>
   <div class="cols">
     <div>
@@ -940,7 +1025,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="numerique">
-  <h2>24. De l’analogique au numérique</h2>
+  <h2>26. De l’analogique au numérique</h2>
   <p class="lead">Un microcontrôleur ne comprend que des nombres. Le convertisseur analogique-numérique (CAN) transforme une tension en nombre.</p>
   <div class="cols">
     <div>
@@ -966,7 +1051,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="medical">
-  <h2>25. L’électronique médicale</h2>
+  <h2>27. L’électronique médicale</h2>
   <p class="lead">Un appareil médical mesure des signaux minuscules sur un patient, et doit le faire sans jamais le mettre en danger.</p>
   <div class="cols">
     <div>
@@ -1001,7 +1086,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="exercices2">
-  <h2>26. Exercices corrigés</h2>
+  <h2>28. Exercices corrigés</h2>
   <p class="lead">Calcule, vérifie, puis compare ta démarche avec la correction.</p>
   <div class="exos">
   <article class="card exo" data-hint="R = (U − U LED) ÷ I.">
@@ -1064,7 +1149,7 @@ ul.tips li{margin:5px 0}
 </section>
 
 <section class="ch wrap" id="quiz2">
-  <h2>27. Quiz</h2>
+  <h2>29. Quiz</h2>
   <p class="lead">Dix questions sur l’électronique.</p>
   <form class="quiz" id="quiz2-form">
     <fieldset class="card q"><legend>1. Le seuil d’une diode au silicium vaut environ…</legend>
@@ -1104,8 +1189,8 @@ ul.tips li{margin:5px 0}
     </div>
   </form>
   <div class="part-card">
+    <a class="card" href="industrie-numerique.html"><b>Partie 3&nbsp;: électricité industrielle et électronique numérique</b><span>Schémas, contacteurs et auto-maintien, démarrage des moteurs, électronique de puissance, 555, logique, Karnaugh, bascules, microcontrôleurs et capteurs.</span></a>
     <a class="card" href="simulateur.html"><b>Simulateur de circuits</b><span>Monte tes propres circuits avec diodes, LED, Zener, condensateurs et bobines, et lis le calcul pas à pas.</span></a>
-    <a class="card" href="index.html"><b>Partie 1&nbsp;: électricité</b><span>Loi d’Ohm, puissance, Kirchhoff, alternatif, triphasé, moteurs, sécurité, métiers et formations.</span></a>
   </div>
 </section>
 </main>
@@ -1164,7 +1249,7 @@ const Kit = (() => {
       const geo = S.panes.map((p, k) => { const h = Math.round(inner * (p.frac || 1 / np)); const r = { y, h }; y += h + gap; return r; });
       geo.forEach((r, k) => { g += `<clipPath id="${cid}${k}"><rect x="${x0}" y="${r.y}" width="${x1 - x0}" height="${r.h}"/></clipPath>`; });
       g += '</defs>';
-      const At = axis(0, T, x1 - x0, 64);
+      const At = axis(0, T, x1 - x0, 64); At.ticks = At.ticks.filter(v => v <= T * 1.0001);   // pas de graduation au-delà de la fin
       const Ys = [];
       S.panes.forEach((p, k) => {
         const r = geo[k];
@@ -1960,13 +2045,18 @@ const Wg = (() => {
   const NAV = [
     { title: 'Partie 1 : électricité', page: 'index', href: 'index.html', items: [
       ['courant', '1. Courant, tension, résistance'], ['ohm', '2. La loi d’Ohm'], ['puissance', '3. Puissance et énergie'], ['serie-parallele', '4. Série et parallèle'],
-      ['kirchhoff', '5. Les lois de Kirchhoff'], ['generateurs', '6. Générateurs réels'], ['condensateur', '7. Condensateurs et bobines'], ['alternatif', '8. Le courant alternatif'],
-      ['impedance', '9. Impédance et puissances'], ['triphase', '10. Le triphasé'], ['machines', '11. Transformateurs et moteurs'], ['securite', '12. Sécurité électrique'],
-      ['metiers', '13. Métiers et formations'], ['exercices', '14. Exercices corrigés'], ['quiz', '15. Quiz']] },
+      ['kirchhoff', '5. Les lois de Kirchhoff'], ['generateurs', '6. Générateurs réels'], ['theoremes', '7. Superposition, Thévenin et Norton'], ['condensateur', '8. Condensateurs et bobines'],
+      ['alternatif', '9. Le courant alternatif'], ['impedance', '10. Impédance et puissances'], ['triphase', '11. Le triphasé'], ['magnetisme', '12. Magnétisme et induction'],
+      ['machines', '13. Transformateurs et moteurs'], ['securite', '14. Sécurité électrique'], ['metiers', '15. Métiers et formations'], ['exercices', '16. Exercices corrigés'], ['quiz', '17. Quiz']] },
     { title: 'Partie 2 : électronique', page: 'electronique', href: 'electronique.html', items: [
-      ['diode', '16. La diode et la LED'], ['zener', '17. Zener et régulateurs'], ['redressement', '18. Redressement et alimentation'], ['transistor', '19. Le transistor bipolaire'],
-      ['mosfet', '20. Le MOSFET'], ['aop', '21. L’amplificateur opérationnel'], ['filtres', '22. Les filtres'], ['capteurs', '23. Capteurs et conditionnement'],
-      ['numerique', '24. De l’analogique au numérique'], ['medical', '25. L’électronique médicale'], ['exercices2', '26. Exercices corrigés'], ['quiz2', '27. Quiz']] },
+      ['diode', '18. La diode et la LED'], ['zener', '19. Zener et régulateurs'], ['redressement', '20. Redressement et alimentation'], ['transistor', '21. Le transistor bipolaire'],
+      ['mosfet', '22. Le MOSFET'], ['aop', '23. L’amplificateur opérationnel'], ['filtres', '24. Les filtres'], ['capteurs', '25. Capteurs et conditionnement'],
+      ['numerique', '26. De l’analogique au numérique'], ['medical', '27. L’électronique médicale'], ['exercices2', '28. Exercices corrigés'], ['quiz2', '29. Quiz']] },
+    { title: 'Partie 3 : électricité industrielle et électronique numérique', page: 'industrie', href: 'industrie-numerique.html', items: [
+      ['schemas', '30. Lire un schéma électrique'], ['contacteurs', '31. Relais, contacteurs et auto-maintien'], ['moteurs', '32. Démarrer et protéger un moteur'],
+      ['puissance-elec', '33. L’électronique de puissance'], ['comparateurs', '34. Comparateur, trigger de Schmitt et intégrateur'], ['ne555', '35. Oscillateurs et NE555'],
+      ['logique', '36. Portes logiques et algèbre de Boole'], ['karnaugh', '37. Les tableaux de Karnaugh'], ['bascules', '38. Bascules, compteurs et registres'],
+      ['microcontroleurs', '39. Microcontrôleurs et entrées-sorties'], ['exercices3', '40. Exercices corrigés'], ['quiz3', '41. Quiz']] },
     { title: 'Outil', page: 'simulateur', href: 'simulateur.html', items: [['', 'Simulateur de circuits']] }
   ];
   const link = (sec, id) => (sec.page === PAGE ? (id ? '#' + id : '#top') : sec.href + (id ? '#' + id : ''));
