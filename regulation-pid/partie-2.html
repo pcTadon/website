@@ -1629,7 +1629,9 @@ const Kit = (() => {
   /* ---------- courbes temporelles à plusieurs volets ----------
      spec : { t:[], T, panes:[{ title, frac, series:[{ y:[], cls }], include:[a,b], clamp:[a,b], band:{t0,t1,lo,hi}, points:[{t,y,cls}], lines:[{t0,y0,t1,y1,cls}] }],
               markers:[{ t, label }], onCursor(i) } */
+  let clipN = 0;
   function chart(box, spec) {
+    const cid = 'kc' + (++clipN) + '-';
     const st = { spec, G: null, cur: null };
     function draw() {
       const W = box.clientWidth, H = box.clientHeight, S = st.spec;
@@ -1638,7 +1640,7 @@ const Kit = (() => {
       const np = S.panes.length, inner = H - m.t - m.b - gap * (np - 1), x0 = m.l, x1 = W - m.r, X = t => x0 + (x1 - x0) * t / T;
       let y = m.t, g = '<defs>';
       const geo = S.panes.map((p, k) => { const h = Math.round(inner * (p.frac || 1 / np)); const r = { y, h }; y += h + gap; return r; });
-      geo.forEach((r, k) => { g += `<clipPath id="kc${k}"><rect x="${x0}" y="${r.y}" width="${x1 - x0}" height="${r.h}"/></clipPath>`; });
+      geo.forEach((r, k) => { g += `<clipPath id="${cid}${k}"><rect x="${x0}" y="${r.y}" width="${x1 - x0}" height="${r.h}"/></clipPath>`; });
       g += '</defs>';
       const At = axis(0, T, x1 - x0, 64);
       const Ys = [];
@@ -1657,7 +1659,7 @@ const Kit = (() => {
         for (const t of At.ticks) { const x = X(t).toFixed(1); g += `<line x1="${x}" x2="${x}" y1="${r.y}" y2="${r.y + r.h}"/>`; }
         g += '</g><g class="ax">';
         for (const v of A.ticks) g += `<text x="${x0 - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v, d1)}</text>`;
-        g += `</g><text class="pt" x="${x0}" y="${r.y - 8}">${esc(p.title)}</text><g clip-path="url(#kc${k})">`;
+        g += `</g><text class="pt" x="${x0}" y="${r.y - 8}">${esc(p.title)}</text><g clip-path="url(#${cid}${k})">`;
         if (p.band) { const a = Y(p.band.hi), b = Y(p.band.lo); g += `<rect class="band" x="${X(p.band.t0).toFixed(1)}" y="${a.toFixed(1)}" width="${(X(p.band.t1) - X(p.band.t0)).toFixed(1)}" height="${Math.max(1, b - a).toFixed(1)}"/>`; }
         if (A.lo < 0 && A.hi > 0 && p.zero !== false) g += `<line class="zero" x1="${x0}" x2="${x1}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>`;
         for (const s of p.series) {
@@ -1702,6 +1704,7 @@ const Kit = (() => {
 
   /* ---------- diagramme de Bode (gain en dB et phase en degrés, pulsation en échelle log) ---------- */
   function bodePlot(box, b) {
+    const bid = 'bc' + (++clipN) + '-';
     const W = box.clientWidth, H = box.clientHeight;
     if (!W || !H || !b || !b.pts) return;
     const pts = b.pts, m = { l: 50, r: 14, t: 24, b: 30 }, gap = 38, inner = H - m.t - m.b - gap, h1 = Math.round(inner * 0.5), h2 = inner - h1;
@@ -1711,7 +1714,7 @@ const Kit = (() => {
     const A1 = axis(Math.max(-80, Math.min(...db, -20)), Math.min(80, Math.max(...db, 10)), h1, 24);
     const A2 = (() => { const lo = Math.max(-540, Math.min(...ph, -200)), hi = Math.min(90, Math.max(...ph, 0)); const st = (hi - lo) > 300 ? 90 : 45; const a = Math.floor(lo / st) * st, c = Math.ceil(hi / st) * st, t = []; for (let v = a; v <= c; v += st) t.push(v); return { lo: a, hi: c, ticks: t }; })();
     const Y1 = v => y1 + h1 * (A1.hi - v) / (A1.hi - A1.lo), Y2 = v => y2 + h2 * (A2.hi - v) / (A2.hi - A2.lo);
-    let g = `<defs><clipPath id="bc1"><rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${h1}"/></clipPath><clipPath id="bc2"><rect x="${x0}" y="${y2}" width="${x1 - x0}" height="${h2}"/></clipPath></defs><g class="grid">`;
+    let g = `<defs><clipPath id="${bid}1"><rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${h1}"/></clipPath><clipPath id="${bid}2"><rect x="${x0}" y="${y2}" width="${x1 - x0}" height="${h2}"/></clipPath></defs><g class="grid">`;
     const decs = []; for (let e = Math.ceil(Math.log10(w0)); e <= Math.floor(Math.log10(w1)); e++) decs.push(Math.pow(10, e));
     for (let e = Math.floor(Math.log10(w0)); e <= Math.ceil(Math.log10(w1)); e++) for (let k = 2; k < 10; k++) { const w = k * Math.pow(10, e); if (w > w0 && w < w1) { const x = X(w).toFixed(1); g += `<line class="minor" x1="${x}" x2="${x}" y1="${y1}" y2="${y1 + h1}"/><line class="minor" x1="${x}" x2="${x}" y1="${y2}" y2="${y2 + h2}"/>`; } }
     for (const w of decs) { const x = X(w).toFixed(1); g += `<line x1="${x}" x2="${x}" y1="${y1}" y2="${y1 + h1}"/><line x1="${x}" x2="${x}" y1="${y2}" y2="${y2 + h2}"/>`; }
@@ -1725,7 +1728,7 @@ const Kit = (() => {
     g += `<line class="ref" x1="${x0}" x2="${x1}" y1="${Y1(0).toFixed(1)}" y2="${Y1(0).toFixed(1)}"/>`;
     if (-180 >= A2.lo && -180 <= A2.hi) g += `<line class="ref" x1="${x0}" x2="${x1}" y1="${Y2(-180).toFixed(1)}" y2="${Y2(-180).toFixed(1)}"/>`;
     const path = (arr, Y) => arr.map((v, i) => (i ? 'L' : 'M') + X(pts[i].w).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
-    g += `<g clip-path="url(#bc1)"><path class="l-y" d="${path(db, Y1)}"/></g><g clip-path="url(#bc2)"><path class="l-u" d="${path(ph, Y2)}"/></g>`;
+    g += `<g clip-path="url(#${bid}1)"><path class="l-y" d="${path(db, Y1)}"/></g><g clip-path="url(#${bid}2)"><path class="l-u" d="${path(ph, Y2)}"/></g>`;
     if (b.wc) {
       const x = X(b.wc).toFixed(1), pcy = Y2(b.pm - 180);
       g += `<line class="dl2" x1="${x}" x2="${x}" y1="${y1}" y2="${y2 + h2}"/><circle class="pk" cx="${x}" cy="${Y1(0).toFixed(1)}" r="4.5"/>`;

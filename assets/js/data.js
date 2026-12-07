@@ -249,6 +249,11 @@ window.SITE_DATA = {
      date : "AAAA-MM"   cat : annonce | nouveaute | formation | entreprise
      pinned : true → affichée dans la barre d'annonce en haut des pages    */
   news: [
+    { id: "cours-electricite", date: "2026-12", cat: "nouveaute", img: "pcb-flat", link: "electricite-electronique/",
+      title: { fr: "Nouveau : le cours d’électricité et d’électronique, avec simulateur de circuits", en: "New: the electricity and electronics course, with a circuit simulator" },
+      text: { fr: "Loi d’Ohm, puissance, Kirchhoff, alternatif, triphasé, moteurs et sécurité électrique en Belgique, puis diodes, transistors, MOSFET, amplificateurs, filtres, capteurs et électronique médicale. Chaque circuit est calculé en direct, avec exercices corrigés, quiz et un simulateur pour monter ses propres circuits. Gratuit, sur ordinateur et sur téléphone.",
+              en: "Ohm’s law, power, Kirchhoff, AC, three-phase, motors and electrical safety in Belgium, then diodes, transistors, MOSFETs, amplifiers, filters, sensors and medical electronics. Every circuit is calculated live, with worked exercises, quizzes and a simulator to build your own circuits. Free, on computer and phone (in French)." },
+      cta: { fr: "Ouvrir le cours", en: "Open the course" } },
     { id: "cours-pid", date: "2026-12", cat: "nouveaute", img: "auto-hmi", link: "regulation-pid/",
       title: { fr: "Nouveau : le cours de régulation PID, avec simulateur", en: "New: the PID control course, with a simulator" },
       text: { fr: "Tout ou rien, P, PI et PID expliqués pas à pas : on règle un four, une cuve et une couveuse dans un simulateur, chaque calcul est détaillé, avec exercices corrigés, quiz, exemples réels, métiers et diplômes. Une partie 2 (sens d’action, identification, Bode, cascade, capteurs et vannes, appareils médicaux) et un composeur pour simuler vos propres boucles complètent le cours.",
