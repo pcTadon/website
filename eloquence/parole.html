@@ -274,6 +274,31 @@ body.playing{padding-bottom:96px}
   body.playing{padding-bottom:130px}
 }
 
+/* ---------- partie 2 : citations, plan d'exposé, respiration ---------- */
+.qwrap{margin-top:30px}
+.ch .qwrap>h3{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:12px;align-items:start}
+.qcard{display:flex;flex-direction:column;gap:7px;padding:14px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.q-tags{font-size:13px;color:var(--ink-2)}
+.qcard .aud-btn{width:30px;height:30px}
+.qcard blockquote{margin:0;padding-left:12px;border-left:3px solid var(--accent)}
+.qcard blockquote p{margin:0;font-size:17px;line-height:1.45}
+.ch .q-src{margin:0;font-size:14px;color:var(--ink-2)}
+.ch .q-mean,.ch .q-use{margin:0;font-size:15px;line-height:1.5}
+table.plan td:nth-child(2){white-space:nowrap;font:600 16px var(--f-num)}
+table.plan td:last-child{color:var(--ink-2)}
+.breath{position:relative;display:grid;place-items:center;height:230px;margin:6px 0 10px;border-radius:12px;background:var(--surface-2)}
+.b-circle{width:110px;height:110px;border-radius:50%;background:var(--accent-2);border:2px solid var(--accent);transition:transform .6s ease-in-out,background-color .6s;transform:scale(1)}
+.b-circle.in{transform:scale(1.75);transition-timing-function:ease-in-out}
+.b-circle.out{transform:scale(1)}
+.b-txt{position:absolute;inset:0;display:grid;place-items:center;font:600 22px var(--f-num);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.b-circle.in{transform:none;background:var(--hl)}}
+
 @media (max-width:980px){
   .cols{grid-template-columns:1fr}
 }
@@ -294,16 +319,17 @@ body.playing{padding-bottom:96px}
 
 </style>
 <title>Convaincre et prendre la parole</title>
-<meta name="description" content="Partie 2 du cours d’éloquence et d’expression : convaincre honnêtement, raconter, utiliser une citation philosophique, parler en public, gérer le trac, réussir un entretien ou une soutenance. En préparation.">
+<meta name="description" content="Partie 2 du cours d’éloquence et d’expression : convaincre honnêtement (ethos, pathos, logos, sophismes), raconter et expliquer (méthode STAR), utiliser une citation ou une idée philosophique, parler en public, gérer le trac, réussir un entretien, une réunion ou une soutenance. Dialogues à choix, outils, exercices et quiz, lisibles à voix haute.">
 </head>
 <body data-page="parole">
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="#top">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#13212C"/><path d="M6 9.5C6 7.6 7.6 6 9.5 6h9C20.4 6 22 7.6 22 9.5v5c0 1.9-1.6 3.5-3.5 3.5H13l-4.5 3.5V18h.9C7.6 18 6 16.4 6 14.5z" fill="#5AA9EC"/><path d="M24 12h.5c1.9 0 3.5 1.6 3.5 3.5v4c0 1.9-1.6 3.5-3.5 3.5H24v3l-3.8-3H16c-1.4 0-2.6-.8-3.2-2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <span><b>Éloquence et expression</b><small>Partie 2&nbsp;: convaincre et prendre la parole</small></span>
     </a>
     <nav class="top-act" id="top-act" aria-label="Accès rapide">
+      <a class="btn sm ghost" href="#exercices2">Exercices</a>
       <a class="btn sm ghost" href="index.html">Partie 1</a>
       <button type="button" class="btn sm snd" id="snd-btn" aria-pressed="false" hidden title="Lire à voix haute les dialogues et les entraînements quand tu réponds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Son</span></button>
       <button type="button" class="btn sm" id="nav-btn">Sommaire</button>
@@ -315,26 +341,621 @@ body.playing{padding-bottom:96px}
 <main id="top">
 <section class="hero wrap">
   <h1>Convaincre et prendre la parole</h1>
-  <p>Cette deuxième partie est en cours de rédaction. Elle suivra la même méthode que la première&nbsp;: des dialogues commentés, des dialogues à choix, des outils pour s’entraîner, des exercices et un quiz, le tout lisible à voix haute.</p>
-  <p class="toc-group">Au programme</p>
-  <ol class="toc toc2 soon">
-    <li><span>Convaincre honnêtement</span></li>
-    <li><span>Raconter et expliquer</span></li>
-    <li><span>Citations et idées philosophiques</span></li>
-    <li><span>Parler en public</span></li>
-    <li><span>Le trac et la confiance</span></li>
-    <li><span>Les situations importantes</span></li>
-    <li><span>Exercices</span></li>
-    <li><span>Quiz</span></li>
+  <p>Après les gestes du quotidien, place aux moments où l’on parle pour convaincre, expliquer ou se présenter&nbsp;: défendre une idée sans manipuler, raconter une expérience, utiliser une citation à bon escient, prendre la parole devant un groupe malgré le trac, réussir un entretien, une réunion ou une soutenance.</p>
+  <p class="hero-aud" data-aud-only hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Comme la partie 1, cette partie s’écoute&nbsp;: bouton <b>Écouter</b> sur chaque chapitre et chaque citation, exemples lus à deux voix, et bouton <b>Son</b> en haut pour faire parler les dialogues et les entraînements.</span></p>
+  <p class="toc-group">Partie 1&nbsp;: communiquer au quotidien</p>
+  <ol class="toc">
+    <li><a href="index.html#communiquer">Ce que communiquer veut dire</a></li>
+    <li><a href="index.html#ecouter">Écouter pour comprendre</a></li>
+    <li><a href="index.html#parler-taire">Savoir quand parler, quand se taire</a></li>
+    <li><a href="index.html#questions">Poser les bonnes questions</a></li>
+    <li><a href="index.html#clarte">Dire clairement ce qu’on pense</a></li>
+    <li><a href="index.html#voix-corps">La voix, le regard et le corps</a></li>
+    <li><a href="index.html#affirmer">S’affirmer sans agresser</a></li>
+    <li><a href="index.html#conflits">Désaccords et conflits</a></li>
+    <li><a href="index.html#critiques">Critiques et compliments</a></li>
+    <li><a href="index.html#conversation">La conversation de tous les jours</a></li>
+    <li><a href="index.html#exercices">Exercices</a></li>
+    <li><a href="index.html#quiz">Quiz</a></li>
   </ol>
+  <p class="toc-group">Partie 2&nbsp;: convaincre et prendre la parole</p>
+  <ol class="toc toc2">
+    <li><a href="#convaincre">Convaincre honnêtement</a></li>
+    <li><a href="#raconter">Raconter et expliquer</a></li>
+    <li><a href="#philosophie">Citations et idées philosophiques</a></li>
+    <li><a href="#public">Parler en public</a></li>
+    <li><a href="#trac">Le trac et la confiance</a></li>
+    <li><a href="#situations">Les situations importantes</a></li>
+    <li><a href="#exercices2">Exercices</a></li>
+    <li><a href="#quiz2">Quiz</a></li>
+  </ol>
+</section>
+
+<section class="ch wrap" id="convaincre">
+  <h2>13. Convaincre honnêtement</h2>
+  <p class="lead">Convaincre, ce n’est pas écraser l’autre&nbsp;: c’est l’aider à voir ce que tu vois, avec de bonnes raisons, en acceptant qu’il puisse avoir raison sur certains points.</p>
+  <div class="cols">
+    <div>
+      <h3>Les trois leviers d’Aristote</h3>
+      <p>Dans sa <cite>Rhétorique</cite>, le philosophe grec Aristote distingue trois moyens de persuader. Ils restent valables aujourd’hui&nbsp;:</p>
+      <div class="scroll"><table class="jobs mini-t">
+        <thead><tr><th>Levier</th><th>La question</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td>Ethos</td><td>Pourquoi te ferait-on confiance&nbsp;?</td><td>«&nbsp;J’ai fait ce contrôle chaque jour pendant mon stage.&nbsp;»</td></tr>
+          <tr><td>Pathos</td><td>Qu’est-ce que ton public ressent, et qu’est-ce qui compte pour lui&nbsp;?</td><td>«&nbsp;Personne ici n’a envie de refaire ses rapports le samedi.&nbsp;»</td></tr>
+          <tr><td>Logos</td><td>Quels faits et quels raisonnements&nbsp;?</td><td>«&nbsp;La semaine dernière, on a perdu deux heures à chercher une fiche.&nbsp;»</td></tr>
+        </tbody>
+      </table></div>
+      <p>Les trois se complètent. Un discours qui ne joue que sur l’émotion manipule&nbsp;; un discours fait seulement de chiffres ennuie&nbsp;; une personne en qui on n’a pas confiance n’est pas écoutée, même si elle a raison.</p>
+      <h3>Construire un argument</h3>
+      <div class="formula">Je pense que… parce que… Par exemple… Donc…<small>Une thèse, une raison, une preuve concrète, puis la conséquence. Un bon argument se vérifie&nbsp;: un fait, un chiffre, un exemple que l’autre peut contrôler.</small></div>
+      <h3>Partir de l’autre</h3>
+      <blockquote class="cite"><p>«&nbsp;On se persuade mieux, pour l’ordinaire, par les raisons qu’on a soi-même trouvées que par celles qui sont venues dans l’esprit des autres.&nbsp;»</p><footer>Pascal, <cite>Pensées</cite>, fragment 10 (édition Brunschvicg)</footer></blockquote>
+      <p>Plutôt que d’asséner ton idée, pose des questions qui aident l’autre à la découvrir&nbsp;: «&nbsp;Qu’est-ce qui nous fait perdre le plus de temps, d’après toi&nbsp;?&nbsp;» Montre aussi ce qu’il y gagne, lui&nbsp;: son temps, sa sécurité, son confort.</p>
+      <h3>Répondre à une objection</h3>
+      <ol>
+        <li>Écoute l’objection jusqu’au bout.</li>
+        <li>Reformule-la&nbsp;: «&nbsp;Si je comprends bien, tu as peur que ça coûte trop cher.&nbsp;»</li>
+        <li>Reconnais ce qui est juste&nbsp;: «&nbsp;C’est vrai, le budget est serré cette année.&nbsp;»</li>
+        <li>Réponds avec un fait ou une proposition&nbsp;: «&nbsp;On peut tester un mois avec la version gratuite.&nbsp;»</li>
+        <li>Vérifie&nbsp;: «&nbsp;Est-ce que ça répond à ta question&nbsp;?&nbsp;»</li>
+      </ol>
+      <h3>Convaincre ou manipuler&nbsp;?</h3>
+      <p>Manipuler, c’est obtenir un oui que l’autre n’aurait pas donné s’il avait su&nbsp;: mentir, cacher une information, culpabiliser, flatter, presser («&nbsp;Décide maintenant&nbsp;!&nbsp;»). Convaincre honnêtement, c’est donner des raisons vérifiables, et laisser à l’autre la liberté de dire non.</p>
+      <h3>Les sophismes</h3>
+      <p>Un sophisme est un raisonnement qui a l’air logique, mais qui trompe. Savoir les reconnaître évite de se faire piéger, et de piéger les autres sans le vouloir&nbsp;:</p>
+      <div class="scroll"><table class="jobs mini-t">
+        <thead><tr><th>Sophisme</th><th>Le piège</th></tr></thead>
+        <tbody>
+          <tr><td>Attaque personnelle</td><td>critiquer la personne au lieu de son idée</td></tr>
+          <tr><td>Homme de paille</td><td>déformer l’idée de l’autre pour l’attaquer plus facilement</td></tr>
+          <tr><td>Fausse alternative</td><td>présenter deux choix alors qu’il en existe d’autres</td></tr>
+          <tr><td>Pente glissante</td><td>prédire une suite de catastrophes sans preuve</td></tr>
+          <tr><td>Généralisation hâtive</td><td>tirer une règle d’un ou deux cas</td></tr>
+          <tr><td>Tout le monde le fait</td><td>croire qu’une idée est vraie parce qu’elle est répandue</td></tr>
+        </tbody>
+      </table></div>
+      <div class="duo">
+        <div class="dia bad" data-g="m"><p class="dia-h">À éviter</p>
+          <p class="bub me"><b>Toi</b>Il faut passer aux check-lists sur tablette. Tout le monde le fait, et le papier, c’est dépassé.</p>
+          <p class="bub them"><b>Ton responsable</b>Chez nous, le papier marche très bien.</p>
+          <p class="dia-why">«&nbsp;Tout le monde le fait&nbsp;» et «&nbsp;dépassé&nbsp;» ne sont pas des arguments&nbsp;: il n’a aucune raison de changer d’avis.</p>
+        </div>
+        <div class="dia good" data-g="m"><p class="dia-h">Mieux</p>
+          <p class="bub me"><b>Toi</b>La semaine dernière, on a mis deux heures à retrouver une fiche de contrôle pour l’audit. Avec une check-list sur tablette, chaque fiche est datée et rangée toute seule. On pourrait l’essayer un mois sur une seule ligne&nbsp;?</p>
+          <p class="bub them"><b>Ton responsable</b>Un mois, sur une ligne… D’accord, montre-moi ça.</p>
+          <p class="dia-why">Un fait vécu, un bénéfice concret, et un essai limité, facile à accepter.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Repère le sophisme</h3>
+        <p class="hint">Lis chaque phrase et choisis le piège qu’elle contient.</p>
+        <div id="coach-sophismes"></div>
+      </div>
+      <div class="card stack-gap">
+        <h3>À toi de convaincre</h3>
+        <div id="dlg-convaincre"></div>
+      </div>
+    </div>
+  </div>
+  <article class="card exo mini" data-mcq>
+    <h3>À toi</h3>
+    <p>«&nbsp;Je suis infirmier depuis douze ans&nbsp;: croyez-moi, ce geste évite des infections.&nbsp;» Quel levier d’Aristote cette phrase utilise-t-elle surtout&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="m13" value="a" data-correct> <span>L’ethos&nbsp;: la confiance qu’inspire l’orateur</span></label>
+      <label><input type="radio" name="m13" value="b"> <span>Le pathos&nbsp;: les émotions du public</span></label>
+      <label><input type="radio" name="m13" value="c"> <span>Le logos&nbsp;: les faits et le raisonnement</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>L’ethos&nbsp;: l’orateur s’appuie sur son expérience pour être cru. C’est utile, mais plus solide encore avec un logos, par exemple un chiffre sur les infections évitées.</p></details>
+  </article>
+</section>
+
+<section class="ch wrap" id="raconter">
+  <h2>14. Raconter et expliquer</h2>
+  <p class="lead">Une histoire bien racontée se retient mieux qu’une liste d’arguments. Une explication claire montre qu’on maîtrise son sujet.</p>
+  <div class="cols">
+    <div>
+      <h3>La structure d’une histoire</h3>
+      <p>Presque toutes les bonnes histoires suivent le même chemin&nbsp;: une situation de départ, un problème, ce qu’on a fait, le résultat, et parfois ce qu’on en a appris. «&nbsp;Le jour de mon premier entretien, mon bus est tombé en panne (situation, problème). J’ai appelé la recruteuse pour la prévenir et j’ai couru (action). Elle a apprécié que je prévienne, et j’ai été engagé (résultat). Depuis, je pars toujours avec trente minutes d’avance (leçon).&nbsp;»</p>
+      <h3>La méthode STAR</h3>
+      <p>En entretien d’embauche, on te demandera souvent&nbsp;: «&nbsp;Donnez-moi un exemple d’une situation où…&nbsp;» La méthode STAR aide à répondre sans se perdre&nbsp;:</p>
+      <ol>
+        <li><b>Situation</b>&nbsp;: le contexte, en une ou deux phrases.</li>
+        <li><b>Tâche</b>&nbsp;: ce qu’on attendait de toi.</li>
+        <li><b>Action</b>&nbsp;: ce que <i>tu</i> as fait, avec des «&nbsp;je&nbsp;», pas des «&nbsp;on&nbsp;».</li>
+        <li><b>Résultat</b>&nbsp;: ce qui a changé, si possible avec un chiffre, et ce que tu en retiens.</li>
+      </ol>
+      <p>Une à deux minutes suffisent. Prépare trois ou quatre histoires de ce type avant un entretien&nbsp;: elles serviront pour beaucoup de questions différentes.</p>
+      <h3>Les détails qui font vivre</h3>
+      <p>Un lieu, un moment, une phrase entendue, un chiffre&nbsp;: un ou deux détails concrets rendent l’histoire vivante. Trop de détails la noient. Garde ceux qui servent ton message.</p>
+      <h3>Expliquer un sujet technique</h3>
+      <ul>
+        <li><b>Pars de ce que l’autre connaît</b>&nbsp;: son métier, sa vie quotidienne.</li>
+        <li><b>Utilise une image</b>&nbsp;: le courant électrique comme l’eau dans un tuyau, la tension comme la pression, la résistance comme un tuyau plus étroit.</li>
+        <li><b>Donne un exemple concret</b> avant la définition.</li>
+        <li><b>Vérifie la compréhension</b> sans mettre l’autre en difficulté&nbsp;: «&nbsp;Je ne sais pas si j’ai été clair&nbsp;: qu’est-ce que tu en retiens&nbsp;?&nbsp;» plutôt que «&nbsp;Tu as compris&nbsp;?&nbsp;».</li>
+      </ul>
+      <p class="note"><b>Les limites d’une image.</b> Une comparaison aide à comprendre, mais elle n’est jamais exacte. Dis-le si besoin&nbsp;: «&nbsp;C’est une image, en vrai c’est un peu plus compliqué.&nbsp;»</p>
+      <div class="duo">
+        <div class="dia bad" data-g="f"><p class="dia-h">À éviter</p>
+          <p class="bub them"><b>Ta grand-mère</b>Alors, tu étudies quoi, exactement&nbsp;?</p>
+          <p class="bub me"><b>Toi</b>De l’automation&nbsp;: régulation PID, automates programmables, Grafcet, réseaux de terrain…</p>
+          <p class="dia-why">Une liste de mots techniques&nbsp;: elle hoche la tête, mais elle n’a rien compris.</p>
+        </div>
+        <div class="dia good" data-g="f"><p class="dia-h">Mieux</p>
+          <p class="bub them"><b>Ta grand-mère</b>Alors, tu étudies quoi, exactement&nbsp;?</p>
+          <p class="bub me"><b>Toi</b>J’apprends à faire travailler les machines toutes seules. Tu sais, les bouteilles d’eau que tu achètes&nbsp;: c’est une machine qui les remplit au bon niveau. Moi, j’apprends à la programmer et à la réparer.</p>
+          <p class="bub them"><b>Ta grand-mère</b>Ah, c’est toi qui commandes les machines&nbsp;!</p>
+          <p class="dia-why">Une image de la vie de tous les jours, puis ce que tu fais, toi.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Prépare une histoire STAR</h3>
+      <p class="hint">Remplis les quatre parties&nbsp;: ta réponse se construit en dessous.</p>
+      <label class="fld"><span>Situation</span><textarea class="free" id="star-s" rows="2">Pendant mon job étudiant dans un entrepôt, les commandes du samedi partaient souvent en retard.</textarea></label>
+      <label class="fld"><span>Tâche</span><textarea class="free" id="star-t" rows="2">Mon responsable m’a demandé de trouver pourquoi.</textarea></label>
+      <label class="fld"><span>Action</span><textarea class="free" id="star-a" rows="3">J’ai chronométré chaque étape pendant deux samedis, puis j’ai proposé de préparer les cartons dès le vendredi soir.</textarea></label>
+      <label class="fld"><span>Résultat</span><textarea class="free" id="star-r" rows="2">Les commandes sont parties à l’heure quatre samedis sur quatre, et l’équipe a gardé cette organisation.</textarea></label>
+      <div id="star-out" aria-live="polite"></div>
+      <div class="lg-in" data-aud-only hidden><button type="button" class="btn sm aud" id="star-say" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Écouter mon histoire</span></button></div>
+    </div>
+  </div>
+  <article class="card exo mini" data-free>
+    <h3>À toi</h3>
+    <p>Explique en trois phrases ce que tu fais (tes études, ton métier ou ta passion) à un enfant de dix ans, avec une image de la vie de tous les jours.</p>
+    <textarea class="free" rows="4" aria-label="Ton explication"></textarea>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Comparer</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir une proposition</summary><p>«&nbsp;Tu sais, l’appareil qui surveille le cœur des malades à l’hôpital&nbsp;? C’est une machine qui écoute le cœur et qui sonne s’il y a un problème. Moi, j’apprends à installer ces machines et à vérifier qu’elles marchent bien.&nbsp;»</p><p class="hint">Contrôle&nbsp;: aucun mot technique sans explication&nbsp;? Une image que l’enfant connaît&nbsp;? Ce que tu fais, toi, dans la dernière phrase&nbsp;?</p></details>
+  </article>
+</section>
+
+<section class="ch wrap" id="philosophie">
+  <h2>15. Citations et idées philosophiques</h2>
+  <p class="lead">Une citation bien choisie donne du poids à une idée. Une citation mal comprise ou inventée fait perdre sa crédibilité. Et certaines idées des philosophes sont surtout utiles comme attitudes, au quotidien.</p>
+  <div class="cols">
+    <div>
+      <h3>Bien utiliser une citation</h3>
+      <ol>
+        <li><b>Vérifie la source</b>&nbsp;: l’auteur, l’œuvre, et si possible le passage précis.</li>
+        <li><b>Cite exactement</b>, ou dis «&nbsp;en substance&nbsp;» si tu reformules.</li>
+        <li><b>Explique-la avec tes mots</b>&nbsp;: tout le monde ne la connaît pas.</li>
+        <li><b>Relie-la à ton propos</b>&nbsp;: pourquoi elle compte ici, maintenant.</li>
+      </ol>
+      <div class="formula">Comme l’écrivait [auteur] dans [œuvre]&nbsp;: «&nbsp;…&nbsp;». Autrement dit, … C’est exactement notre situation, parce que…<small>Une citation ne remplace pas un argument&nbsp;: elle l’illustre. Une ou deux par discours suffisent.</small></div>
+      <h3>Attention aux fausses citations</h3>
+      <ul>
+        <li>«&nbsp;Je ne suis pas d’accord avec ce que vous dites, mais je me battrai jusqu’à la mort pour que vous ayez le droit de le dire.&nbsp;» Cette phrase n’est pas de Voltaire&nbsp;: elle a été écrite en 1906 par Evelyn Beatrice Hall, pour résumer l’attitude de Voltaire dans un livre qu’elle lui consacrait.</li>
+        <li>«&nbsp;Je sais que je ne sais rien&nbsp;» est une simplification. Dans l’<cite>Apologie de Socrate</cite>, Platon fait dire à Socrate qu’il ne croit pas savoir ce qu’il ne sait pas&nbsp;: c’est une leçon d’honnêteté, pas un aveu d’ignorance totale.</li>
+        <li>«&nbsp;Ce dont on ne peut parler, il faut le taire&nbsp;» (Wittgenstein) parle des limites du langage et de la logique. S’en servir pour dire à quelqu’un de se taire est un contresens.</li>
+      </ul>
+      <p>Si tu ne retrouves pas la source dans un livre ou sur un site sérieux, dis «&nbsp;on attribue à…&nbsp;», ou choisis une autre citation.</p>
+      <h3>Des idées de philosophes à utiliser au quotidien</h3>
+      <ul>
+        <li><b>Le principe de charité</b>&nbsp;: avant de répondre, reformule l’idée de l’autre dans sa version la plus solide. «&nbsp;Si je te comprends bien, ton argument le plus fort, c’est…&nbsp;» Tu réponds à ce qu’il pense vraiment, et il se sent respecté.</li>
+        <li><b>Ce qui dépend de nous</b>&nbsp;: Épictète sépare ce qui dépend de nous (nos jugements, nos choix, nos actions) de ce qui n’en dépend pas. Tu ne contrôles pas la réaction des autres&nbsp;; tu contrôles ta préparation, tes mots, ton attitude. Utile contre le trac et la colère.</li>
+        <li><b>Suspendre son jugement</b>&nbsp;: «&nbsp;Que sais-je&nbsp;?&nbsp;», se demandait Montaigne. Avant de conclure qu’un collègue est de mauvaise foi, cherche deux autres explications possibles.</li>
+        <li><b>Comprendre avant de juger</b>&nbsp;: Spinoza voulait comprendre les actions humaines plutôt que s’en moquer ou les maudire. Dans un conflit, la question «&nbsp;Qu’est-ce qui l’a poussé à agir ainsi&nbsp;?&nbsp;» ouvre plus de portes que «&nbsp;Comment ose-t-il&nbsp;?&nbsp;».</li>
+        <li><b>Savoir ce qu’on ne sait pas</b>&nbsp;: à la manière de Socrate, dire «&nbsp;Je ne sais pas, je vérifie et je reviens vers toi&nbsp;» n’est pas une faiblesse. C’est ce qui rend tout le reste crédible.</li>
+      </ul>
+      <div class="duo">
+        <div class="dia bad" data-g="m"><p class="dia-h">À éviter</p>
+          <p class="bub them"><b>Ton collègue</b>Je ne suis pas d’accord avec ton planning.</p>
+          <p class="bub me"><b>Toi</b>Comme disait Lao-Tseu, celui qui parle ne sait pas. Donc…</p>
+          <p class="dia-why">La citation sert d’arme pour faire taire l’autre&nbsp;: c’est blessant, et c’est en plus un contresens.</p>
+        </div>
+        <div class="dia good" data-g="m"><p class="dia-h">Mieux</p>
+          <p class="bub them"><b>Ton collègue</b>Je ne suis pas d’accord avec ton planning.</p>
+          <p class="bub me"><b>Toi</b>D’accord. Avant de défendre le mien, j’aimerais comprendre ton point de vue&nbsp;: qu’est-ce qui te gêne le plus&nbsp;?</p>
+          <p class="dia-why">Pas besoin de citer Spinoza&nbsp;: on applique son idée, comprendre avant de juger.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Une citation, avec ou sans source&nbsp;?</h3>
+      <p class="hint">Pour chaque cas, dis s’il est prudent de citer tel quel.</p>
+      <div id="coach-citations"></div>
+    </div>
+  </div>
+  <div class="qwrap">
+    <h3>Citations à connaître</h3>
+    <p class="hint">Choisis un thème. Chaque carte donne la source, le sens et un exemple pour l’utiliser dans une phrase.</p>
+    <div class="chips" id="q-filter" role="group" aria-label="Choisir un thème"></div>
+    <div class="quotes" id="q-list"></div>
+  </div>
+  <article class="card exo mini" data-mcq>
+    <h3>À toi</h3>
+    <p>Où vérifier une citation avant de l’utiliser dans un exposé&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="m15" value="a"> <span>Sur une image partagée sur les réseaux sociaux</span></label>
+      <label><input type="radio" name="m15" value="b" data-correct> <span>Dans l’œuvre elle-même, ou une édition ou un site sérieux qui donne le passage précis</span></label>
+      <label><input type="radio" name="m15" value="c"> <span>Sur le premier site de citations venu, même sans référence</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Une citation fiable a une source précise&nbsp;: l’œuvre, le chapitre ou le numéro du passage. Les images et les sites sans référence propagent beaucoup de fausses attributions.</p></details>
+  </article>
+</section>
+
+<section class="ch wrap" id="public">
+  <h2>16. Parler en public</h2>
+  <p class="lead">Une prise de parole réussie se prépare&nbsp;: savoir à qui on parle, ce qu’on veut qu’ils retiennent, et combien de temps on a.</p>
+  <div class="cols">
+    <div>
+      <h3>Quatre questions pour commencer</h3>
+      <ol>
+        <li>À qui je parle&nbsp;? Ce qu’ils savent déjà, ce qui les intéresse.</li>
+        <li>Que doivent-ils retenir&nbsp;? Une seule phrase.</li>
+        <li>Que veux-je qu’ils fassent ensuite&nbsp;? Décider, essayer, me recruter…</li>
+        <li>Combien de temps ai-je&nbsp;? Le dépasser est toujours mal perçu.</li>
+      </ol>
+      <h3>Le plan</h3>
+      <ul>
+        <li><b>Introduction</b>&nbsp;: une accroche, le sujet, le plan annoncé en une phrase.</li>
+        <li><b>Développement</b>&nbsp;: deux ou trois parties, pas plus. Une idée principale par partie, avec un exemple.</li>
+        <li><b>Conclusion</b>&nbsp;: le message à retenir, puis un remerciement ou une invitation aux questions.</li>
+      </ul>
+      <p>Une accroche peut être une question au public, un fait surprenant mais vérifié, une courte histoire ou une image. Évite de commencer par «&nbsp;Euh, alors, je vais vous parler de…&nbsp;».</p>
+      <h3>Les diapositives</h3>
+      <ul>
+        <li>Une idée par diapositive, avec un titre qui dit l’idée.</li>
+        <li>Peu de texte, en grands caractères&nbsp;: des schémas et des images plutôt que des paragraphes.</li>
+        <li>Ne lis pas tes diapositives&nbsp;: elles soutiennent ta parole, elles ne la remplacent pas.</li>
+      </ul>
+      <h3>Répéter</h3>
+      <p>Répète à voix haute, debout, chronomètre en main, au moins deux fois. Apprends par cœur ta première et ta dernière phrase&nbsp;; pour le reste, garde des mots-clés. Enregistre-toi&nbsp;: l’outil du chapitre 6 le permet.</p>
+      <h3>Répondre aux questions</h3>
+      <ul>
+        <li>Écoute la question jusqu’au bout, et remercie.</li>
+        <li>Reformule-la si elle est longue ou si la salle ne l’a pas entendue.</li>
+        <li>Réponds court, puis vérifie&nbsp;: «&nbsp;Ça répond à votre question&nbsp;?&nbsp;»</li>
+        <li>Si tu ne sais pas&nbsp;: «&nbsp;Je ne sais pas, je vérifie et je vous réponds par mail.&nbsp;»</li>
+        <li>Face à une question agressive&nbsp;: reste calme, réponds sur le fond, propose d’en reparler après.</li>
+      </ul>
+      <div class="duo">
+        <div class="dia bad"><p class="dia-h">À éviter</p>
+          <p class="bub me"><b>Toi, devant la classe</b>Euh, bonjour… Alors, je vais vous parler de mon projet, voilà, c’est un système pour arroser les plantes, et euh…</p>
+          <p class="dia-why">Pas d’accroche, des tics, aucun plan&nbsp;: le public décroche dès la première minute.</p>
+        </div>
+        <div class="dia good"><p class="dia-h">Mieux</p>
+          <p class="bub me"><b>Toi, devant la classe</b>Qui ici a déjà retrouvé ses plantes mortes en rentrant de vacances&nbsp;? (pause) Notre projet règle ce problème pour moins de vingt euros. Je vais vous montrer comment il fonctionne, ce qu’il coûte, puis ce que nous voulons améliorer.</p>
+          <p class="dia-why">Une question qui implique le public, une promesse, un plan en trois parties.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Planifie ton exposé</h3>
+      <div class="row2"><label class="fld"><span>Durée prévue</span><select class="sel" id="plan-d"><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label><label class="fld"><span>Parties</span><select class="sel" id="plan-p"><option value="2">2 parties</option><option value="3" selected>3 parties</option><option value="4">4 parties</option></select></label></div>
+      <div id="plan-out" aria-live="polite"></div>
+    </div>
+  </div>
+  <article class="card exo mini" data-mcq>
+    <h3>À toi</h3>
+    <p>Pendant les questions, quelqu’un te demande un chiffre que tu ne connais pas. Que fais-tu&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="m16" value="a"> <span>Tu donnes un chiffre approximatif pour ne pas perdre la face.</span></label>
+      <label><input type="radio" name="m16" value="b"> <span>Tu changes de sujet.</span></label>
+      <label><input type="radio" name="m16" value="c" data-correct> <span>Tu dis que tu ne sais pas, et que tu vérifies et réponds plus tard.</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Inventer un chiffre est risqué&nbsp;: si quelqu’un le corrige, tout ton exposé perd sa crédibilité. Avouer qu’on ne sait pas, puis tenir parole, inspire confiance.</p></details>
+  </article>
+</section>
+
+<section class="ch wrap" id="trac">
+  <h2>17. Le trac et la confiance</h2>
+  <p class="lead">Le trac est normal&nbsp;: c’est le corps qui se prépare à un effort. On ne le supprime pas toujours&nbsp;; on apprend à faire avec, et il diminue avec l’expérience.</p>
+  <div class="cols">
+    <div>
+      <h3>Ce qui se passe dans le corps</h3>
+      <p>Face à une situation importante, le corps libère de l’adrénaline&nbsp;: le cœur accélère, les mains deviennent moites, la bouche sèche, la voix peut trembler. C’est une réaction naturelle de stress. Et le public la remarque beaucoup moins que tu ne le crois.</p>
+      <h3>Avant</h3>
+      <ul>
+        <li>Prépare et répète&nbsp;: c’est le meilleur remède. On a moins peur de ce qu’on maîtrise.</li>
+        <li>Connais ta première phrase par cœur&nbsp;: les premières secondes sont les plus dures.</li>
+        <li>Imagine le déroulement, du début à la fin, en te voyant réussir.</li>
+        <li>Arrive en avance, teste le matériel, bouge un peu pour relâcher la tension.</li>
+      </ul>
+      <h3>Respirer</h3>
+      <p>Une respiration lente, avec une expiration plus longue que l’inspiration, aide beaucoup de personnes à se calmer. Essaie l’exercice ci-contre une minute avant de prendre la parole.</p>
+      <h3>Pendant</h3>
+      <ul>
+        <li>Commence lentement, et regarde quelques visages bienveillants.</li>
+        <li>Si tu perds le fil&nbsp;: fais une pause, regarde tes notes, dis «&nbsp;Je reprends mon idée…&nbsp;». C’est normal, personne ne t’en voudra.</li>
+        <li>Une gorgée d’eau donne une pause naturelle.</li>
+      </ul>
+      <h3>Changer de regard</h3>
+      <blockquote class="cite"><p>«&nbsp;Il y a des choses qui dépendent de nous, et d’autres qui n’en dépendent pas.&nbsp;»</p><footer>Épictète, <cite>Manuel</cite>, I (traduction courante)</footer></blockquote>
+      <p>Ce qui dépend de toi&nbsp;: ta préparation, ton message, ton attitude. Ce qui ne dépend pas de toi&nbsp;: ce que chaque personne pensera. Concentre-toi sur ton message et sur ce que ton public va y gagner, plutôt que sur toi.</p>
+      <h3>La confiance se construit</h3>
+      <p>Par petits pas&nbsp;: poser une question en réunion, puis présenter deux minutes, puis cinq. Note ce qui a bien marché après chaque prise de parole, et demande un retour précis à quelqu’un de confiance.</p>
+      <p class="note">Si le stress t’empêche de travailler, d’étudier ou de sortir, en parler à un médecin ou à un psychologue peut vraiment aider.</p>
+      <div class="duo">
+        <div class="dia bad"><p class="dia-h">À éviter</p>
+          <p class="bub me"><b>Toi, dans ta tête</b>Je vais être nul. Tout le monde va voir que je tremble.</p>
+          <p class="dia-why">Une prédiction catastrophe, centrée sur toi&nbsp;: le trac augmente.</p>
+        </div>
+        <div class="dia good"><p class="dia-h">Mieux</p>
+          <p class="bub me"><b>Toi, dans ta tête</b>J’ai le trac parce que c’est important pour moi. J’ai répété trois fois et je connais ma première phrase. Ce qui compte, c’est que mon message soit utile à ceux qui m’écoutent.</p>
+          <p class="dia-why">Tu reconnais l’émotion, tu t’appuies sur ta préparation, tu te tournes vers le public.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Respiration lente</h3>
+      <p class="hint">Inspire par le nez pendant que le cercle grandit, expire doucement par la bouche pendant qu’il rétrécit&nbsp;: 4 secondes, puis 6 secondes. Six cycles durent une minute. Arrête si tu te sens mal à l’aise.</p>
+      <div class="breath" id="breath" aria-hidden="true"><div class="b-circle"></div><span class="b-txt">Prêt&nbsp;?</span></div>
+      <div class="lg-in"><button type="button" class="btn sm primary" id="breath-go">Commencer</button></div>
+      <label class="chk" data-aud-only hidden><input type="checkbox" id="breath-voice"> Guider à voix haute</label>
+      <p class="hint" id="breath-out" aria-live="polite"></p>
+    </div>
+  </div>
+  <article class="card exo mini" data-mcq>
+    <h3>À toi</h3>
+    <p>Au milieu de ton exposé, tu perds complètement le fil. Que fais-tu&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="m17" value="a"> <span>Tu t’excuses longuement et tu expliques que tu es très stressé.</span></label>
+      <label><input type="radio" name="m17" value="b" data-correct> <span>Tu fais une pause, tu regardes tes notes et tu reprends&nbsp;: «&nbsp;Je reprends mon idée…&nbsp;»</span></label>
+      <label><input type="radio" name="m17" value="c"> <span>Tu passes directement à la conclusion.</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Une pause de quelques secondes paraît bien plus courte au public qu’à toi. Regarder ses notes est normal&nbsp;; de longues excuses attirent au contraire l’attention sur le problème.</p></details>
+  </article>
+</section>
+
+<section class="ch wrap" id="situations">
+  <h2>18. Les situations importantes</h2>
+  <p class="lead">Entretien d’embauche, réunion, soutenance, client mécontent&nbsp;: ce sont les moments où bien parler change vraiment les choses. Chacun se prépare.</p>
+  <div class="cols">
+    <div>
+      <h3>L’entretien d’embauche</h3>
+      <ul>
+        <li><b>Prépare</b>&nbsp;: l’entreprise, le poste, et trois ou quatre histoires STAR (chapitre 14).</li>
+        <li><b>«&nbsp;Parlez-moi de vous&nbsp;»</b>&nbsp;: une minute, pas ta vie entière. Qui tu es aujourd’hui, une réalisation qui le prouve, ce que tu cherches et pourquoi ce poste.</li>
+        <li><b>Tes points forts</b>&nbsp;: chacun avec une preuve.</li>
+        <li><b>Ton point faible</b>&nbsp;: un vrai, qui n’empêche pas de faire le travail, et ce que tu fais pour progresser. Évite «&nbsp;je suis trop perfectionniste&nbsp;».</li>
+        <li><b>À la fin</b>, pose une ou deux questions sur le travail&nbsp;: «&nbsp;À quoi ressemble une journée type&nbsp;?&nbsp;», «&nbsp;Comment l’équipe est-elle organisée&nbsp;?&nbsp;».</li>
+        <li>Remercie, et envoie un court mail de remerciement le jour même si tu le souhaites.</li>
+      </ul>
+      <h3>La réunion</h3>
+      <ul>
+        <li>Prépare un ou deux points à dire, notés sur un papier.</li>
+        <li>Interviens assez tôt&nbsp;: plus on attend, plus il devient difficile de prendre la parole.</li>
+        <li>Sois bref&nbsp;: une idée, une raison, une proposition.</li>
+        <li>À la fin, récapitule&nbsp;: «&nbsp;Donc, je m’occupe du devis pour vendredi.&nbsp;»</li>
+      </ul>
+      <h3>La soutenance d’un projet ou d’un travail de fin d’études</h3>
+      <ul>
+        <li>Respecte le temps&nbsp;: répète avec un chronomètre.</li>
+        <li>Suis un fil clair&nbsp;: contexte, problème, solution, résultats, limites, suite possible.</li>
+        <li>Montre plutôt que raconter&nbsp;: une photo du prototype, une démonstration, une courbe.</li>
+        <li>Prépare la liste des dix questions que le jury risque de poser, avec tes réponses.</li>
+        <li>Parler des limites de ton travail montre que tu le maîtrises.</li>
+      </ul>
+      <h3>Le client mécontent</h3>
+      <ol>
+        <li>Accueille et laisse parler, sans interrompre.</li>
+        <li>Reformule&nbsp;: «&nbsp;Si je comprends bien, votre machine est en panne depuis lundi et personne ne vous a rappelé.&nbsp;»</li>
+        <li>Excuse-toi pour le désagrément, sans accuser un collègue.</li>
+        <li>Propose une solution concrète, avec un délai&nbsp;: «&nbsp;Un technicien passe demain avant midi.&nbsp;»</li>
+        <li>Fais le suivi&nbsp;: rappelle pour vérifier que tout est réglé.</li>
+      </ol>
+      <div class="duo">
+        <div class="dia bad" data-g="f"><p class="dia-h">À éviter</p>
+          <p class="bub them"><b>La recruteuse</b>Parlez-moi de vous.</p>
+          <p class="bub me"><b>Toi</b>Ben, je m’appelle Alex, j’ai 24&nbsp;ans, j’aime le foot et les jeux vidéo, et je cherche du travail.</p>
+          <p class="dia-why">Rien sur le poste&nbsp;: ni compétence, ni preuve, ni motivation.</p>
+        </div>
+        <div class="dia good" data-g="f"><p class="dia-h">Mieux</p>
+          <p class="bub them"><b>La recruteuse</b>Parlez-moi de vous.</p>
+          <p class="bub me"><b>Toi</b>Je termine un bachelier en automatisation. Pendant mon stage chez un fabricant d’emballages, j’ai participé à l’automatisation d’un poste de contrôle. Ce que j’aime, c’est rendre une machine plus fiable&nbsp;: c’est pour ça que votre poste de technicien de maintenance m’intéresse.</p>
+          <p class="dia-why">Le présent, une preuve, la motivation reliée au poste, en moins d’une minute.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Ton pitch d’une minute</h3>
+        <p class="hint">Pour «&nbsp;Parlez-moi de vous&nbsp;», un salon de l’emploi ou un réseau professionnel. Remplis les quatre parties.</p>
+        <label class="fld"><span>Qui je suis aujourd’hui</span><textarea class="free" id="pitch-1" rows="2">Je m’appelle Alex et je termine un bachelier en automatisation à Mons.</textarea></label>
+        <label class="fld"><span>Ce que je sais faire</span><textarea class="free" id="pitch-2" rows="3">Je sais programmer des automates, lire et dépanner une installation électrique, et j’aime travailler en équipe, surtout quand il faut trouver vite l’origine d’une panne.</textarea></label>
+        <label class="fld"><span>Une preuve&nbsp;: une réalisation</span><textarea class="free" id="pitch-3" rows="3">Pendant mon stage chez un fabricant d’emballages, j’ai automatisé le contrôle d’une ligne avec une caméra&nbsp;: les erreurs d’étiquetage sont maintenant repérées avant l’expédition.</textarea></label>
+        <label class="fld"><span>Ce que je cherche</span><textarea class="free" id="pitch-4" rows="3">Je cherche un poste de technicien de maintenance dans une entreprise industrielle où je pourrai continuer à apprendre et prendre des responsabilités.</textarea></label>
+        <div id="pitch-out" aria-live="polite"></div>
+        <div class="lg-in" data-aud-only hidden><button type="button" class="btn sm aud" id="pitch-say" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Écouter mon pitch</span></button></div>
+      </div>
+      <div class="card stack-gap">
+        <h3>À toi de répondre</h3>
+        <div id="dlg-entretien"></div>
+      </div>
+    </div>
+  </div>
+  <article class="card exo mini" data-mcq>
+    <h3>À toi</h3>
+    <p>Un client t’appelle, furieux, parce que sa commande est arrivée abîmée. Quelle réponse choisis-tu&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="m18" value="a"> <span>«&nbsp;Ce n’est pas notre faute, c’est le transporteur.&nbsp;»</span></label>
+      <label><input type="radio" name="m18" value="b" data-correct> <span>«&nbsp;Je suis désolé pour ce désagrément. Je vous envoie un nouveau colis aujourd’hui, et vous gardez celui-ci.&nbsp;»</span></label>
+      <label><input type="radio" name="m18" value="c"> <span>«&nbsp;Calmez-vous, monsieur, ce n’est qu’un colis.&nbsp;»</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Une excuse pour le désagrément et une solution concrète, avec un délai. Rejeter la faute ou minimiser fait monter la colère, même si c’est vrai.</p></details>
+  </article>
+</section>
+
+<section class="ch wrap" id="exercices2">
+  <h2>19. Exercices</h2>
+  <p class="lead">Pour les questions à choix, vérifie ta réponse&nbsp;; pour les exercices d’écriture, écris d’abord ta version, puis compare avec la proposition. Lis tes réponses écrites à voix haute&nbsp;: c’est là qu’on entend ce qui coince.</p>
+  <div class="exos">
+  <article class="card exo" data-mcq>
+    <h3>Exercice 1. Quel levier&nbsp;?</h3>
+    <p>«&nbsp;Imaginez votre enfant seul sur ce passage piéton mal éclairé.&nbsp;» Quel levier cette phrase utilise-t-elle&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="y1" value="a"> <span>L’ethos</span></label>
+      <label><input type="radio" name="y1" value="b" data-correct> <span>Le pathos</span></label>
+      <label><input type="radio" name="y1" value="c"> <span>Le logos</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Le pathos&nbsp;: la phrase fait appel à l’émotion, la peur pour son enfant. Pour être honnête, elle doit s’appuyer aussi sur des faits, par exemple le nombre d’accidents à cet endroit.</p></details>
+  </article>
+  <article class="card exo" data-free>
+    <h3>Exercice 2. Un argument complet</h3>
+    <p>Défends cette idée avec la structure «&nbsp;Je pense que… parce que… Par exemple… Donc…&nbsp;»&nbsp;: «&nbsp;Les réunions devraient durer trente minutes au maximum.&nbsp;»</p>
+    <textarea class="free" rows="4" aria-label="Ton argument"></textarea>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Comparer</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir une proposition</summary><p>«&nbsp;Je pense que nos réunions devraient durer trente minutes au maximum, parce qu’au-delà, l’attention baisse et on tourne en rond. Par exemple, lundi, la réunion a duré une heure et demie, et les décisions ont été prises dans les vingt dernières minutes. Donc, avec un ordre du jour et une limite de trente minutes, on gagnerait une heure par semaine chacun.&nbsp;»</p><p class="hint">Contrôle&nbsp;: une thèse claire&nbsp;? Une raison&nbsp;? Un exemple que les autres peuvent vérifier&nbsp;? Une conséquence concrète&nbsp;?</p></details>
+  </article>
+  <article class="card exo" data-mcq>
+    <h3>Exercice 3. Le sophisme</h3>
+    <p>«&nbsp;Tu proposes de recycler le papier au bureau&nbsp;? Alors tu veux qu’on passe nos journées à trier des déchets&nbsp;!&nbsp;» De quel sophisme s’agit-il&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="y3" value="a" data-correct> <span>L’homme de paille</span></label>
+      <label><input type="radio" name="y3" value="b"> <span>La généralisation hâtive</span></label>
+      <label><input type="radio" name="y3" value="c"> <span>Tout le monde le fait</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>L’idée de départ (recycler le papier) est déformée en une version absurde (trier toute la journée), plus facile à attaquer&nbsp;: c’est l’homme de paille.</p></details>
+  </article>
+  <article class="card exo" data-free>
+    <h3>Exercice 4. Ton histoire STAR</h3>
+    <p>Réponds avec la méthode STAR&nbsp;: «&nbsp;Racontez-moi une situation où vous avez dû travailler avec quelqu’un de difficile.&nbsp;»</p>
+    <textarea class="free" rows="5" aria-label="Ta réponse STAR"></textarea>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Comparer</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir une proposition</summary><p>«&nbsp;Pendant un projet de groupe, un camarade ne rendait jamais sa partie à temps (situation). Je devais assembler le rapport final (tâche). Je lui ai proposé un point de dix minutes chaque lundi, et je l’ai aidé à découper sa partie en petites étapes (action). Il a rendu toutes ses parties à temps, et nous avons eu 16 sur 20. J’ai appris qu’un problème de délai cache souvent un problème d’organisation (résultat).&nbsp;»</p><p class="hint">Contrôle&nbsp;: des «&nbsp;je&nbsp;» dans l’action&nbsp;? Un résultat concret&nbsp;? Pas de critique de la personne&nbsp;? Moins de deux minutes à voix haute&nbsp;?</p></details>
+  </article>
+  <article class="card exo" data-mcq>
+    <h3>Exercice 5. La bonne façon de citer</h3>
+    <p>Laquelle de ces façons d’utiliser une citation est la plus solide&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="y5" value="a"> <span>«&nbsp;Comme on dit, celui qui parle ne sait pas.&nbsp;»</span></label>
+      <label><input type="radio" name="y5" value="b" data-correct> <span>«&nbsp;Sénèque écrivait dans <i>De la colère</i> que le grand remède de la colère, c’est le temps. Autrement dit&nbsp;: avant de répondre à ce mail, attendons demain.&nbsp;»</span></label>
+      <label><input type="radio" name="y5" value="c"> <span>«&nbsp;Einstein a dit quelque chose comme ça, je crois.&nbsp;»</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>La deuxième nomme l’auteur et l’œuvre, cite fidèlement, explique et relie la citation à la situation. Les deux autres n’ont pas de source fiable.</p></details>
+  </article>
+  <article class="card exo" data-mcq>
+    <h3>Exercice 6. Le temps de l’introduction</h3>
+    <p>Pour un exposé de dix minutes, combien de temps environ consacres-tu à l’introduction&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="y6" value="a"> <span>Trois à quatre minutes, pour bien poser le sujet</span></label>
+      <label><input type="radio" name="y6" value="b" data-correct> <span>Environ une minute&nbsp;: l’accroche, le sujet et le plan</span></label>
+      <label><input type="radio" name="y6" value="c"> <span>Aucune&nbsp;: on entre directement dans le vif du sujet</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Environ 10&nbsp;% du temps&nbsp;: assez pour accrocher et annoncer le plan, pas plus. L’outil «&nbsp;Planifie ton exposé&nbsp;» du chapitre 16 fait le calcul pour toi.</p></details>
+  </article>
+  <article class="card exo" data-free>
+    <h3>Exercice 7. Ton accroche</h3>
+    <p>Écris les deux premières phrases d’un exposé sur un sujet de ton choix&nbsp;: une accroche, puis le sujet.</p>
+    <textarea class="free" rows="3" aria-label="Ton accroche"></textarea>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Comparer</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir une proposition</summary><p>«&nbsp;Combien de fois avez-vous touché votre téléphone depuis ce matin&nbsp;? Aujourd’hui, je vais vous montrer comment fonctionne l’écran tactile que vous touchez sans y penser.&nbsp;»</p><p class="hint">Contrôle&nbsp;: l’accroche implique-t-elle le public&nbsp;? Le sujet est-il annoncé clairement dans la deuxième phrase&nbsp;? Si tu cites un chiffre, peux-tu donner sa source&nbsp;?</p></details>
+  </article>
+  <article class="card exo" data-mcq>
+    <h3>Exercice 8. Juste avant de parler</h3>
+    <p>Il te reste deux minutes avant ta présentation, et ton cœur bat vite. Que fais-tu&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="y8" value="a"> <span>Tu relis toutes tes diapositives en vitesse.</span></label>
+      <label><input type="radio" name="y8" value="b" data-correct> <span>Tu respires lentement, en expirant plus longtemps que tu n’inspires, et tu te répètes ta première phrase.</span></label>
+      <label><input type="radio" name="y8" value="c"> <span>Tu bois un café bien fort pour te réveiller.</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Une respiration lente aide à se calmer, et connaître sa première phrase rend le démarrage plus facile. Tout relire au dernier moment ou prendre un excitant augmente plutôt la tension.</p></details>
+  </article>
+  <article class="card exo" data-free>
+    <h3>Exercice 9. Tes questions pour la fin de l’entretien</h3>
+    <p>Écris deux questions que tu pourrais poser à la fin d’un entretien d’embauche.</p>
+    <textarea class="free" rows="3" aria-label="Tes questions"></textarea>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Comparer</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir une proposition</summary><ul><li>«&nbsp;À quoi ressemble une journée type dans ce poste&nbsp;?&nbsp;»</li><li>«&nbsp;Qu’est-ce qui fait qu’une personne réussit bien dans votre équipe&nbsp;?&nbsp;»</li></ul><p class="hint">Contrôle&nbsp;: tes questions portent-elles sur le travail et l’équipe&nbsp;? Montrent-elles que tu te projettes dans le poste&nbsp;? Garde les questions sur le salaire et les congés pour plus tard dans le processus.</p></details>
+  </article>
+  <article class="card exo" data-mcq>
+    <h3>Exercice 10. La réunion</h3>
+    <p>Tu veux proposer une idée en réunion, mais tu es timide. Quelle stratégie est la plus efficace&nbsp;?</p>
+    <div class="opts">
+      <label><input type="radio" name="y10" value="a" data-correct> <span>La préparer en une phrase sur un papier, et la dire assez tôt dans la réunion.</span></label>
+      <label><input type="radio" name="y10" value="b"> <span>Attendre la toute fin, quand tout le monde range ses affaires.</span></label>
+      <label><input type="radio" name="y10" value="c"> <span>L’envoyer par mail à un collègue pour qu’il la présente à ta place.</span></label>
+    </div>
+    <div class="answer"><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><p>Préparée, ton idée sort plus facilement&nbsp;; dite tôt, elle a le temps d’être discutée. Et plus on attend, plus il devient difficile de prendre la parole.</p></details>
+  </article>
+  </div>
+</section>
+
+<section class="ch wrap" id="quiz2">
+  <h2>20. Quiz</h2>
+  <p class="lead">Dix questions sur la partie 2.</p>
+  <form class="quiz" id="quiz2-form">
+    <fieldset class="card q"><legend>1. Les trois leviers d’Aristote sont…</legend>
+      <div class="opts"><label><input type="radio" name="q1" value="a" data-correct> ethos, pathos, logos</label><label><input type="radio" name="q1" value="b"> thèse, antithèse, synthèse</label><label><input type="radio" name="q1" value="c"> situation, tâche, action</label></div>
+      <p class="why" hidden>La confiance en l’orateur, les émotions du public, les faits et le raisonnement.</p></fieldset>
+    <fieldset class="card q"><legend>2. «&nbsp;Soit on embauche, soit on ferme le service&nbsp;» est…</legend>
+      <div class="opts"><label><input type="radio" name="q2" value="a"> une pente glissante</label><label><input type="radio" name="q2" value="b" data-correct> une fausse alternative</label><label><input type="radio" name="q2" value="c"> une attaque personnelle</label></div>
+      <p class="why" hidden>On présente deux choix alors qu’il en existe d’autres&nbsp;: réorganiser, sous-traiter, étaler la charge…</p></fieldset>
+    <fieldset class="card q"><legend>3. Selon Pascal, on se persuade mieux par…</legend>
+      <div class="opts"><label><input type="radio" name="q3" value="a"> les raisons qu’un expert nous donne</label><label><input type="radio" name="q3" value="b" data-correct> les raisons qu’on a soi-même trouvées</label><label><input type="radio" name="q3" value="c"> la répétition</label></div>
+      <p class="why" hidden>D’où l’intérêt des questions, qui aident l’autre à trouver lui-même les raisons.</p></fieldset>
+    <fieldset class="card q"><legend>4. Dans la méthode STAR, le A signifie…</legend>
+      <div class="opts"><label><input type="radio" name="q4" value="a"> l’avis de ton responsable</label><label><input type="radio" name="q4" value="b" data-correct> l’action que tu as menée, toi</label><label><input type="radio" name="q4" value="c"> l’année où ça s’est passé</label></div>
+      <p class="why" hidden>Situation, Tâche, Action, Résultat. Dans l’action, on dit «&nbsp;je&nbsp;», pas «&nbsp;on&nbsp;».</p></fieldset>
+    <fieldset class="card q"><legend>5. «&nbsp;Je ne suis pas d’accord avec ce que vous dites, mais je me battrai…&nbsp;» est…</legend>
+      <div class="opts"><label><input type="radio" name="q5" value="a"> une phrase de Voltaire</label><label><input type="radio" name="q5" value="b" data-correct> une phrase écrite en 1906 par Evelyn Beatrice Hall pour résumer la pensée de Voltaire</label><label><input type="radio" name="q5" value="c"> une phrase de Socrate</label></div>
+      <p class="why" hidden>Un exemple célèbre de fausse attribution&nbsp;: d’où l’importance de vérifier ses sources.</p></fieldset>
+    <fieldset class="card q"><legend>6. Le principe de charité consiste à…</legend>
+      <div class="opts"><label><input type="radio" name="q6" value="a"> donner raison à l’autre pour éviter le conflit</label><label><input type="radio" name="q6" value="b" data-correct> comprendre l’argument de l’autre dans sa version la plus solide avant de répondre</label><label><input type="radio" name="q6" value="c"> ne jamais critiquer personne</label></div>
+      <p class="why" hidden>Tu réponds à ce que l’autre pense vraiment, pas à une version affaiblie de son idée.</p></fieldset>
+    <fieldset class="card q"><legend>7. Une bonne diapositive contient…</legend>
+      <div class="opts"><label><input type="radio" name="q7" value="a"> tout le texte que tu vas dire</label><label><input type="radio" name="q7" value="b" data-correct> une idée, un titre qui la dit, peu de texte en grands caractères</label><label><input type="radio" name="q7" value="c"> le plus d’informations possible</label></div>
+      <p class="why" hidden>Les diapositives soutiennent ta parole&nbsp;; elles ne la remplacent pas.</p></fieldset>
+    <fieldset class="card q"><legend>8. Pour Épictète, le jugement des autres sur ton exposé…</legend>
+      <div class="opts"><label><input type="radio" name="q8" value="a"> dépend entièrement de toi</label><label><input type="radio" name="q8" value="b" data-correct> ne dépend pas de toi&nbsp;; ta préparation et ton message, si</label><label><input type="radio" name="q8" value="c"> est la seule chose qui compte</label></div>
+      <p class="why" hidden>Se concentrer sur ce qu’on contrôle réduit le trac.</p></fieldset>
+    <fieldset class="card q"><legend>9. À «&nbsp;Quel est votre principal défaut&nbsp;?&nbsp;», la meilleure réponse est…</legend>
+      <div class="opts"><label><input type="radio" name="q9" value="a"> «&nbsp;Je n’en ai pas.&nbsp;»</label><label><input type="radio" name="q9" value="b"> «&nbsp;Je suis trop perfectionniste.&nbsp;»</label><label><input type="radio" name="q9" value="c" data-correct> un vrai défaut, qui n’empêche pas de faire le travail, et ce que tu fais pour progresser</label></div>
+      <p class="why" hidden>L’honnêteté et la capacité à progresser rassurent davantage qu’une réponse toute faite.</p></fieldset>
+    <fieldset class="card q"><legend>10. Face à un client mécontent, la première étape est de…</legend>
+      <div class="opts"><label><input type="radio" name="q10" value="a"> lui expliquer que ce n’est pas ta faute</label><label><input type="radio" name="q10" value="b" data-correct> le laisser parler et reformuler son problème</label><label><input type="radio" name="q10" value="c"> lui proposer tout de suite un bon de réduction</label></div>
+      <p class="why" hidden>Écouter et reformuler fait baisser la colère, et tu obtiens les informations nécessaires pour proposer la bonne solution.</p></fieldset>
+    <div class="quiz-end">
+      <button type="submit" class="btn primary">Corriger le quiz</button>
+      <button type="button" class="btn" data-quiz-reset hidden>Recommencer</button>
+      <p class="score" data-quiz-score aria-live="polite"></p>
+    </div>
+  </form>
   <div class="part-card">
-    <a class="card" href="index.html"><b>Partie 1&nbsp;: communiquer au quotidien</b><span>Écouter, savoir quand parler et quand se taire, poser les bonnes questions, être clair, s’affirmer, gérer un désaccord, critiques et compliments, conversation.</span></a>
+    <a class="card" href="index.html"><b>Partie 1&nbsp;: communiquer au quotidien</b><span>Écouter, savoir quand parler et quand se taire, poser les bonnes questions, être clair, la voix et le corps, s’affirmer, gérer un désaccord, critiques et compliments, conversation.</span></a>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
+    <h2>Sources</h2>
+    <ul class="src" id="src2">
+      <li>Aristote, <cite>Rhétorique</cite> (ethos, pathos, logos).</li>
+      <li>Pascal, <cite>Pensées</cite>&nbsp;; La Rochefoucauld, <a href="https://fr.wikisource.org/wiki/Maximes">Maximes</a>&nbsp;; Sénèque, <a href="https://fr.wikisource.org/wiki/De_la_Col%C3%A8re_(trad._Baillard)">De la colère</a>&nbsp;; Épictète, <cite>Manuel</cite>&nbsp;; Spinoza, <cite>Traité politique</cite>&nbsp;; Marc Aurèle, <cite>Pensées</cite>&nbsp;; Lao-Tseu, <cite>Tao-tö-king</cite>&nbsp;; Platon, <cite>Apologie de Socrate</cite>&nbsp;; Wittgenstein, <cite>Tractatus logico-philosophicus</cite>&nbsp;; Montaigne, Boileau et Zénon, aux passages indiqués.</li>
+      <li>La fausse citation de Voltaire&nbsp;: <a href="https://en.wikipedia.org/wiki/Evelyn_Beatrice_Hall">Evelyn Beatrice Hall</a> (en anglais).</li>
+    </ul>
     <p>Cours rédigé en décembre 2026. <a href="https://pctadon.github.io/website/">COLIN H-TECH</a>.</p>
   </div>
 </footer>
@@ -475,8 +1096,8 @@ const Voix = (() => {
       .replace(/[«»“”"]/g, '').replace(/→/g, ', puis,')
       .replace(/(\d{1,2}) h (\d{2})\b/g, '$1 heures $2').replace(/(\d{1,2}) h\b/g, '$1 heures')
       .replace(/\bCNV\b/g, 'C N V').replace(/\bDESC\b/g, 'D E S C').replace(/\bSTAR\b/g, 'Star')
-      .replace(/(\d) ?%/g, '$1 pour cent')
-      .replace(/\s*\(([^)]*)\)/g, ', $1,')
+      .replace(/(\d) ?%/g, '$1 pour cent').replace(/§\s?/g, 'paragraphe ')
+      .replace(/\s*\(pause\)\s*/gi, ' … ').replace(/\s*\(([^)]*)\)/g, ', $1,')
       .replace(/([.!?…:;])\s*,/g, '$1').replace(/\s+,/g, ',').replace(/,{2,}/g, ',').replace(/^[\s,]+|[\s,]+$/g, '');
   }
   const footer = t => t.replace(/\b([IVXLC]{1,6})\b/g, (m, r) => String(roman(r)));
@@ -670,7 +1291,7 @@ const Voix = (() => {
     addEventListener('pagehide', () => { try { SS.cancel(); } catch (e) { /* rien */ } });
   }
   return {
-    ok: OK, play, stop, pause, resume, decorate, textOf, spoken, icon: ICON,
+    ok: OK, play, stop, pause, resume, decorate, textOf, spoken, footer, icon: ICON,
     get auto() { return OK && P.auto; }, get playing() { return playing; },
     get voices() { return voices.map(short); }
   };
@@ -840,8 +1461,263 @@ const Dlg = (() => {
 })();
 
 /* ---- p2.js ---- */
-/* Partie 2 : en préparation. */
-(() => { if (typeof Voix !== 'undefined' && Voix.ok) Voix.decorate(document); })();
+/* Partie 2 : sophismes, dialogues, histoire STAR, citations, plan d'exposé, respiration, pitch, entretien. */
+(() => {
+  const { $, $$, nb, esc, fmt, RM } = Kit;
+  const VX = typeof Voix !== 'undefined' && Voix.ok ? Voix : null;   // lecture à voix haute, si le navigateur la propose
+  const words = Dlg.words;
+  const clock = s => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, '0')} s`;
+
+  /* ---------- 13. Repère le sophisme ---------- */
+  Dlg.coach('#coach-sophismes', [
+    { q: '« Ton idée de covoiturage ne vaut rien : tu n’as même pas ton permis. »', a: 0, why: 'On critique la personne au lieu de l’idée. Une idée de covoiturage peut être bonne, quel que soit celui qui la propose.' },
+    { q: '« Tu veux qu’on fasse des pauses plus courtes ? Donc tu veux qu’on travaille sans jamais s’arrêter ! »', a: 1, why: 'L’idée de départ est déformée en une version extrême, plus facile à attaquer.' },
+    { q: '« Soit tu es avec moi, soit tu es contre moi. »', a: 2, why: 'On peut être d’accord sur certains points et pas sur d’autres : il existe bien plus de deux positions.' },
+    { q: '« Si on accepte une minute de retard, bientôt plus personne ne viendra à l’heure, et l’entreprise fermera. »', a: 3, why: 'Une suite de catastrophes annoncée sans aucune preuve que chaque étape mènera à la suivante.' },
+    { q: '« Mon téléphone de cette marque est tombé en panne : cette marque, c’est de la camelote. »', a: 4, why: 'Une règle tirée d’un seul cas. Pour juger une marque, il faudrait des chiffres sur beaucoup d’appareils.' },
+    { q: '« Tout le monde télécharge des films sans payer, donc ce n’est pas grave. »', a: 5, why: 'Qu’une pratique soit répandue ne dit rien de sa légalité ni de ses conséquences.' },
+    { q: '« Tu critiques le planning ? Tu es arrivé il y a trois mois, tu ne peux pas comprendre. »', a: 0, why: 'On disqualifie la personne (son ancienneté) au lieu de répondre à sa critique.' },
+    { q: '« Il faut choisir : soit on embauche, soit on ferme le service. »', a: 2, why: 'D’autres solutions existent : réorganiser, étaler la charge, sous-traiter une partie…' },
+    { q: '« Tu dis que le logiciel a des défauts ? Alors, pour toi, tout ce qu’on a fait ne sert à rien ! »', a: 1, why: 'Relever des défauts ne veut pas dire rejeter tout le travail : l’idée est caricaturée.' },
+    { q: '« Tous mes amis vont à cette salle de sport, donc c’est forcément la meilleure. »', a: 5, why: 'La popularité n’est pas une preuve de qualité : compare plutôt les prix, les horaires, le matériel.' }
+  ], ['Attaque personnelle', 'Homme de paille', 'Fausse alternative', 'Pente glissante', 'Généralisation hâtive', 'Tout le monde le fait'], { title: 'Repère le sophisme' });
+
+  /* ---------- 13. Convaincre son responsable ---------- */
+  Dlg.mount('#dlg-convaincre', {
+    who: { a: 'Marc' }, g: { a: 'm' }, title: 'Dialogue : convaincre ton responsable',
+    intro: 'Tu voudrais remplacer les fiches de contrôle papier par une check-list sur tablette. Marc, ton responsable, passe près de toi.',
+    start: [],
+    steps: [
+      { ask: 'Comment abordes-tu le sujet ?', opts: [
+        { t: 'Il faut absolument changer : le papier, c’est dépassé.', s: 0,
+          fb: 'Un jugement et une injonction, sans aucun argument : Marc va se défendre.',
+          then: [['a', 'Dépassé ? Ça marche très bien depuis dix ans. Bon, vas-y, explique.']] },
+        { t: 'J’ai une idée, mais tu vas sûrement dire non…', s: 1,
+          fb: 'Tu demandes la parole, c’est bien, mais tu affaiblis ton idée avant même de la présenter.',
+          then: [['a', 'Dis toujours, on verra bien.']] },
+        { t: 'Tu as deux minutes ? J’ai une idée qui pourrait nous faire gagner du temps sur les contrôles.', s: 2,
+          fb: 'Tu demandes un moment précis et tu annonces tout de suite ce qu’il y gagne : il a envie d’écouter.',
+          then: [['a', 'Deux minutes, d’accord. Je t’écoute.']] }] },
+      { ask: 'Quel argument donnes-tu ?', opts: [
+        { t: 'Si on ne change pas, on va perdre des clients et l’entreprise va fermer.', s: 0,
+          fb: 'Une pente glissante : une catastrophe annoncée sans preuve. Marc ne te prend pas au sérieux.',
+          then: [['a', 'N’exagérons rien. Et combien ça coûterait, ton idée ? On n’a pas de budget.']] },
+        { t: 'La semaine dernière, on a mis deux heures à retrouver une fiche pour l’audit. Avec une tablette, chaque contrôle est daté et rangé tout seul.', s: 2,
+          fb: 'Un fait vécu que Marc connaît, et une solution précise : c’est un vrai argument.',
+          then: [['a', 'C’est vrai que cet audit nous a fait perdre du temps. Mais combien ça coûte ? On n’a pas de budget.']] },
+        { t: 'Ce serait mieux, crois-moi.', s: 0,
+          fb: 'Tu demandes à être cru sans rien prouver. Même avec un bon ethos, il faut des raisons.',
+          then: [['a', 'Mieux comment ? Et combien ça coûte ? On n’a pas de budget.']] }] },
+      { ask: 'Marc objecte qu’il n’y a pas de budget. Ta réponse ?', opts: [
+        { t: 'Tu dis toujours non à tout.', s: 0,
+          fb: 'Une attaque personnelle doublée d’une généralisation : la discussion s’arrête là.',
+          then: [['a', 'Bon, on en reparlera une autre fois.']] },
+        { t: 'Ce n’est pas cher, enfin, je crois.', s: 1,
+          fb: 'Tu ne contestes pas l’objection, mais ta réponse est vague. Prépare un chiffre ou une proposition concrète.',
+          then: [['a', 'Renseigne-toi, et reviens avec un prix.']] },
+        { t: 'Je comprends, le budget est serré. On peut tester un mois avec l’application gratuite, sur une seule ligne. Si ça ne marche pas, on revient au papier.', s: 2,
+          fb: 'Tu reconnais l’objection, puis tu proposes un essai gratuit, limité et réversible : il est facile de dire oui.',
+          then: [['a', 'Un mois, sur une ligne, sans frais… D’accord. Montre-moi ça lundi.']] }] }
+    ],
+    end: 'Un bénéfice pour l’autre, un fait précis, une réponse calme à l’objection et un essai réversible : c’est souvent plus convaincant qu’un long discours.'
+  });
+
+  /* ---------- 14. Histoire STAR ---------- */
+  const st = ['s', 't', 'a', 'r'].map(k => $('#star-' + k)), sout = $('#star-out'), ssay = $('#star-say');
+  let starText = '';
+  const has = (re, s) => re.test(s);
+  const NUM = /\d|(?<!\p{L})(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|vingt|trente|cent|mille|moitié|double|tiers|quart)(?!\p{L})/iu;
+  function starRun() {
+    const v = st.map(x => x.value.trim());
+    const parts = v.filter(Boolean);
+    if (!parts.length) { starText = ''; sout.innerHTML = '<p class="hint">Remplis au moins une partie.</p>'; return; }
+    starText = parts.map(s => /[.!?…]$/.test(s) ? s : s + '.').join(' ');
+    const n = words(starText), sec = n / 130 * 60, msgs = [];
+    if (!v[2]) msgs.push(['warn', 'Il manque l’action : c’est le cœur de l’histoire.']);
+    else if (!/(^|[\s’'])(je|j[’']|moi)\b/iu.test(v[2])) msgs.push(['warn', 'Action : dis ce que tu as fait, toi, avec des « je », pas seulement « on » ou « nous ».']);
+    if (!v[3]) msgs.push(['warn', 'Il manque le résultat : qu’est-ce qui a changé grâce à ton action ?']);
+    else if (!has(NUM, v[3])) msgs.push(['info', 'Résultat : un chiffre ou un fait précis rend l’histoire plus convaincante.']);
+    if (words(v[0]) > 45) msgs.push(['warn', 'Situation : raccourcis le contexte, deux phrases suffisent.']);
+    if (sec > 120) msgs.push(['warn', `Trop long : environ ${clock(sec)} à voix haute. Vise une à deux minutes.`]);
+    if (!msgs.length) msgs.push(['ok', 'Ton histoire a les quatre parties, une action personnelle et un résultat concret.']);
+    sout.innerHTML = `<p class="cnv-say">${nb(esc(starText))}</p><div class="stats"><div><span>Mots</span><strong>${n}</strong></div><div><span>À voix haute</span><strong>${Math.round(sec)} s</strong></div><div><span>Parties</span><strong>${parts.length} sur 4</strong></div></div>${msgs.map(([c, t]) => `<p class="msg ${c}">${nb(esc(t))}</p>`).join('')}`;
+  }
+  if (sout) { st.forEach(x => x.addEventListener('input', starRun)); starRun(); }
+  if (ssay && VX) ssay.addEventListener('click', () => { if (starText) VX.play([{ t: starText, el: $('.cnv-say', sout), role: 'me', vs: ['f'] }], { title: 'Ton histoire', btn: ssay }); });
+
+  /* ---------- 15. Citation : avec ou sans source ? ---------- */
+  Dlg.coach('#coach-citations', [
+    { q: 'Une phrase de Montaigne, retrouvée dans les Essais, livre III, chapitre 13.', a: 0, why: 'Auteur, œuvre et passage : tu peux la citer, et n’importe qui peut vérifier.' },
+    { q: 'Une « citation d’Einstein » vue sur une image partagée sur les réseaux sociaux, sans référence.', a: 1, why: 'Beaucoup de phrases sont attribuées à Einstein sans qu’il les ait écrites. Sans source précise, ne la cite pas comme une vérité.' },
+    { q: '« Je sais que je ne sais rien », attribuée à Socrate.', a: 1, why: 'C’est un résumé simplifié de l’Apologie de Socrate de Platon. Dis plutôt « en substance » ou cite le vrai passage.' },
+    { q: 'Une maxime de La Rochefoucauld, avec son numéro, lue sur Wikisource.', a: 0, why: 'Le numéro de la maxime permet à chacun de la retrouver.' },
+    { q: 'Une phrase qu’un collègue attribue « de mémoire » à Victor Hugo.', a: 1, why: 'La mémoire déforme les phrases et les auteurs. Vérifie avant de la répéter.' },
+    { q: '« Sois le changement que tu veux voir dans le monde », attribuée à Gandhi.', a: 1, why: 'On ne la retrouve pas telle quelle dans ses écrits : c’est un résumé d’une idée plus longue. Dis « on attribue à Gandhi l’idée que… ».' },
+    { q: '« Le grand remède de la colère, c’est le temps. » Sénèque, De la colère, livre II, chapitre 28, traduction Baillard.', a: 0, why: 'Une source complète, jusqu’au traducteur : parfait.' },
+    { q: 'Une phrase de Pascal trouvée dans un recueil de citations qui donne le numéro du fragment des Pensées.', a: 0, why: 'Le numéro du fragment permet de vérifier dans n’importe quelle édition sérieuse des Pensées.' }
+  ], ['Je peux la citer', 'Je vérifie d’abord'], { title: 'Une citation, avec ou sans source ?' });
+
+  /* ---------- 15. Citations à connaître ---------- */
+  const TH = { ecouter: 'Écouter', peu: 'Parler peu', clair: 'Être clair', comprendre: 'Comprendre l’autre', colere: 'Colère et calme', convaincre: 'Convaincre', douter: 'Douter', agir: 'Agir' };
+  const Q = [
+    { th: 'ecouter', q: 'La parole est moitié à celui qui parle, moitié à celui qui l’écoute.', a: 'Montaigne', w: 'Essais', ref: 'livre III, chapitre 13',
+      mean: 'Communiquer est un travail à deux : celui qui écoute participe autant que celui qui parle.', use: 'Pour inviter un groupe à écouter : « Montaigne disait que la parole est moitié à celui qui parle, moitié à celui qui l’écoute. Alors, écoutons-nous vraiment. »' },
+    { th: 'ecouter peu', q: 'Nous avons deux oreilles et une seule bouche, pour écouter davantage et parler moins.', a: 'Zénon de Kition', w: 'rapporté par Diogène Laërce, Vies des philosophes', ref: 'VII, 23',
+      mean: 'Écouter avant de parler, et plus qu’on ne parle.', use: 'Avec humour, pour toi-même avant une réunion tendue.' },
+    { th: 'peu clair', q: 'Comme c’est le caractère des grands esprits de faire entendre en peu de paroles beaucoup de choses, les petits esprits, au contraire, ont le don de beaucoup parler, et de ne rien dire.', a: 'La Rochefoucauld', w: 'Maximes', ref: '142',
+      mean: 'La qualité d’une parole ne se mesure pas à sa longueur.', use: 'Pour justifier un message court : « Je serai bref, La Rochefoucauld m’en voudrait. »' },
+    { th: 'clair', q: 'Ce que l’on conçoit bien s’énonce clairement, / Et les mots pour le dire arrivent aisément.', a: 'Boileau', w: 'L’Art poétique', ref: 'chant I, 1674',
+      mean: 'Si tu n’arrives pas à le dire simplement, c’est que l’idée n’est pas encore claire pour toi.', use: 'Pour te rappeler de résumer ton idée en une phrase avant de la présenter.' },
+    { th: 'convaincre', q: 'On se persuade mieux, pour l’ordinaire, par les raisons qu’on a soi-même trouvées que par celles qui sont venues dans l’esprit des autres.', a: 'Pascal', w: 'Pensées', ref: 'fragment 10, édition Brunschvicg',
+      mean: 'On convainc mieux en aidant l’autre à trouver les raisons qu’en les lui imposant.', use: 'Avant une discussion : préparer des questions plutôt qu’un discours.' },
+    { th: 'colere comprendre', q: 'Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu’ils portent sur les choses.', a: 'Épictète', w: 'Manuel', ref: 'V',
+      mean: 'Notre réaction dépend en grande partie de la façon dont nous interprétons ce qui arrive.', use: 'Pour prendre du recul après une critique : « Est-ce la critique qui me blesse, ou ce que je me raconte à son sujet ? »' },
+    { th: 'agir colere', q: 'Il y a des choses qui dépendent de nous, et d’autres qui n’en dépendent pas.', a: 'Épictète', w: 'Manuel', ref: 'I (traduction courante)',
+      mean: 'Concentre ton énergie sur ce que tu contrôles : ta préparation, tes mots, tes actes.', use: 'Contre le trac : « Le jugement du jury ne dépend pas de moi ; ma préparation, si. »' },
+    { th: 'colere', q: 'Le grand remède de la colère, c’est le temps.', a: 'Sénèque', w: 'De la colère', ref: 'livre II, chapitre 28 (traduction Baillard)',
+      mean: 'Attendre avant de réagir laisse retomber la colère.', use: 'Pour proposer une pause : « Comme disait Sénèque, le grand remède de la colère, c’est le temps. On en reparle demain ? »' },
+    { th: 'comprendre', q: 'Ne pas rire, ne pas pleurer, ne pas détester, mais comprendre.', a: 'Spinoza', w: 'Traité politique', ref: 'chapitre I, § 4 (d’après le latin « non ridere, non lugere, neque detestari, sed intelligere »)',
+      mean: 'Face au comportement des autres, chercher à comprendre avant de juger.', use: 'Dans un conflit : « Avant de juger, j’aimerais comprendre ce qui t’a poussé à faire ça. »' },
+    { th: 'peu', q: 'Celui qui sait ne parle pas ; celui qui parle ne sait pas.', a: 'Lao-Tseu', w: 'Tao-tö-king', ref: 'chapitre 56 (traduction courante)',
+      mean: 'Une invitation à la modestie : la vraie connaissance n’a pas besoin de s’afficher. Ce n’est pas un ordre de se taire.', use: 'Avec humour, à propos de soi : jamais pour faire taire quelqu’un.' },
+    { th: 'agir', q: 'Il ne s’agit plus de discuter sur ce que doit être l’homme de bien, mais de l’être.', a: 'Marc Aurèle', w: 'Pensées', ref: 'livre X, 16 (traduction courante)',
+      mean: 'Les actes comptent plus que les beaux discours.', use: 'Pour conclure une réunion : « Assez parlé du projet idéal : passons aux actes. »' },
+    { th: 'douter', q: 'Ce que je ne sais pas, je ne crois pas non plus le savoir.', a: 'Socrate', w: 'dans l’Apologie de Socrate de Platon', ref: '21d (traduction courante)',
+      mean: 'La sagesse commence par reconnaître les limites de ce qu’on sait.', use: 'Pour assumer un « je ne sais pas » : « Je préfère faire comme Socrate : je ne sais pas, je vérifie. »' },
+    { th: 'douter', q: 'Que sais-je ?', a: 'Montaigne', w: 'Essais', ref: 'livre II, chapitre 12',
+      mean: 'La devise du doute : avant d’affirmer, se demander ce qu’on sait vraiment.', use: 'Pour toi-même, avant de conclure trop vite sur quelqu’un.' },
+    { th: 'peu', q: 'Ce dont on ne peut parler, il faut le taire.', a: 'Wittgenstein', w: 'Tractatus logico-philosophicus', ref: 'proposition 7 (traduction courante)',
+      mean: 'Une thèse sur les limites du langage et de la logique. Attention : s’en servir pour dire à quelqu’un de se taire est un contresens.', use: 'À citer surtout comme exemple de phrase célèbre souvent mal comprise.' }
+  ];
+  const qf = $('#q-filter'), ql = $('#q-list');
+  if (ql) {
+    qf.innerHTML = `<button type="button" class="chip" data-th="" aria-pressed="true">Toutes</button>` + Object.entries(TH).map(([k, l]) => `<button type="button" class="chip" data-th="${k}" aria-pressed="false">${esc(l)}</button>`).join('');
+    ql.innerHTML = Q.map((c, i) => `<article class="qcard" data-th="${c.th}" data-i="${i}">
+      <div class="q-head"><span class="q-tags">${c.th.split(' ').map(k => esc(TH[k])).join(', ')}</span>${VX ? `<button type="button" class="aud-btn" data-q="${i}" aria-pressed="false" aria-label="Écouter la citation" title="Écouter">${VX.icon.spk}</button>` : ''}</div>
+      <blockquote><p>${nb(esc('« ' + c.q + ' »'))}</p></blockquote>
+      <p class="q-src">${esc(c.a)}, <cite>${esc(c.w)}</cite>, ${nb(esc(c.ref))}</p>
+      <p class="q-mean"><b>Ce que ça veut dire.</b> ${nb(esc(c.mean))}</p>
+      <p class="q-use"><b>Pour l’utiliser.</b> ${nb(esc(c.use))}</p></article>`).join('');
+    qf.addEventListener('click', e => {
+      const b = e.target.closest('[data-th]'); if (!b) return;
+      $$('[data-th]', qf).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      $$('.qcard', ql).forEach(c => { c.hidden = !!b.dataset.th && !c.dataset.th.split(' ').includes(b.dataset.th); });
+    });
+    ql.addEventListener('click', e => {
+      const b = e.target.closest('[data-q]'); if (!b || !VX) return;
+      const c = Q[+b.dataset.q], card = b.closest('.qcard');
+      VX.play([{ t: c.q, el: $('blockquote', card), role: 'n', pause: 300 }, { t: VX.footer(`${c.a}, ${c.w}, ${c.ref}.`), el: $('.q-src', card), role: 'n', pause: 300 }, { t: 'Ce que ça veut dire. ' + c.mean, el: $('.q-mean', card), role: 'n' }, { t: 'Pour l’utiliser. ' + c.use, el: $('.q-use', card), role: 'n' }], { title: `Citation : ${c.a}`, btn: b });
+    });
+  }
+
+  /* ---------- 16. Plan d'exposé ---------- */
+  const pd = $('#plan-d'), pp = $('#plan-p'), pout = $('#plan-out');
+  const mmss = s => { s = Math.round(s / 5) * 5; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  function planRun() {
+    const T = +pd.value * 60, n = +pp.value, margin = 0.1 * T, S = T - margin;
+    const intro = Math.max(20, 0.1 * S), concl = Math.max(20, 0.1 * S), body = S - intro - concl, part = body / n;
+    const rows = [['Introduction', intro, 'accroche, sujet, plan'], ...Array.from({ length: n }, (_, k) => [`Partie ${k + 1}`, part, 'une idée, un exemple']), ['Conclusion', concl, 'message à retenir, merci'], ['Marge', margin, 'pour l’imprévu ou un ralentissement']];
+    let t = 0;
+    const tr = rows.map(([lab, d, what]) => { const a = t; t += d; return `<tr><td>${lab}</td><td>${mmss(a)} à ${mmss(t)}</td><td>${what}</td></tr>`; }).join('');
+    const slides = Math.max(3, Math.round(S / 60)), wcount = Math.round(S / 60 * 130 / 10) * 10;
+    pout.innerHTML = `<div class="scroll"><table class="jobs mini-t plan"><thead><tr><th>Moment</th><th>Minutage</th><th>Contenu</th></tr></thead><tbody>${tr}</tbody></table></div>
+      <div class="stats"><div><span>Temps de parole</span><strong>${mmss(S)}</strong></div><div><span>Diapositives, au plus</span><strong>${slides}</strong></div><div><span>Mots, environ</span><strong>${wcount}</strong></div></div>
+      <p class="hint">${nb(esc(`Environ une diapositive par minute au maximum, et à peu près ${wcount} mots à un rythme posé de 130 mots par minute. N’apprends pas ce texte par cœur : seulement ta première et ta dernière phrase.`))}</p>`;
+  }
+  if (pout) { [pd, pp].forEach(x => x.addEventListener('change', planRun)); planRun(); }
+
+  /* ---------- 17. Respiration lente ---------- */
+  const bgo = $('#breath-go'), bbox = $('#breath'), bout = $('#breath-out'), bvoice = $('#breath-voice');
+  if (bgo) {
+    const circ = $('.b-circle', bbox), btxt = $('.b-txt', bbox), IN = 4, OUT = 6, CYCLES = 6;
+    let timers = [], running = false;
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (f, ms) => timers.push(setTimeout(f, ms));
+    function phase(name, sec, grow) {
+      circ.classList.toggle('in', grow); circ.classList.toggle('out', !grow);
+      circ.style.transitionDuration = RM ? '0s' : sec + 's';
+      for (let k = 0; k < sec; k++) later(() => { btxt.textContent = `${name} ${sec - k}`; }, k * 1000);
+      if (VX && bvoice && bvoice.checked) VX.play([{ t: name, role: 'n', pause: 0 }], { title: 'Respiration lente' });
+    }
+    function stop(done) {
+      clear(); running = false; circ.classList.remove('in', 'out'); circ.style.transitionDuration = '0.6s';
+      btxt.textContent = done ? 'Bravo' : 'Prêt ?'; bgo.textContent = 'Commencer'; bgo.setAttribute('aria-pressed', 'false');
+      bout.textContent = done ? 'Une minute de respiration lente : comment te sens-tu ? Tu peux recommencer si besoin.' : '';
+    }
+    bgo.addEventListener('click', () => {
+      if (running) { stop(false); if (VX) VX.stop(); return; }
+      running = true; bgo.textContent = 'Arrêter'; bgo.setAttribute('aria-pressed', 'true');
+      for (let c = 0; c < CYCLES; c++) {
+        const t0 = c * (IN + OUT) * 1000;
+        later(() => { phase('Inspire', IN, true); bout.textContent = `Cycle ${c + 1} sur ${CYCLES}`; }, t0);
+        later(() => phase('Expire', OUT, false), t0 + IN * 1000);
+      }
+      later(() => stop(true), CYCLES * (IN + OUT) * 1000);
+    });
+  }
+
+  /* ---------- 18. Pitch d'une minute ---------- */
+  const pi = [1, 2, 3, 4].map(k => $('#pitch-' + k)), piout = $('#pitch-out'), pisay = $('#pitch-say');
+  let pitch = '';
+  function pitchRun() {
+    const v = pi.map(x => x.value.trim()), parts = v.filter(Boolean);
+    if (!parts.length) { pitch = ''; piout.innerHTML = '<p class="hint">Remplis au moins une partie.</p>'; return; }
+    pitch = parts.map(s => /[.!?…]$/.test(s) ? s : s + '.').join(' ');
+    const n = words(pitch), sec = n / 130 * 60, msgs = [];
+    if (sec > 75) msgs.push(['warn', `Trop long : environ ${Math.round(sec)} secondes. Garde l’essentiel pour tenir dans une minute.`]);
+    else if (sec < 30) msgs.push(['info', `Plutôt court : environ ${Math.round(sec)} secondes. Tu peux ajouter une précision sur ta réalisation ou sur ce que tu cherches.`]);
+    if (!v[2]) msgs.push(['warn', 'Ajoute une preuve : une réalisation concrète rend ton pitch crédible.']);
+    if (!v[3]) msgs.push(['warn', 'Termine par ce que tu cherches : la personne doit savoir comment t’aider.']);
+    if (!msgs.length) msgs.push(['ok', 'Ton pitch tient dans une minute, avec une preuve et un objectif clair. Entraîne-toi à le dire naturellement, sans le réciter.']);
+    piout.innerHTML = `<p class="cnv-say">${nb(esc(pitch))}</p><div class="stats"><div><span>Mots</span><strong>${n}</strong></div><div><span>À voix haute</span><strong>${Math.round(sec)} s</strong></div><div><span>Objectif</span><strong>≈ 60 s</strong></div></div>${msgs.map(([c, t]) => `<p class="msg ${c}">${nb(esc(t))}</p>`).join('')}`;
+  }
+  if (piout) { pi.forEach(x => x.addEventListener('input', pitchRun)); pitchRun(); }
+  if (pisay && VX) pisay.addEventListener('click', () => { if (pitch) VX.play([{ t: pitch, el: $('.cnv-say', piout), role: 'me', vs: ['f'] }], { title: 'Ton pitch', btn: pisay }); });
+
+  /* ---------- 18. L'entretien d'embauche ---------- */
+  Dlg.mount('#dlg-entretien', {
+    who: { a: 'La recruteuse' }, g: { a: 'f' }, title: 'Dialogue : l’entretien d’embauche',
+    intro: 'Tu passes un entretien pour un poste de technicien. La recruteuse t’accueille.',
+    start: [['a', 'Bonjour, asseyez-vous. Pour commencer, parlez-moi de vous.']],
+    steps: [
+      { ask: 'Que réponds-tu ?', opts: [
+        { t: 'Tout est dans mon CV.', s: 0,
+          fb: 'La recruteuse a lu ton CV : elle veut t’entendre. Cette question teste aussi ta façon de communiquer.',
+          then: [['a', 'Je l’ai lu, oui. Mais j’aimerais vous entendre. Bon… Quel est votre principal défaut ?']] },
+        { t: 'Je termine un bachelier en automatisation. Pendant mon stage, j’ai automatisé un poste de contrôle, et c’est ce que j’aime : rendre une machine plus fiable. C’est pour ça que votre poste m’intéresse.', s: 2,
+          fb: 'Le présent, une preuve, ta motivation reliée au poste, en moins d’une minute : un pitch clair.',
+          then: [['a', 'Très bien. Et quel est votre principal défaut ?']] },
+        { t: 'Alors… je m’appelle Alex, j’ai 24 ans, j’aime le foot et les jeux vidéo, et je cherche du travail.', s: 0,
+          fb: 'Des informations personnelles sans lien avec le poste. On attend ton parcours, tes compétences et ta motivation.',
+          then: [['a', 'D’accord… Et quel est votre principal défaut ?']] }] },
+      { ask: 'Quel est ton principal défaut ?', opts: [
+        { t: 'Je suis trop perfectionniste.', s: 1,
+          fb: 'La réponse toute faite que les recruteurs entendent tous les jours : elle sonne faux et ne dit rien de toi.',
+          then: [['a', 'C’est ce que tout le monde répond… Bien. Avez-vous des questions ?']] },
+        { t: 'Je n’ai pas vraiment de défaut.', s: 0,
+          fb: 'Personne n’en est dépourvu : cette réponse paraît arrogante ou peu lucide.',
+          then: [['a', 'Vraiment ? Bon. Avez-vous des questions ?']] },
+        { t: 'J’ai parfois du mal à prendre la parole en réunion. Je m’entraîne : je prépare un point à dire à chaque réunion, et ça va déjà mieux.', s: 2,
+          fb: 'Un vrai défaut, qui n’empêche pas de faire le travail, et ce que tu fais pour progresser : c’est honnête et rassurant.',
+          then: [['a', 'C’est honnête, merci. Avez-vous des questions ?']] }] },
+      { ask: 'As-tu des questions ?', opts: [
+        { t: 'Oui : à quoi ressemble une journée type dans l’équipe, et sur quels projets je travaillerais au début ?', s: 2,
+          fb: 'Des questions sur le travail lui-même : tu montres ton intérêt et tu te projettes dans le poste.',
+          then: [['a', 'Bonne question ! Le matin, on commence par le tour des machines…']] },
+        { t: 'Combien de jours de congé j’aurai ?', s: 1,
+          fb: 'C’est légitime, mais en première question, cela donne l’impression que tu penses déjà aux vacances. Commence par le travail.',
+          then: [['a', 'Tout sera précisé dans le contrat. Autre chose ?']] },
+        { t: 'Non, c’est bon.', s: 0,
+          fb: 'Ne poser aucune question donne l’impression d’un manque d’intérêt pour le poste.',
+          then: [['a', 'Très bien. Nous vous recontacterons.']] }] }
+    ],
+    end: 'Un pitch relié au poste, un défaut honnête avec un plan pour progresser, une vraie question à la fin : trois réflexes qui comptent en entretien.'
+  });
+
+  Kit.exercises(document);
+  Kit.quiz($('#quiz2-form'));
+  if (VX) VX.decorate(document);
+})();
 
 </script>
 </body>
