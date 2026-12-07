@@ -748,7 +748,7 @@ table.jobs.mini-t th,table.jobs.mini-t td{padding:7px 12px}
 
 </style>
 <title>Simulateur de circuits</title>
-<meta name="description" content="Simulateur de circuits électriques en ligne : pose piles, résistances, lampes, LED, condensateurs, bobines, diodes, fusibles et appareils de mesure sur une grille, puis lis les tensions, les courants et le calcul pas à pas.">
+<meta name="description" content="Simulateur de circuits électriques en ligne : pose piles, résistances, lampes, LED, condensateurs, bobines, diodes, transistors, amplificateurs opérationnels, fusibles et appareils de mesure sur une grille, puis lis les tensions, les courants et le calcul pas à pas.">
 </head>
 <body data-page="simulateur">
 <header class="top">
@@ -816,11 +816,12 @@ table.jobs.mini-t th,table.jobs.mini-t td{padding:7px 12px}
   <div class="card">
     <h2>Bon à savoir</h2>
     <ul class="tips">
-      <li>Les points d’un même fil sont reliés. Un composant ne se raccorde que par ses deux bornes.</li>
+      <li>Les points d’un même fil sont reliés. Un composant ne se raccorde que par ses bornes&nbsp;: deux en général, trois pour le transistor (collecteur, base, émetteur) et l’ampli op (entrées − et +, sortie).</li>
       <li>Le sens du courant affiché est le sens conventionnel&nbsp;: il sort par la borne + du générateur. Les électrons circulent en sens inverse.</li>
       <li>Écris les valeurs avec les préfixes&nbsp;: 4,7k pour 4,7&nbsp;kΩ, 2M2 pour 2,2&nbsp;MΩ, 100µ pour 100&nbsp;µF, 10m pour 10&nbsp;mH.</li>
       <li>Les composants sont presque idéaux&nbsp;: fils sans résistance, voltmètre qui ne consomme rien, ampèremètre sans résistance. Seuls les générateurs ont une petite résistance interne, réglable.</li>
       <li>Une LED grille au-delà d’environ 30&nbsp;mA, une lampe au double de sa puissance, un fusible au-delà d’une fois et demie son calibre. C’est simplifié, mais réaliste.</li>
+      <li>L’ampli op a sa propre alimentation symétrique, non dessinée (±12&nbsp;V par défaut)&nbsp;: sa sortie sature environ 1&nbsp;V en dessous. Ses entrées ne consomment aucun courant.</li>
       <li>La simulation commence à la mise sous tension&nbsp;: condensateurs déchargés, bobines sans courant.</li>
     </ul>
   </div>
@@ -830,13 +831,14 @@ table.jobs.mini-t th,table.jobs.mini-t td{padding:7px 12px}
   <div class="part-card">
     <a class="card" href="index.html"><b>Partie 1&nbsp;: électricité</b><span>Loi d’Ohm, puissance, série et parallèle, Kirchhoff, alternatif, triphasé, moteurs, sécurité électrique.</span></a>
     <a class="card" href="electronique.html"><b>Partie 2&nbsp;: électronique</b><span>Diode, LED, redressement, transistor, MOSFET, amplificateur opérationnel, filtres, capteurs, électronique médicale.</span></a>
+    <a class="card" href="industrie-numerique.html"><b>Partie 3&nbsp;: industrie et numérique</b><span>Contacteurs et auto-maintien, démarrage des moteurs, électronique de puissance, 555, logique, Karnaugh, bascules, microcontrôleurs.</span></a>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>Le simulateur résout le circuit par analyse nodale modifiée et suit son évolution dans le temps par la méthode des trapèzes, comme les simulateurs de type SPICE. Les diodes suivent le modèle de Shockley. <a href="https://pctadon.github.io/website/">COLIN H-TECH</a>.</p>
+    <p>Le simulateur résout le circuit par analyse nodale modifiée et suit son évolution dans le temps par la méthode des trapèzes, comme les simulateurs de type SPICE. Les diodes suivent le modèle de Shockley, les transistors celui d’Ebers-Moll. <a href="https://pctadon.github.io/website/">COLIN H-TECH</a>.</p>
   </div>
 </footer>
 
@@ -1060,7 +1062,8 @@ const Kit = (() => {
 /* ---- circuit.js ---- */
 /* Moteur de simulation de circuits électriques : analyse nodale modifiée sur une grille.
    Continu (point de fonctionnement) et transitoire (méthode des trapèzes), diodes, LED et Zener par Newton-Raphson,
-   lampe, fusible, interrupteur temporisé, courants dans les fils, réduction série-parallèle et lois de Kirchhoff. */
+   lampe, fusible, interrupteur temporisé, transistor NPN (Ebers-Moll), amplificateur opérationnel saturable,
+   courants dans les fils, réduction série-parallèle et lois de Kirchhoff. */
 const Circ = (() => {
   const VT = 0.025852, GMIN = 1e-12, GJ = 1e-9, ROPEN = 1e9, RCLOSED = 1e-4;
   const LED = { rouge: 1.9, orange: 2.0, jaune: 2.05, verte: 2.2, bleue: 3.0, blanche: 3.1 };
@@ -1068,32 +1071,49 @@ const Circ = (() => {
   const DEF = {
     wire: {}, A: {}, VM: {}, GND: {},
     R: { R: 100, Pmax: 0.25 }, V: { U: 9, r: 0.1 }, AC: { U: 12, f: 50, r: 0.1 }, C: { C: 100e-6 }, L: { L: 0.1 },
-    D: {}, Z: { Vz: 5.1 }, LED: { color: 'rouge' }, SW: { closed: true, t: null }, LAMP: { Un: 6, Pn: 3 }, FUSE: { In: 1 }
+    D: {}, Z: { Vz: 5.1 }, LED: { color: 'rouge' }, SW: { closed: true, t: null }, LAMP: { Un: 6, Pn: 3 }, FUSE: { In: 1 },
+    Q: { beta: 100, flip: false }, OA: { Vcc: 12, flip: false }
   };
   const NAME = { wire: 'Fil', A: 'Ampèremètre', VM: 'Voltmètre', GND: 'Masse', R: 'Résistance', V: 'Générateur continu', AC: 'Générateur alternatif',
-    C: 'Condensateur', L: 'Bobine', D: 'Diode', Z: 'Diode Zener', LED: 'LED', SW: 'Interrupteur', LAMP: 'Lampe', FUSE: 'Fusible' };
-  const PREFIX = { R: 'R', V: 'G', AC: 'G', C: 'C', L: 'L', D: 'D', Z: 'DZ', LED: 'LED', SW: 'K', LAMP: 'H', FUSE: 'F', A: 'A', VM: 'V' };
+    C: 'Condensateur', L: 'Bobine', D: 'Diode', Z: 'Diode Zener', LED: 'LED', SW: 'Interrupteur', LAMP: 'Lampe', FUSE: 'Fusible',
+    Q: 'Transistor NPN', OA: 'Amplificateur opérationnel' };
+  const PREFIX = { R: 'R', V: 'G', AC: 'G', C: 'C', L: 'L', D: 'D', Z: 'DZ', LED: 'LED', SW: 'K', LAMP: 'H', FUSE: 'F', A: 'A', VM: 'V', Q: 'T', OA: 'AOP' };
+  const OA_GAIN = 1e5, OA_G = 1, OA_VDROP = 1;                // gain en boucle ouverte, 1 ÷ résistance de sortie (1 Ω), chute de saturation
+  const QIS = 1e-14, QBR = 1;                                // transistor : courant de saturation, gain inverse
   const fin = (v, d) => (Number.isFinite(+v) ? +v : d);
   const key = p => p[0] + ',' + p[1];
+
+  /* troisième borne des composants à trois pattes, déduite des deux points posés (distants de deux cases) :
+     transistor : a = collecteur, b = émetteur, base sur le côté ; AOP : a et b = entrées, sortie à deux cases. */
+  function third(p) {
+    if (!p || (p.type !== 'Q' && p.type !== 'OA') || !Array.isArray(p.a) || !Array.isArray(p.b)) return null;
+    const dx = Math.sign(p.b[0] - p.a[0]), dy = Math.sign(p.b[1] - p.a[1]), m = [(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2];
+    if (!dx === !dy) return null;                          // ni sur une ligne ni sur une colonne
+    if (p.type === 'Q') return [m[0] + (p.flip ? dy : -dy), m[1] + (p.flip ? -dx : dx)];
+    return [m[0] + 2 * dy, m[1] - 2 * dx];
+  }
+  const OAinputs = p => (p.flip ? { inv: p.nb, non: p.na } : { inv: p.na, non: p.nb });
+  const oaVsat = p => Math.max(0.5, Math.abs(fin(p.Vcc, 12)) - OA_VDROP);
 
   /* ---------- préparation : nœuds, noms, paramètres ---------- */
   function prepare(circ) {
     const parts = (circ.parts || []).map((p, k) => {
       const q = Object.assign({ id: p.id || 'p' + k, type: p.type, a: p.a, b: p.b || p.a }, DEF[p.type] || {}, p);
       q.state = p.state || {};
+      if (q.type === 'Q' || q.type === 'OA') q.c = third(q);
       return q;
-    }).filter(p => DEF[p.type] && Array.isArray(p.a) && Array.isArray(p.b));
+    }).filter(p => DEF[p.type] && Array.isArray(p.a) && Array.isArray(p.b) && (!(p.type === 'Q' || p.type === 'OA') || (p.c && Number.isInteger(p.c[0]) && Number.isInteger(p.c[1]))));
     const cnt = {}; parts.forEach(p => { const pf = PREFIX[p.type]; if (pf) { cnt[pf] = (cnt[pf] || 0) + 1; p.label = p.label || pf + cnt[pf]; } });
     // union-find des points reliés par des fils ou des ampèremètres
     const par = {}, find = x => (par[x] === x ? x : (par[x] = find(par[x]))), uni = (x, y) => { x = find(x); y = find(y); if (x !== y) par[y] = x; };
-    parts.forEach(p => { [p.a, p.b].forEach(pt => { const k = key(pt); if (!(k in par)) par[k] = k; }); });
+    parts.forEach(p => { [p.a, p.b, p.c].forEach(pt => { if (!pt) return; const k = key(pt); if (!(k in par)) par[k] = k; }); });
     parts.forEach(p => { if (p.type === 'wire' || p.type === 'A') uni(key(p.a), key(p.b)); });
     // référence : la masse, sinon la borne − du premier générateur, sinon le premier point
     const gnd = parts.find(p => p.type === 'GND'), src = parts.find(p => p.type === 'V' || p.type === 'AC');
     const refKey = gnd ? find(key(gnd.a)) : src ? find(key(src.b)) : parts.length ? find(key(parts[0].a)) : null;
     const idx = {}; let n = 0;
     Object.keys(par).forEach(k => { const r = find(k); if (r === refKey) idx[k] = -1; else { if (!(r in idx)) idx[r] = n++; idx[k] = idx[r]; } });
-    parts.forEach(p => { p.na = idx[key(p.a)]; p.nb = idx[key(p.b)]; });
+    parts.forEach(p => { p.na = idx[key(p.a)]; p.nb = idx[key(p.b)]; if (p.c) p.nc = idx[key(p.c)]; });
     return { parts, n, idx, find, refKey };
   }
   const isElem = p => !['wire', 'A', 'VM', 'GND'].includes(p.type);
@@ -1124,6 +1144,14 @@ const Circ = (() => {
     }
     return vNew;
   }
+
+  /* transistor NPN, modèle d'Ebers-Moll (transport) : courants entrant au collecteur et à la base, et leurs dérivées */
+  const QD = { Is: QIS, n: 1, Vz: 0 };
+  function bjtIV(vbe, vbc, beta) {
+    const bF = Math.max(1, fin(beta, 100)), eF = limexp(vbe / VT), eR = limexp(vbc / VT), IF = QIS * (eF - 1), IR = QIS * (eR - 1), gF = QIS * eF / VT, gR = QIS * eR / VT;
+    return { ic: IF - IR * (1 + 1 / QBR), ib: IF / bF + IR / QBR, gcbe: gF, gcbc: -gR * (1 + 1 / QBR), gbbe: gF / bF, gbbc: gR / QBR };
+  }
+  const nv = (x, k) => (k >= 0 ? x[k] : 0);
 
   /* ---------- algèbre : factorisation LU avec pivot partiel ---------- */
   function lu(A, n) {
@@ -1173,14 +1201,19 @@ const Circ = (() => {
     if (na >= 0 && nb >= 0) { A[na * n + nb] -= g; A[nb * n + na] -= g; }
   }
   const vab = (x, p) => (p.na >= 0 ? x[p.na] : 0) - (p.nb >= 0 ? x[p.nb] : 0);
+  const vOf = (x, p) => (p.type === 'GND' ? 0 : p.type === 'OA' ? nv(x, p.nc) : vab(x, p));
 
   /* Une résolution à l'instant t. mode : 'dc' (C ouverts, L en court-circuit fort) ou 'tr' (modèles compagnons). */
-  function solveAt(S, t, mode, dt, hist, x0, scale = 1, trap = true) {
+  function solveAt(S, t, mode, dt, hist, x0, scale = 1, trap = true, frozen = null) {
     const { parts, n } = S;
     const nonlin = parts.filter(p => p.type === 'D' || p.type === 'Z' || (p.type === 'LED' && !p.state.burnt));
+    const bjts = parts.filter(p => p.type === 'Q'), oas = parts.filter(p => p.type === 'OA');
     let x = x0 ? Float64Array.from(x0) : new Float64Array(n), it = 0, ok = false;
     const vd = nonlin.map(p => (x0 ? vab(x0, p) : 0));
-    for (; it < (nonlin.length ? 150 : 1); it++) {
+    const vq = bjts.map(p => (x0 ? [nv(x0, p.nc) - nv(x0, p.nb), nv(x0, p.nc) - nv(x0, p.na)] : [0.6, -0.5]));
+    S.oaState = S.oaState || {}; const ost = oas.map(p => S.oaState[p.id] || 'lin'), otr = oas.map(() => 0);
+    const anyNL = nonlin.length + bjts.length + oas.length;
+    for (; it < (anyNL ? 200 : 1); it++) {
       const A = new Float64Array(n * n), b = new Float64Array(n);
       for (let i = 0; i < n; i++) A[i * n + i] += GMIN;
       parts.forEach(p => {
@@ -1201,20 +1234,62 @@ const Circ = (() => {
         const d = diodeParams(p), { i, g } = diodeIV(d, vd[k]);
         stamp(A, b, n, p.na, p.nb, g, -(i - g * vd[k]));
       });
+      const add = (r, c, v) => { if (r >= 0 && c >= 0) A[r * n + c] += v; }, addb = (r, v) => { if (r >= 0) b[r] += v; };
+      bjts.forEach((p, k) => {                             // C = na, E = nb, B = nc
+        const [vbe, vbc] = vq[k], q = bjtIV(vbe, vbc, p.beta), C = p.na, E = p.nb, B = p.nc;
+        const Ic = q.ic - q.gcbe * vbe - q.gcbc * vbc, Ib = q.ib - q.gbbe * vbe - q.gbbc * vbc;
+        add(C, B, q.gcbe + q.gcbc); add(C, E, -q.gcbe); add(C, C, -q.gcbc); addb(C, -Ic);
+        add(B, B, q.gbbe + q.gbbc); add(B, E, -q.gbbe); add(B, C, -q.gbbc); addb(B, -Ib);
+        add(E, B, -(q.gcbe + q.gcbc + q.gbbe + q.gbbc)); add(E, E, q.gcbe + q.gbbe); add(E, C, q.gcbc + q.gbbc); addb(E, Ic + Ib);
+        stamp(A, b, n, B, E, GJ, 0); stamp(A, b, n, B, C, GJ, 0);
+      });
+      oas.forEach((p, k) => {                              // sortie = source de tension commandée (10 Ω), saturée par l'alimentation
+        const o = p.nc, { inv, non } = OAinputs(p); add(o, o, OA_G);
+        if (ost[k] === 'lin') { add(o, non, -OA_G * OA_GAIN); add(o, inv, OA_G * OA_GAIN); }
+        else addb(o, OA_G * (ost[k] === 'hi' ? 1 : -1) * oaVsat(p) * scale);
+      });
       const P = lu(A, n), xn = luSolve(A, P, b, n);
-      if (!nonlin.length) { x = xn; ok = true; break; }
+      if (!anyNL) { x = xn; ok = true; break; }
       let conv = true;
       nonlin.forEach((p, k) => {
         const d = diodeParams(p), vNew = limitV(d, vab(xn, p), vd[k]);
         if (Math.abs(vNew - vd[k]) > 1e-6 + 1e-4 * Math.abs(vNew)) conv = false;
         vd[k] = vNew;
       });
+      bjts.forEach((p, k) => {
+        const be = limitV(QD, nv(xn, p.nc) - nv(xn, p.nb), vq[k][0]), bc = limitV(QD, nv(xn, p.nc) - nv(xn, p.na), vq[k][1]);
+        if (Math.abs(be - vq[k][0]) > 1e-6 + 1e-4 * Math.abs(be) || Math.abs(bc - vq[k][1]) > 1e-6 + 1e-4 * Math.abs(bc)) conv = false;
+        vq[k] = [be, bc];
+      });
+      oas.forEach((p, k) => {                              // état linéaire ou saturé, cohérent avec l'entrée différentielle
+        const { inv, non } = OAinputs(p), vdif = nv(xn, non) - nv(xn, inv), tg = OA_GAIN * vdif, vs = oaVsat(p) * scale, s = ost[k];
+        let ns = s;
+        if (s === 'lin') { if (tg > vs) ns = 'hi'; else if (tg < -vs) ns = 'lo'; }
+        else if (s === 'hi' && vdif < 0) ns = otr[k] >= 3 ? 'lo' : 'lin';
+        else if (s === 'lo' && vdif > 0) ns = otr[k] >= 3 ? 'hi' : 'lin';
+        if (ns !== s && !(frozen && frozen.has(p.id))) { ost[k] = ns; otr[k]++; conv = false; }
+      });
       let dx = 0; for (let i = 0; i < n; i++) dx = Math.max(dx, Math.abs(xn[i] - x[i]));
       x = xn;
       let xm = 1; for (let i = 0; i < n; i++) xm = Math.max(xm, Math.abs(x[i]));
       if (conv && dx < 1e-4 + 1e-3 * xm) { ok = true; break; }
     }
+    oas.forEach((p, k) => { S.oaState[p.id] = ost[k]; });
     return { x, ok, it };
+  }
+
+  /* Un AOP resté dans l'état linéaire alors que sa contre-réaction est positive (trigger de Schmitt) est dans un équilibre
+     instable : on compare l'entrée différentielle obtenue avec la sortie forcée en haut puis en bas, et on choisit l'état saturé cohérent. */
+  function stabilize(S, r, t, mode, dt, hist, trap) {
+    const vdif = (x, p) => { const { inv, non } = OAinputs(p); return nv(x, non) - nv(x, inv); };
+    for (const p of S.parts.filter(q => q.type === 'OA' && S.oaState[q.id] === 'lin')) {
+      const keep = Object.assign({}, S.oaState), fz = new Set([p.id]);
+      S.oaState = Object.assign({}, keep, { [p.id]: 'hi' }); const vh = vdif(solveAt(S, t, mode, dt, hist, null, 1, trap, fz).x, p);
+      S.oaState = Object.assign({}, keep, { [p.id]: 'lo' }); const vl = vdif(solveAt(S, t, mode, dt, hist, null, 1, trap, fz).x, p);
+      S.oaState = keep;
+      if (vh - vl > 1e-9) { S.oaState[p.id] = vh > 0 ? 'hi' : 'lo'; r = solveAt(S, t, mode, dt, hist, null, 1, trap); }
+    }
+    return r;
   }
 
   /* courant de chaque élément (de a vers b) à partir des tensions de nœuds */
@@ -1227,6 +1302,13 @@ const Circ = (() => {
       else if (p.type === 'C') { if (mode === 'dc') I[p.id] = v * GMIN; else { const C = Math.max(1e-15, fin(p.C, 1e-4)), h = hist[p.id] || { v: 0, i: 0 }, G = (trap ? 2 : 1) * C / dt; I[p.id] = G * v - (trap ? G * h.v + h.i : G * h.v); } }
       else if (p.type === 'L') { if (mode === 'dc') I[p.id] = v * 1e3; else { const L = Math.max(1e-9, fin(p.L, 0.1)), h = hist[p.id] || { v: 0, i: 0 }, G = trap ? dt / (2 * L) : dt / L; I[p.id] = G * v + (trap ? h.i + G * h.v : h.i); } }
       else if (p.type === 'D' || p.type === 'Z' || (p.type === 'LED' && !p.state.burnt)) I[p.id] = diodeIV(diodeParams(p), v).i;
+      else if (p.type === 'Q') {                          // I : courant entrant au collecteur ; I#b : courant entrant à la base
+        const vbe = nv(x, p.nc) - nv(x, p.nb), vbc = nv(x, p.nc) - nv(x, p.na), q = bjtIV(vbe, vbc, p.beta);
+        I[p.id] = q.ic - GJ * vbc; I[p.id + '#b'] = q.ib + GJ * (vbe + vbc);
+      } else if (p.type === 'OA') {                       // I : courant fourni par la sortie
+        const { inv, non } = OAinputs(p), s = (S.oaState || {})[p.id] || 'lin', tg = s === 'lin' ? OA_GAIN * (nv(x, non) - nv(x, inv)) : (s === 'hi' ? 1 : -1) * oaVsat(p);
+        I[p.id] = OA_G * (tg - nv(x, p.nc));
+      }
       else I[p.id] = v * (cond(p, t) || (p.type === 'LED' ? 1 / ROPEN : 0));
     });
     return I;
@@ -1236,7 +1318,10 @@ const Circ = (() => {
   function wireCurrents(S, I) {
     const W = {}, inj = {}, adj = {};
     S.parts.forEach(p => {
-      if (isElem(p)) { const i = I[p.id] || 0, ka = key(p.a), kb = key(p.b); inj[ka] = (inj[ka] || 0) - i; inj[kb] = (inj[kb] || 0) + i; }
+      const put = (pt, v) => { const k = key(pt); inj[k] = (inj[k] || 0) + v; };
+      if (p.type === 'Q') { const ic = I[p.id] || 0, ib = I[p.id + '#b'] || 0; put(p.a, -ic); put(p.c, -ib); put(p.b, ic + ib); }
+      else if (p.type === 'OA') put(p.c, I[p.id] || 0);
+      else if (isElem(p)) { const i = I[p.id] || 0; put(p.a, -i); put(p.b, i); }
       else if (p.type === 'wire' || p.type === 'A') { const ka = key(p.a), kb = key(p.b); W[p.id] = 0; if (ka === kb) return; (adj[ka] = adj[ka] || []).push([kb, p]); (adj[kb] = adj[kb] || []).push([ka, p]); }
     });
     const seen = new Set();
@@ -1306,6 +1391,11 @@ const Circ = (() => {
       if ((p.type === 'V' || p.type === 'AC') && st.iabs > 0.5 * fin(p.U, 9) * (p.type === 'AC' ? Math.SQRT2 : 1) / Math.max(1e-3, fin(p.r, 0.1))) msgs.push(['bad', `Court-circuit sur ${p.label} : le courant n’est limité que par sa résistance interne (${fmtI(st.iabs)}).`]);
       if (p.type === 'R' && st.pavg > fin(p.Pmax, 0.25) * 1.001) msgs.push(['warn', `${p.label} dissipe ${fmtP(st.pavg)}, plus que sa puissance maximale (${fmtP(fin(p.Pmax, 0.25))}) : elle chauffe trop.`]);
       if (p.type === 'L' && res.tr && st.vabs > 5 * Math.max(1, res.vsrc)) msgs.push(['warn', `Surtension de ${fmtU(st.vabs)} aux bornes de ${p.label} : une bobine s’oppose à l’arrêt brutal du courant. Une diode de roue libre la protège.`]);
+      if (p.type === 'Q') {
+        const ib = Math.max(0, ...res.rec.x[p.id].ib.map(Math.abs));
+        if (ib > 0.05) msgs.push(['bad', `Courant de base de ${fmtI(ib)} dans ${p.label} : il manque une résistance de base, un vrai transistor serait détruit.`]);
+        else if (st.pavg > 0.5) msgs.push(['warn', `${p.label} dissipe ${fmtP(st.pavg)} : plus qu’un petit transistor (environ 0,5 W) ne supporte sans radiateur.`]);
+      }
       if (p.type === 'LED' && !p.state.burnt && st.vminRev < -5.5) msgs.push(['warn', `${p.label} reçoit ${fmtU(-st.vminRev)} en inverse : au-delà d’environ 5 V, une LED risque d’être détruite.`]);
     });
     events.forEach(e => {
@@ -1321,22 +1411,28 @@ const Circ = (() => {
 
   function run(S, opt) {
     const tr = needsTransient(S);
-    const stats = {}, rec = { t: [], v: {}, i: {}, node: [] };
-    S.parts.forEach(p => { rec.v[p.id] = []; rec.i[p.id] = []; stats[p.id] = { iabs: 0, vabs: 0, imaxFwd: 0, vminRev: 0, i2: 0, v2: 0, pw: 0, irms: 0, prms: 0, pavg: 0, w: 0 }; });
+    const stats = {}, rec = { t: [], v: {}, i: {}, node: [], x: {} };
+    S.oaState = {};
+    S.parts.forEach(p => {
+      rec.v[p.id] = []; rec.i[p.id] = []; stats[p.id] = { iabs: 0, vabs: 0, imaxFwd: 0, vminRev: 0, i2: 0, v2: 0, pw: 0, irms: 0, prms: 0, pavg: 0, w: 0 };
+      if (p.type === 'Q') rec.x[p.id] = { ib: [], vbe: [] }; else if (p.type === 'OA') rec.x[p.id] = { vd: [], st: [] };
+    });
     let ok = true;
     const vsrc = Math.max(0, ...S.parts.filter(p => p.type === 'V' || p.type === 'AC').map(p => Math.abs(fin(p.U, 9)) * (p.type === 'AC' ? Math.SQRT2 : 1)));
     const push = (t, x, I, wt) => {
       const W = wireCurrents(S, I);
       rec.t.push(t); rec.node.push(Float64Array.from(x));
       S.parts.forEach(p => {
-        const v = p.type === 'GND' ? 0 : vab(x, p), i = isElem(p) ? I[p.id] : (W[p.id] || 0);
+        const v = vOf(x, p), i = isElem(p) ? I[p.id] : (W[p.id] || 0);
         rec.v[p.id].push(v); rec.i[p.id].push(i);
+        if (p.type === 'Q') { rec.x[p.id].ib.push(I[p.id + '#b'] || 0); rec.x[p.id].vbe.push(nv(x, p.nc) - nv(x, p.nb)); }
+        else if (p.type === 'OA') { const { inv, non } = OAinputs(p); rec.x[p.id].vd.push(nv(x, non) - nv(x, inv)); rec.x[p.id].st.push(S.oaState[p.id] || 'lin'); }
       });
       return W;
     };
     const acc = (x, I, W, wt, t) => {
       S.parts.forEach(p => {
-        const v = p.type === 'GND' ? 0 : vab(x, p), i = isElem(p) ? I[p.id] : (W[p.id] || 0), s = stats[p.id];
+        const v = vOf(x, p), i = isElem(p) ? I[p.id] : (W[p.id] || 0), s = stats[p.id];
         s.iabs = Math.max(s.iabs, Math.abs(i)); s.vabs = Math.max(s.vabs, Math.abs(v));
         if (p.type === 'LED' || p.type === 'D' || p.type === 'Z') { s.imaxFwd = Math.max(s.imaxFwd, i); s.vminRev = Math.min(s.vminRev, v); }
         s.i2 += i * i * wt; s.v2 += v * v * wt; s.pw += v * i * wt; s.w += wt;
@@ -1345,7 +1441,7 @@ const Circ = (() => {
     if (!tr) {
       let r = solveAt(S, 0, 'dc', 0, {}, null);
       if (!r.ok) { let x = null; for (let k = 1; k <= 20; k++) { const q = solveAt(S, 0, 'dc', 0, {}, x, k / 20); x = q.x; r = q; } }
-      ok = r.ok;
+      r = stabilize(S, r, 0, 'dc', 0, {}, true); ok = r.ok;
       const I = currents(S, r.x, 0, 'dc', 0, {}), W = push(0, r.x, I); acc(r.x, I, W, 1, 0);
     } else {
       const ts = timeScale(S), taus = ts.taus.filter(t => t > 1e-9 && t < 1e5);
@@ -1353,7 +1449,7 @@ const Circ = (() => {
       const evs = S.parts.filter(p => p.type === 'SW' && p.t != null && p.t !== '').map(p => fin(p.t, 0)).filter(t => t > 0).sort((a, b) => a - b);
       let T = opt.T;
       if (!(T > 0)) {
-        if (ts.fmin) { const per = 1 / ts.fmin; T = Math.max(4 * per, Math.min(5 * tauMax, 40 * per)); }
+        if (ts.fmin) { const per = 1 / ts.fmin; T = Math.max(4 * per, Math.min(5 * (taus.length ? tauMax : 0), 40 * per)); }   // sans condensateur ni bobine : quatre périodes
         else T = 5 * tauMax;
         if (evs.length) T = Math.max(T, evs[evs.length - 1] + 5 * tauMax);
         T = Math.min(Math.max(T, 1e-6), 1e4);
@@ -1367,7 +1463,7 @@ const Circ = (() => {
       const evIdx = new Set(evs.map(te => Math.round(te / dt)));
       // état initial : condensateurs déchargés, bobines sans courant
       S.parts.forEach(p => { if (p.type === 'C' || p.type === 'L') hist[p.id] = { v: 0, i: 0 }; });
-      { const r0 = solveAt(S, 0, 'tr', dt, hist, null, 1, false); x = r0.x; }
+      { const r0 = stabilize(S, solveAt(S, 0, 'tr', dt, hist, null, 1, false), 0, 'tr', dt, hist, false); x = r0.x; }
       // enregistrement à t = 0 (avant le premier pas)
       { const I = currents(S, x, 0, 'tr', dt, hist, false); S.parts.forEach(p => { if (p.type === 'C') I[p.id] = I[p.id]; }); push(0, x, I); }
       const tSteady = opt.steadyFrom != null ? opt.steadyFrom : (ts.fmin ? T - Math.max(1 / ts.fmin, Math.min(T / 2, Math.ceil(T * ts.fmin / 4) / ts.fmin)) : T * 0.8);
@@ -1383,7 +1479,7 @@ const Circ = (() => {
         let W = null;
         if (k % every === 0 || k === steps) W = push(t, x, I);
         if (t >= tSteady - 1e-12) acc(x, I, W || wireCurrents(S, I), dt, t);
-        else S.parts.forEach(p => { const s = stats[p.id], v = p.type === 'GND' ? 0 : vab(x, p), i = isElem(p) ? I[p.id] : 0; s.iabs = Math.max(s.iabs, Math.abs(i)); s.vabs = Math.max(s.vabs, Math.abs(v)); if (p.type === 'LED' || p.type === 'D' || p.type === 'Z') { s.imaxFwd = Math.max(s.imaxFwd, i); s.vminRev = Math.min(s.vminRev, v); } });
+        else S.parts.forEach(p => { const s = stats[p.id], v = vOf(x, p), i = isElem(p) ? I[p.id] : 0; s.iabs = Math.max(s.iabs, Math.abs(i)); s.vabs = Math.max(s.vabs, Math.abs(v)); if (p.type === 'LED' || p.type === 'D' || p.type === 'Z') { s.imaxFwd = Math.max(s.imaxFwd, i); s.vminRev = Math.min(s.vminRev, v); } });
       }
       rec.dt = dt; rec.T = T; rec.tSteady = tSteady; rec.fails = fails;
     }
@@ -1397,14 +1493,22 @@ const Circ = (() => {
     const last = res.rec.t.length - 1, Iof = p => res.rec.i[p.id][last], Vof = p => res.rec.v[p.id][last];
     // bilan de puissance
     const gen = parts.filter(p => p.type === 'V' || p.type === 'AC'), rec = parts.filter(p => isElem(p) && p.type !== 'V' && p.type !== 'AC');
-    if (!res.tr && gen.length) {
+    out.oa = parts.some(p => p.type === 'OA');
+    if (!res.tr && gen.length && !out.oa) {
       const pg = gen.map(p => ({ p, P: -Vof(p) * Iof(p), Pi: Iof(p) ** 2 * Math.max(1e-3, fin(p.r, 0.1)) }));
-      out.power = { gen: pg, rec: rec.map(p => ({ p, P: Vof(p) * Iof(p) })).filter(x => Math.abs(x.P) > 1e-9) };
+      const Pof = p => (p.type === 'Q' ? Vof(p) * Iof(p) + res.rec.x[p.id].vbe[last] * res.rec.x[p.id].ib[last] : Vof(p) * Iof(p));
+      out.power = { gen: pg, rec: rec.map(p => ({ p, P: Pof(p) })).filter(x => Math.abs(x.P) > 1e-9) };
     }
     // loi des nœuds : groupes de points avec au moins trois branches
     if (!res.tr) {
       const br = {};
-      parts.forEach(p => { if (!isElem(p) && p.type !== 'A') return; if (p.type === 'A') return; const ka = S.find(key(p.a)), kb = S.find(key(p.b)); if (ka === kb) return; (br[ka] = br[ka] || []).push({ p, i: -Iof(p) }); (br[kb] = br[kb] || []).push({ p, i: Iof(p) }); });
+      const put = (pt, p, i) => { const k = S.find(key(pt)); (br[k] = br[k] || []).push({ p, i }); };
+      parts.forEach(p => {
+        if (!isElem(p)) return;
+        if (p.type === 'Q') { const ic = Iof(p), ib = res.rec.x[p.id].ib[last]; put(p.a, p, -ic); put(p.c, p, -ib); put(p.b, p, ic + ib); return; }
+        if (p.type === 'OA') { put(p.c, p, Iof(p)); return; }
+        const ka = S.find(key(p.a)), kb = S.find(key(p.b)); if (ka === kb) return; put(p.a, p, -Iof(p)); put(p.b, p, Iof(p));
+      });
       Object.keys(br).forEach(k => { if (br[k].length >= 3) out.kcl.push(br[k].filter(x => Math.abs(x.i) > 1e-12 || true)); });
     }
     // réduction : un seul générateur continu, que des résistances, lampes, interrupteurs et fusibles
@@ -1475,7 +1579,7 @@ const Circ = (() => {
     const mult = { p: 1e-12, n: 1e-9, u: 1e-6, µ: 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9 }[m[2]] || 1;
     return (parseFloat(m[1] + (m[3] ? (m[1].includes('.') ? '' : '.') + m[3] : '')) * mult);
   }
-  return { simulate, explain, prepare, eng, fmtU, fmtI, fmtP, fmtR, parseVal, DEF, NAME, LED, LED_IMAX, VT };
+  return { simulate, explain, prepare, third, OA_VDROP, eng, fmtU, fmtI, fmtP, fmtR, parseVal, DEF, NAME, LED, LED_IMAX, VT };
 })();
 
 /* ---- schem.js ---- */
@@ -1521,6 +1625,31 @@ const Schem = (() => {
     }
   }
 
+  /* composants à trois bornes : transistor NPN (a collecteur, b émetteur, c base) et AOP (a, b entrées, c sortie) */
+  const thirdOf = p => (typeof Circ !== 'undefined' && Circ.third ? Circ.third(p) : null);
+  const f1 = v => v.toFixed(1);
+  function tri3(p, st) {
+    const c = thirdOf(p); if (!c) return null;
+    const ax = X(p.a[0]), ay = Y(p.a[1]), bx = X(p.b[0]), by = Y(p.b[1]), cx = X(c[0]), cy = Y(c[1]);
+    const mx = (ax + bx) / 2, my = (ay + by) / 2, ux = (bx - ax) / Math.hypot(bx - ax, by - ay), uy = (by - ay) / Math.hypot(bx - ax, by - ay);
+    const vx = (cx - mx) / Math.hypot(cx - mx, cy - my), vy = (cy - my) / Math.hypot(cx - mx, cy - my);
+    const P = (s, t) => [mx + s * vx + t * ux, my + s * vy + t * uy], pt = q => `${f1(q[0])} ${f1(q[1])}`;
+    let g = '';
+    if (p.type === 'Q') {
+      const ce = P(0, -14), ee = P(0, 14), b1 = P(8, -5), b2 = P(8, 5), dxe = ee[0] - b2[0], dye = ee[1] - b2[1], le = Math.hypot(dxe, dye), ex = dxe / le, ey = dye / le;
+      const tip = [ee[0] - ex * 1.5, ee[1] - ey * 1.5], back = [tip[0] - ex * 7, tip[1] - ey * 7], h1 = [back[0] - ey * 3.6, back[1] + ex * 3.6], h2 = [back[0] + ey * 3.6, back[1] - ex * 3.6];
+      g += `<circle class="sc-b" cx="${f1(P(3, 0)[0])}" cy="${f1(P(3, 0)[1])}" r="17"/>`
+        + `<path class="sc-l" d="M${ax} ${ay}L${pt(ce)}L${pt(b1)}M${pt(b2)}L${pt(ee)}L${bx} ${by}M${cx} ${cy}L${pt(P(8, 0))}"/>`
+        + `<path class="sc-plate thick" d="M${pt(P(8, -11))}L${pt(P(8, 11))}"/><path class="sc-arr" d="M${pt(tip)}L${pt(h1)}L${pt(h2)}Z"/>`;
+    } else {
+      const inv = p.flip ? -1 : 1, sgn = (k, s) => { const q = P(17, 40 * k); return `<text class="sc-pm" x="${f1(q[0])}" y="${f1(q[1] + 4.5)}" text-anchor="middle">${s}</text>`; };
+      g += `<path class="sc-b" d="M${pt(P(8, -52))}L${pt(P(8, 52))}L${pt(P(70, 0))}Z"/>`
+        + `<path class="sc-l" d="M${ax} ${ay}L${pt(P(8, -40))}M${bx} ${by}L${pt(P(8, 40))}M${pt(P(70, 0))}L${cx} ${cy}"/>`
+        + sgn(-1, inv > 0 ? '−' : '+') + sgn(1, inv > 0 ? '+' : '−');
+    }
+    return { g, ax, ay, bx, by, cx, cy, mx, my, vx, vy, P, c };
+  }
+
   /* dessin complet. o : { cols, rows, grid, sel, res, idx, flow, values, pending, preview } */
   function draw(circ, o = {}) {
     const cols = o.cols || 12, rows = o.rows || 8, parts = circ.parts || [];
@@ -1540,7 +1669,7 @@ const Schem = (() => {
       if (p.type === 'GND') { deg[pk(...p.a)] = (deg[pk(...p.a)] || 0) + 1; return; }
       const dx = Math.sign(p.b[0] - p.a[0]), dy = Math.sign(p.b[1] - p.a[1]), n = Math.max(Math.abs(p.b[0] - p.a[0]), Math.abs(p.b[1] - p.a[1]));
       if (p.type === 'wire') for (let k = 0; k <= n; k++) { const q = pk(p.a[0] + dx * k, p.a[1] + dy * k); deg[q] = (deg[q] || 0) + (k === 0 || k === n ? 1 : 2); }
-      else { deg[pk(...p.a)] = (deg[pk(...p.a)] || 0) + 1; deg[pk(...p.b)] = (deg[pk(...p.b)] || 0) + 1; }
+      else { deg[pk(...p.a)] = (deg[pk(...p.a)] || 0) + 1; deg[pk(...p.b)] = (deg[pk(...p.b)] || 0) + 1; const c = thirdOf(p); if (c) deg[pk(...c)] = (deg[pk(...c)] || 0) + 1; }
     });
     const scale = R ? Math.max(1e-6, ...Object.values(R.stats).map(s => s.iabs || 0)) : 1;
     parts.forEach(p => {
@@ -1550,6 +1679,26 @@ const Schem = (() => {
       if (p.type === 'GND') {
         g += `<g class="sc-p${sel}" data-id="${p.id}"><path class="sc-l" d="M${ax} ${ay}V${ay + 12}M${ax - 11} ${ay + 12}H${ax + 11}M${ax - 7} ${ay + 17}H${ax + 7}M${ax - 3} ${ay + 22}H${ax + 3}"/></g>`;
         hit += `<circle class="sc-hit" data-id="${p.id}" cx="${ax}" cy="${ay + 10}" r="14"/>`;
+        return;
+      }
+      if (p.type === 'Q' || p.type === 'OA') {
+        const T3 = tri3(p, st); if (!T3) return;
+        g += `<g class="sc-p${sel}" data-id="${p.id}">${T3.g}</g>`;
+        const name = rp.label || p.label || '', value = o.valueText ? o.valueText(p) : '';
+        if (p.type === 'Q') {
+          const side = Math.abs(T3.vx) > 0.5, an = side ? (T3.vx < 0 ? 'start' : 'end') : 'middle', q = side ? T3.P(-20, -6) : T3.P(-30, 0), dy = side ? 0 : (T3.vy > 0 ? -6 : 6);
+          if (o.labels !== false) { top += `<text class="sc-name" x="${f1(q[0])}" y="${f1(q[1] + dy)}" text-anchor="${an}">${esc(name)}</text>`; if (value) top += `<text class="sc-val" x="${f1(q[0])}" y="${f1(q[1] + dy + 13)}" text-anchor="${an}">${esc(value)}</text>`; }
+          if (o.values && R && i != null) { const w = side ? T3.P(-20, 30) : T3.P(-30, 30); top += `<text class="sc-iv" x="${f1(w[0])}" y="${f1(w[1] + (side ? 0 : dy))}" text-anchor="${an}">${esc('Ic ' + o.fmtI(Math.abs(i)))}</text>`; }
+        } else {
+          const q = T3.P(36, 0);
+          if (o.labels !== false) { top += `<text class="sc-name" x="${f1(q[0])}" y="${f1(q[1] - 2)}" text-anchor="middle">${esc(name)}</text>`; if (value) top += `<text class="sc-val" x="${f1(q[0])}" y="${f1(q[1] + 11)}" text-anchor="middle">${esc(value)}</text>`; }
+          if (o.values && R && v != null) top += `<text class="sc-iv" x="${f1(T3.cx + 4)}" y="${f1(T3.cy - 9)}" text-anchor="start">${esc('Us ' + o.fmtU(v))}</text>`;
+        }
+        if (o.flow && R && i != null && Math.abs(i) > 1e-7 && Math.abs(i) > scale * 1e-4) {
+          const lg = Math.log10(Math.abs(i) / scale), dur = Math.max(0.35, Math.min(4, 0.8 - 1.2 * lg)), a0 = p.type === 'Q' ? [T3.ax, T3.ay] : T3.P(70, 0), b0 = p.type === 'Q' ? [T3.bx, T3.by] : [T3.cx, T3.cy];
+          top += `<path class="sc-flow${i < 0 ? ' rev' : ''}" d="M${f1(a0[0])} ${f1(a0[1])}L${f1(b0[0])} ${f1(b0[1])}" style="animation-duration:${dur.toFixed(2)}s"/>`;
+        }
+        hit += `<path class="sc-hit" data-id="${p.id}" d="M${ax} ${ay}L${bx} ${by}M${f1(T3.mx)} ${f1(T3.my)}L${f1(T3.cx)} ${f1(T3.cy)}"/>`;
         return;
       }
       const len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, mx = (ax + bx) / 2, my = (ay + by) / 2, ang = Math.atan2(uy, ux) * 180 / Math.PI;
@@ -1592,7 +1741,7 @@ const Schem = (() => {
     if (o.points) { for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) ui += `<circle class="sc-pt" data-x="${i}" data-y="${j}" cx="${X(i)}" cy="${Y(j)}" r="${o.pointR || 15}"/>`; }
     let vb = `0 0 ${W} ${Hh}`;
     if (o.crop && parts.length) {
-      const xs = parts.flatMap(p => [p.a[0], p.b[0]]), ys = parts.flatMap(p => [p.a[1], p.b[1]]);
+      const pts = parts.flatMap(p => { const c = thirdOf(p); return c ? [p.a, p.b, c] : [p.a, p.b]; }), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
       const x0 = X(Math.min(...xs)) - 46, y0 = Y(Math.min(...ys)) - 46, x1 = X(Math.max(...xs)) + (o.cropRight || 96), y1 = Y(Math.max(...ys)) + 44;
       vb = `${x0} ${y0} ${x1 - x0} ${y1 - y0}`;
     }
@@ -1603,6 +1752,8 @@ const Schem = (() => {
     const p = { type, color: 'rouge', closed: false }, st = { closed: false };
     if (type === 'wire') return `<svg viewBox="-22 -16 44 32" aria-hidden="true"><path class="sc-w" d="M-18 0H18"/></svg>`;
     if (type === 'GND') return `<svg viewBox="-22 -16 44 32" aria-hidden="true"><path class="sc-l" d="M0 -12V0M-11 0H11M-7 5H7M-3 10H3"/></svg>`;
+    if (type === 'Q') return `<svg viewBox="-22 -16 44 32" aria-hidden="true"><circle class="sc-b" cx="2" cy="0" r="12"/><path class="sc-l" d="M-18 0H-3M-3 -8V8M-3 -4L7 -10V-16M-3 4L7 10V16"/><path class="sc-arr" d="M7 10l-6.5 -1.2l2.6 -4z"/></svg>`;
+    if (type === 'OA') return `<svg viewBox="-22 -16 44 32" aria-hidden="true"><path class="sc-b" d="M-12 -14V14L14 0Z"/><path class="sc-l" d="M-20 -7H-12M-20 7H-12M14 0H21"/><text class="sc-pm" x="-7" y="-3.5" text-anchor="middle" style="font-size:10px">−</text><text class="sc-pm" x="-7" y="10.5" text-anchor="middle" style="font-size:10px">+</text></svg>`;
     return `<svg viewBox="-22 -16 44 32" aria-hidden="true">${body(p, st)}</svg>`;
   }
   function valueText(p) {
@@ -1611,6 +1762,7 @@ const Schem = (() => {
       case 'R': return e(p.R, 'Ω'); case 'V': return e(p.U, 'V'); case 'AC': return `${e(p.U, 'V')} ${e(p.f, 'Hz')}`; case 'C': return e(p.C, 'F'); case 'L': return e(p.L, 'H');
       case 'LAMP': return `${e(p.Un, 'V')} ${e(p.Pn, 'W')}`; case 'FUSE': return e(p.In, 'A'); case 'Z': return e(p.Vz, 'V'); case 'LED': return p.color || '';
       case 'SW': return p.t != null && p.t !== '' ? `${p.closed ? 'fermé' : 'ouvert'} puis ${p.closed ? 'ouvert' : 'fermé'} à ${e(+p.t, 's')}` : '';
+      case 'Q': return `β = ${+p.beta || 100}`; case 'OA': return `±${e(+p.Vcc || 12, 'V')}`;
       default: return '';
     }
   }
@@ -1691,11 +1843,13 @@ const Schem = (() => {
   const C = Circ, eng = C.eng, COLS = 12, ROWS = 8;
   const fU = v => eng(v, 'V'), fI = v => eng(v, 'A'), fP = v => eng(v, 'W'), fR = v => eng(v, 'Ω');
   const TOOLS = [['select', 'Choisir'], ['wire', 'Fil'], ['erase', 'Effacer'], ['V', 'Pile'], ['AC', 'Alternatif'], ['R', 'Résistance'], ['LAMP', 'Lampe'], ['LED', 'LED'],
-    ['SW', 'Interrupteur'], ['FUSE', 'Fusible'], ['C', 'Condensateur'], ['L', 'Bobine'], ['D', 'Diode'], ['Z', 'Zener'], ['A', 'Ampèremètre'], ['VM', 'Voltmètre'], ['GND', 'Masse']];
+    ['SW', 'Interrupteur'], ['FUSE', 'Fusible'], ['C', 'Condensateur'], ['L', 'Bobine'], ['D', 'Diode'], ['Z', 'Zener'], ['Q', 'Transistor'], ['OA', 'Ampli op'], ['A', 'Ampèremètre'], ['VM', 'Voltmètre'], ['GND', 'Masse']];
   const HINT = {
     select: 'Touche un composant pour le régler. Touche un interrupteur pour l’ouvrir ou le fermer.',
     erase: 'Touche un composant ou un fil pour l’effacer.',
     GND: 'Touche le point à relier à la masse : il devient la référence 0 V.',
+    Q: 'Touche le collecteur, puis l’émetteur, deux cases plus loin : la base se place sur le côté, au milieu.',
+    OA: 'Touche l’entrée −, puis l’entrée +, deux cases plus loin : la sortie se place deux cases sur le côté. Alimentation ±12 V, à régler.',
     place: 'Touche un premier point, puis un second sur la même ligne ou la même colonne. Tu peux aussi glisser de l’un à l’autre.',
     pending: 'Touche maintenant le point d’arrivée, sur la même ligne ou la même colonne. Échap pour annuler.'
   };
@@ -1734,6 +1888,18 @@ const Schem = (() => {
       parts: [P('AC', [1, 2], [1, 6], { U: 1, f: 1000 }), Wr([1, 2], [2, 2]), P('R', [2, 2], [5, 2], { R: 1000 }), Wr([5, 2], [8, 2]), P('C', [8, 2], [8, 6], { C: 100e-9 }), Wr([8, 2], [10, 2]), P('VM', [10, 2], [10, 6]), Wr([10, 6], [1, 6])] },
     rlc: { name: 'Circuit RLC série (résonance)', desc: 'À 159 Hz, la bobine et le condensateur se compensent : le courant est maximal, limité par R seule. Essaie 100 Hz puis 250 Hz.',
       parts: [P('AC', [1, 2], [1, 6], { U: 10, f: 159 }), Wr([1, 2], [2, 2]), P('R', [2, 2], [4, 2], { R: 50, Pmax: 5 }), P('L', [4, 2], [7, 2], { L: 0.1 }), Wr([7, 2], [9, 2]), P('C', [9, 2], [9, 6], { C: 10e-6 }), Wr([9, 6], [6, 6]), P('A', [6, 6], [3, 6]), Wr([3, 6], [1, 6])] },
+    'transistor-led': { name: 'Transistor qui commande une LED', desc: 'Un petit courant de base (moins de 1 mA) commande le courant de la LED, vingt fois plus grand. Ouvre l’interrupteur : plus de courant de base, le transistor se bloque et la LED s’éteint.',
+      parts: [P('V', [1, 1], [1, 7], { U: 9, r: 0.05 }), Wr([1, 1], [4, 1]), Wr([4, 1], [8, 1]), P('R', [8, 1], [8, 3], { R: 330 }), P('LED', [8, 3], [8, 5], { color: 'rouge' }), P('Q', [8, 5], [8, 7], { beta: 100 }),
+        P('SW', [4, 1], [4, 3], { closed: true }), P('R', [4, 3], [4, 6], { R: 10000 }), Wr([4, 6], [7, 6]), Wr([8, 7], [1, 7])] },
+    'aop-inverseur': { name: 'Amplificateur inverseur (AOP)', desc: 'Gain = −R2 ÷ R1 = −10 : 0,5 V à l’entrée donnent −5 V à la sortie. Mets 2 V à l’entrée : la sortie sature vers −11 V, l’alimentation ±12 V ne permet pas plus.',
+      parts: [P('V', [1, 2], [1, 6], { U: 0.5, r: 0.01 }), Wr([1, 2], [2, 2]), P('R', [2, 2], [4, 2], { R: 1000 }), Wr([4, 2], [5, 2]), P('OA', [5, 2], [5, 4], { Vcc: 12 }), Wr([4, 2], [4, 1]), Wr([4, 1], [5, 1]), P('R', [5, 1], [7, 1], { R: 10000 }),
+        Wr([7, 1], [8, 1]), Wr([8, 1], [8, 3]), Wr([7, 3], [8, 3]), Wr([8, 3], [10, 3]), P('VM', [10, 3], [10, 6]), Wr([5, 4], [5, 6]), Wr([1, 6], [10, 6]), P('GND', [3, 6], [3, 6])] },
+    'aop-non-inverseur': { name: 'Amplificateur non inverseur (AOP)', desc: 'Gain = 1 + R2 ÷ R1 = 5,7 : 1 V à l’entrée + donnent 5,7 V. L’entrée ne consomme presque aucun courant : c’est l’ampli des capteurs.',
+      parts: [P('V', [1, 2], [1, 6], { U: 1, r: 0.01 }), Wr([1, 2], [5, 2]), P('OA', [5, 2], [5, 4], { Vcc: 12, flip: true }), Wr([5, 4], [4, 4]), P('R', [4, 4], [4, 6], { R: 1000 }), Wr([5, 4], [5, 5]), P('R', [5, 5], [8, 5], { R: 4700 }),
+        Wr([8, 5], [8, 3]), Wr([7, 3], [8, 3]), Wr([8, 3], [10, 3]), P('VM', [10, 3], [10, 6]), Wr([1, 6], [10, 6]), P('GND', [2, 6], [2, 6])] },
+    'aop-comparateur': { name: 'Comparateur et trigger de Schmitt (AOP)', desc: 'R2 renvoie une partie de la sortie sur l’entrée + : les seuils valent ±11 × 1 ÷ 11 = ±1 V. La sortie ne bascule que quand l’entrée franchit ces seuils. Efface R2 pour obtenir un comparateur simple.',
+      parts: [P('AC', [1, 2], [1, 6], { U: 1.5, f: 50, r: 0.01 }), Wr([1, 2], [5, 2]), P('OA', [5, 2], [5, 4], { Vcc: 12 }), Wr([5, 4], [4, 4]), P('R', [4, 4], [4, 6], { R: 1000 }), Wr([5, 4], [5, 5]), P('R', [5, 5], [8, 5], { R: 10000 }),
+        Wr([8, 5], [8, 3]), Wr([7, 3], [8, 3]), Wr([8, 3], [10, 3]), P('VM', [10, 3], [10, 6]), Wr([1, 6], [10, 6])] },
     vide: { name: 'Circuit vide', desc: 'À toi de jouer : choisis un composant dans la palette, puis touche deux points de la grille.', parts: [] }
   };
 
@@ -1778,7 +1944,7 @@ const Schem = (() => {
   const valueText = p => {
     switch (p.type) {
       case 'R': return fR(p.R); case 'V': return fU(p.U); case 'AC': return `${fU(p.U)} ${eng(p.f, 'Hz')}`; case 'C': return eng(p.C, 'F'); case 'L': return eng(p.L, 'H');
-      case 'LAMP': return `${fU(p.Un)} ${fP(p.Pn)}`; case 'FUSE': return fI(p.In); case 'Z': return fU(p.Vz); case 'LED': return p.color; case 'SW': return p.t != null && p.t !== '' ? `${p.closed ? 'fermé' : 'ouvert'} puis ${p.closed ? 'ouvert' : 'fermé'} à ${eng(+p.t, 's')}` : '';
+      case 'LAMP': return `${fU(p.Un)} ${fP(p.Pn)}`; case 'FUSE': return fI(p.In); case 'Z': return fU(p.Vz); case 'LED': return p.color; case 'Q': return `β = ${p.beta}`; case 'OA': return `±${fU(p.Vcc)}`; case 'SW': return p.t != null && p.t !== '' ? `${p.closed ? 'fermé' : 'ouvert'} puis ${p.closed ? 'ouvert' : 'fermé'} à ${eng(+p.t, 's')}` : '';
       default: return '';
     }
   };
@@ -1791,7 +1957,7 @@ const Schem = (() => {
     box.innerHTML = out.svg;
     box.classList.toggle('placing', tool !== 'select' && tool !== 'erase');
     box.classList.toggle('erasing', tool === 'erase');
-    $('#hint').textContent = nb(pending ? HINT.pending : HINT[tool] || HINT.place);
+    if (!(flashUntil > Date.now())) $('#hint').textContent = nb(pending ? HINT.pending : HINT[tool] || HINT.place);
   }
 
   /* ---------- édition ---------- */
@@ -1805,9 +1971,17 @@ const Schem = (() => {
     return [gx, gy];
   }
   const ptOf = e => gridPt(e, false);
+  const TRI = t => t === 'Q' || t === 'OA';
+  const clamp2 = (a, b) => { const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]); return [a[0] + 2 * dx, a[1] + 2 * dy]; };
+  const inGrid = q => q && q[0] >= 0 && q[1] >= 0 && q[0] <= COLS && q[1] <= ROWS;
   function place(a, b) {
     if (a[0] !== b[0] && a[1] !== b[1]) { flash('Les deux points doivent être sur la même ligne ou la même colonne.'); return false; }
     if (a[0] === b[0] && a[1] === b[1]) return false;
+    if (TRI(tool)) {
+      if (Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) < 2) { flash(tool === 'Q' ? 'Le transistor occupe deux cases : touche deux points distants de deux cases.' : 'L’AOP occupe deux cases entre ses entrées : touche deux points distants de deux cases.'); return false; }
+      b = clamp2(a, b);
+      if (!inGrid(b) || !inGrid(C.third({ type: tool, a, b }))) { flash('Pas assez de place : la troisième patte sortirait de la grille. Essaie plus près du centre.'); return false; }
+    }
     save();
     if (tool === 'wire') {
       const segs = wireSegs(a, b, 'g' + uid).filter(s => !circ.parts.some(q => q.type === 'wire' && ((q.a + '' === s.a + '' && q.b + '' === s.b + '') || (q.a + '' === s.b + '' && q.b + '' === s.a + ''))));
@@ -1816,8 +1990,9 @@ const Schem = (() => {
       const same = circ.parts.findIndex(q => q.type !== 'wire' && q.type !== 'GND' && ((q.a + '' === a + '' && q.b + '' === b + '') || (q.a + '' === b + '' && q.b + '' === a + '')));
       const p = mk(tool, a, b);
       if (same >= 0) circ.parts.splice(same, 1, p); else circ.parts.push(p);
-      // un composant posé sur des fils les remplace
-      circ.parts = circ.parts.filter(q => !(q.type === 'wire' && onSeg(q, a, b)));
+      // un composant posé sur des fils les remplace (pour un transistor ou un AOP, aussi entre le milieu et la troisième patte)
+      const c3 = TRI(tool) ? C.third(p) : null, mid = c3 ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] : null;
+      circ.parts = circ.parts.filter(q => !(q.type === 'wire' && (onSeg(q, a, b) || (c3 && onSeg(q, mid, c3)))));
       sel = p.id;
     }
     markCustom(); simulate(); return true;
@@ -1826,7 +2001,8 @@ const Schem = (() => {
     const inside = q => (a[0] === b[0] ? q[0] === a[0] && q[1] >= Math.min(a[1], b[1]) && q[1] <= Math.max(a[1], b[1]) : q[1] === a[1] && q[0] >= Math.min(a[0], b[0]) && q[0] <= Math.max(a[0], b[0]));
     return inside(w.a) && inside(w.b);
   }
-  function flash(msg) { const h = $('#hint'); h.textContent = msg; h.classList.add('alert'); setTimeout(() => h.classList.remove('alert'), 1600); }
+  let flashUntil = 0;
+  function flash(msg) { const h = $('#hint'); h.textContent = nb(msg); h.classList.add('alert'); flashUntil = Date.now() + 2200; setTimeout(() => { h.classList.remove('alert'); flashUntil = 0; h.textContent = nb(pending ? HINT.pending : HINT[tool] || HINT.place); }, 2200); }
   function remove(id) {
     const p = circ.parts.find(q => q.id === id); if (!p) return;
     save();
@@ -1861,6 +2037,7 @@ const Schem = (() => {
     }
     const q = gridPt(e, true); if (!q) return;
     const [gx, gy] = q, a = pending; let b = Math.abs(gx - a[0]) >= Math.abs(gy - a[1]) ? [gx, a[1]] : [a[0], gy];
+    if (TRI(tool) && (b[0] !== a[0] || b[1] !== a[1])) b = clamp2(a, b);
     const np = b[0] === a[0] && b[1] === a[1] ? null : [a, b];
     if (JSON.stringify(np) !== JSON.stringify(preview)) { preview = np; render(); }
   }
@@ -1877,7 +2054,10 @@ const Schem = (() => {
     const i = res.rec.i[p.id] ? res.rec.i[p.id][cur] : 0, v = res.rec.v[p.id] ? res.rec.v[p.id][cur] : 0, st = res.stats[p.id] || {}, ac = res.tr && res.parts.some(q => q.type === 'AC');
     const rp = res.parts.find(q => q.id === p.id) || p;
     const tTxt = res.tr ? ` à t = ${eng(res.rec.t[cur], 's')}` : '';
-    let h = `<div class="ro-vals"><span><b>${fU(v)}</b><small>tension${tTxt}</small></span><span><b>${fI(Math.abs(i) < 1e-13 ? 0 : i)}</b><small>courant</small></span>${C.NAME[p.type] && p.type !== 'wire' && p.type !== 'A' && p.type !== 'VM' ? `<span><b>${fP(Math.abs(v * i))}</b><small>puissance</small></span>` : ''}</div>`;
+    const X = res.rec.x && res.rec.x[p.id] ? res.rec.x[p.id] : null, z = q => (Math.abs(q) < 1e-13 ? 0 : q);
+    let h = p.type === 'Q' && X ? `<div class="ro-vals"><span><b>${fU(v)}</b><small>Vce${tTxt}</small></span><span><b>${fI(z(i))}</b><small>Ic, collecteur</small></span><span><b>${fI(z(X.ib[cur]))}</b><small>Ib, base</small></span></div>`
+      : p.type === 'OA' && X ? `<div class="ro-vals"><span><b>${fU(v)}</b><small>sortie${tTxt}</small></span><span><b>${fI(z(i))}</b><small>courant de sortie</small></span><span><b>${eng(X.vd[cur], 'V')}</b><small>V+ − V−</small></span></div>`
+      : `<div class="ro-vals"><span><b>${fU(v)}</b><small>tension${tTxt}</small></span><span><b>${fI(z(i))}</b><small>courant</small></span>${C.NAME[p.type] && p.type !== 'wire' && p.type !== 'A' && p.type !== 'VM' ? `<span><b>${fP(Math.abs(v * i))}</b><small>puissance</small></span>` : ''}</div>`;
     if (ac && p.type !== 'GND') h += `<p class="ro-ac">${nb(`Valeurs efficaces : ${fU(st.vrms || 0)} et ${fI(st.irms || 0)}. Valeurs crête : ${fU(st.vabs || 0)} et ${fI(st.iabs || 0)}.`)}</p>`;
     const ai = Math.abs(i), av = Math.abs(v);
     let x = '';
@@ -1899,13 +2079,29 @@ const Schem = (() => {
       case 'VM': x = 'Le voltmètre se branche en parallèle, entre deux points. Il mesure leur différence de potentiel sans laisser passer de courant.'; break;
       case 'wire': x = 'Un fil relie deux points au même potentiel. Le courant qui y passe dépend du reste du circuit.'; break;
       case 'GND': x = 'La masse est la référence des tensions : ce point vaut 0 V.'; break;
+      case 'Q': {
+        if (!X) break;
+        const ib = X.ib[cur], vbe = X.vbe[cur], bt = +p.beta || 100;
+        x = ib < 1e-7 || vbe < 0.5 ? `Bloqué : la jonction base-émetteur (${fU(vbe)}) n’atteint pas son seuil d’environ 0,6 V. Pas de courant de base, pas de courant de collecteur : le transistor est un interrupteur ouvert.`
+          : v < 0.3 && i < 0.9 * bt * ib ? `Saturé : Ib = ${fI(ib)}, et β × Ib = ${fI(bt * ib)} dépasse ce que le circuit laisse passer (Ic = ${fI(i)}). Vce tombe à ${fU(v)} : le transistor est un interrupteur fermé.`
+          : `Régime linéaire : Ic = β × Ib = ${bt} × ${fI(ib)} = ${fI(bt * ib)}, avec Vbe ≈ ${fU(vbe)} et Vce = ${fU(v)}. Il dissipe environ Vce × Ic = ${fP(Math.abs(v * i))}.`;
+        break;
+      }
+      case 'OA': {
+        if (!X) break;
+        const s = X.st[cur], vs = Math.max(0.5, p.Vcc - C.OA_VDROP);
+        x = s === 'lin' ? `Régime linéaire : la sortie (${fU(v)}) reste entre −${fU(vs)} et +${fU(vs)}, et la contre-réaction maintient V+ et V− presque égales (écart de ${eng(X.vd[cur], 'V')}). C’est l’AOP idéal des calculs.`
+          : `Saturé ${s === 'hi' ? 'en haut' : 'en bas'} : la sortie est bloquée à ${s === 'hi' ? '+' : '−'}${fU(vs)}, environ 1 V sous l’alimentation ±${fU(p.Vcc)}. L’AOP compare au lieu d’amplifier.`;
+        break;
+      }
     }
     return h + (x ? `<p class="ro-x">${nb(x)}</p>` : '');
   }
   const FIELDS = {
     R: [['R', 'Résistance', 'Ω'], ['Pmax', 'Puissance maximale', 'W']], V: [['U', 'Tension', 'V'], ['r', 'Résistance interne', 'Ω']],
     AC: [['U', 'Tension efficace', 'V'], ['f', 'Fréquence', 'Hz'], ['r', 'Résistance interne', 'Ω']], C: [['C', 'Capacité', 'F']], L: [['L', 'Inductance', 'H']],
-    Z: [['Vz', 'Tension Zener', 'V']], LAMP: [['Un', 'Tension nominale', 'V'], ['Pn', 'Puissance nominale', 'W']], FUSE: [['In', 'Calibre', 'A']]
+    Z: [['Vz', 'Tension Zener', 'V']], LAMP: [['Un', 'Tension nominale', 'V'], ['Pn', 'Puissance nominale', 'W']], FUSE: [['In', 'Calibre', 'A']],
+    Q: [['beta', 'Gain en courant β', '']], OA: [['Vcc', 'Alimentation ±', 'V']]
   };
   function panel() {
     const box = $('#props'), p = circ.parts.find(q => q.id === sel);
@@ -1918,6 +2114,7 @@ const Schem = (() => {
       + `<label class="fld"><span>Change d’état à t = (vide : jamais)</span><span class="inp"><input data-k="t" value="${p.t == null || p.t === '' ? '' : String(eng(+p.t, '')).trim()}" inputmode="text" autocomplete="off" placeholder="par exemple 0,5"><i>s</i></span></label>`;
     h += '<div class="pr-act">';
     if (['V', 'AC', 'D', 'Z', 'LED', 'A', 'VM'].includes(p.type)) h += '<button type="button" class="btn sm" data-act="flip">Inverser le sens</button>';
+    if (TRI(p.type)) h += `<button type="button" class="btn sm" data-act="mirror">${p.type === 'Q' ? 'Base de l’autre côté' : 'Échanger + et −'}</button>`;
     if (rp && (rp.state.burnt || rp.state.blown)) h += '<button type="button" class="btn sm primary" data-act="fix">Remplacer</button>';
     h += '<button type="button" class="btn sm ghost" data-act="del">Supprimer</button></div>';
     h += `<div class="ro">${readout(p)}</div>`;
@@ -1935,6 +2132,8 @@ const Schem = (() => {
     else if (k === 't') { v = String(raw).trim() === '' ? null : C.parseVal(raw); if (v !== null && !(v > 0)) return flash('L’instant doit être un nombre positif, en secondes.'); }
     else { v = C.parseVal(raw); if (!Number.isFinite(v) || (k !== 'U' && v <= 0) || (k === 'U' && Math.abs(v) > 1e5)) return flash('Valeur non valable. Exemples : 4,7k ; 100µ ; 2M2 ; 0,5.'); }
     if (k === 'r' && v < 1e-3) v = 1e-3;
+    if (k === 'beta' && (v < 1 || v > 2000)) return flash('Le gain β d’un transistor courant va de 20 à 800 environ.');
+    if (k === 'Vcc' && (v < 2 || v > 40)) return flash('Choisis une alimentation entre ±2 V et ±40 V.');
     save(); p[k] = v; markCustom(); simulate();
   }
   /* ---------- calcul pas à pas ---------- */
@@ -1960,7 +2159,7 @@ const Schem = (() => {
         h += '</ol>';
         if (!E.reduce.ok) h += `<p>${nb('Le reste du circuit ne se réduit pas en série et parallèle : le simulateur résout directement les lois de Kirchhoff.')}</p>`;
       } else if (E.reduce && E.reduce.ok) h += `<p>${nb(`Une seule résistance équivalente ${fR(E.reduce.Req)} : I = ${fU(E.reduce.E)} ÷ (${fR(E.reduce.Req)} + ${fR(E.reduce.r)}) = ${fI(E.reduce.I)}.`)}</p>`;
-      else h += `<p>${nb(parts.filter(p => p.type === 'V' || p.type === 'AC').length > 1 ? 'Plusieurs générateurs : on ne peut pas tout réduire en une résistance. Le simulateur écrit la loi des nœuds en chaque point et la loi des mailles dans chaque boucle, puis résout le système.' : parts.some(p => ['D', 'Z', 'LED'].includes(p.type)) ? 'Ce circuit contient une diode : sa tension dépend du courant (elle n’obéit pas à la loi d’Ohm). Le simulateur cherche, par essais successifs, le point où tout le circuit est cohérent.' : 'Le simulateur résout les lois de Kirchhoff de tout le circuit.')}</p>`;
+      else h += `<p>${nb(parts.filter(p => p.type === 'V' || p.type === 'AC').length > 1 ? 'Plusieurs générateurs : on ne peut pas tout réduire en une résistance. Le simulateur écrit la loi des nœuds en chaque point et la loi des mailles dans chaque boucle, puis résout le système.' : parts.some(p => p.type === 'OA') ? 'Ce circuit contient un amplificateur opérationnel : le simulateur le traite comme une source de tension commandée par V+ − V−, avec un gain de 100 000, bloquée à environ 1 V sous son alimentation.' : parts.some(p => p.type === 'Q') ? 'Ce circuit contient un transistor : ses courants suivent des lois exponentielles (modèle d’Ebers-Moll). Le simulateur cherche, par essais successifs, le point où tout le circuit est cohérent.' : parts.some(p => ['D', 'Z', 'LED'].includes(p.type)) ? 'Ce circuit contient une diode : sa tension dépend du courant (elle n’obéit pas à la loi d’Ohm). Le simulateur cherche, par essais successifs, le point où tout le circuit est cohérent.' : 'Le simulateur résout les lois de Kirchhoff de tout le circuit.')}</p>`;
       if (E.kcl.length) {
         const sc = Math.max(1e-12, ...E.kcl.flat().map(x => Math.abs(x.i)));
         h += '<h3>Loi des nœuds</h3><ul class="kcl">';
@@ -1972,6 +2171,7 @@ const Schem = (() => {
         h += '</ul>';
       }
     }
+    if (E.oa && !res.tr) h += `<h3>Bilan de puissance</h3><p>${nb('Un AOP tire son énergie de sa propre alimentation, qui n’est pas dessinée : le bilan de puissance du schéma seul ne s’applique pas.')}</p>`;
     if (E.power && E.power.gen.length) {
       const pg = E.power.gen.reduce((s, x) => s + x.P, 0), pr = E.power.rec.reduce((s, x) => s + x.P, 0), pi = E.power.gen.reduce((s, x) => s + x.Pi, 0);
       const gl = E.power.gen.map(x => ({ l: x.p.label, Pe: x.P + x.Pi })), rc = gl.filter(x => x.Pe < -1e-9);
@@ -2065,6 +2265,7 @@ const Schem = (() => {
     if (a.dataset.act === 'del') remove(p.id);
     if (a.dataset.act === 'flip') { save(); [p.a, p.b] = [p.b, p.a]; markCustom(); simulate(); }
     if (a.dataset.act === 'fix') { save(); p.state = {}; simulate(); }
+    if (a.dataset.act === 'mirror') { const q = Object.assign({}, p, { flip: !p.flip }); if (p.type === 'Q' && !inGrid(C.third(q))) return flash('Pas assez de place de l’autre côté.'); save(); p.flip = !p.flip; markCustom(); simulate(); }
   });
   $('#undo').addEventListener('click', undo);
   $('#clear').addEventListener('click', () => { if (!circ.parts.length) return; save(); circ.parts = []; sel = null; markCustom(); simulate(); });
