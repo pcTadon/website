@@ -243,6 +243,18 @@ table.effects{min-width:700px}
 table.jobs.zn-table{min-width:0;width:100%;margin:6px 0 10px}
 table.jobs.zn-table td{font-weight:400;min-width:0}
 table.jobs.zn-table td:first-child{font-weight:600}
+table.jobs.tune-pick td:not(:first-child){white-space:nowrap}
+@media (max-width:560px){
+  table.jobs.tune-pick thead{display:none}
+  table.jobs.tune-pick,table.jobs.tune-pick tbody{display:block;border:0;background:transparent;border-radius:0}
+  table.jobs.tune-pick tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:6px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  table.jobs.tune-pick td{display:block;padding:0;border:0}
+  table.jobs.tune-pick td:first-child{flex-basis:100%}
+  table.jobs.tune-pick td:nth-child(2)::before{content:'Kp ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:nth-child(3)::before{content:'Ti ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:nth-child(4)::before{content:'Td ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:last-child{margin-left:auto}
+}
 .answer label{display:flex;align-items:center;gap:6px;font-size:15px}
 .answer input.num{width:96px;padding:6px 8px}
 input.num[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-bg)}
@@ -449,7 +461,7 @@ table.jobs.tf-table td:first-child{min-width:0}
 }
 
 @media (max-width:700px){
-  table.stack{min-width:0;border:0;background:transparent;border-radius:0}
+  table.stack,table.jobs.stack{min-width:0;border:0;background:transparent;border-radius:0}
   table.stack thead{display:none}
   table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
   table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 0 8px}

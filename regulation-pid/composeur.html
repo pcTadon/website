@@ -243,6 +243,18 @@ table.effects{min-width:700px}
 table.jobs.zn-table{min-width:0;width:100%;margin:6px 0 10px}
 table.jobs.zn-table td{font-weight:400;min-width:0}
 table.jobs.zn-table td:first-child{font-weight:600}
+table.jobs.tune-pick td:not(:first-child){white-space:nowrap}
+@media (max-width:560px){
+  table.jobs.tune-pick thead{display:none}
+  table.jobs.tune-pick,table.jobs.tune-pick tbody{display:block;border:0;background:transparent;border-radius:0}
+  table.jobs.tune-pick tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:6px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  table.jobs.tune-pick td{display:block;padding:0;border:0}
+  table.jobs.tune-pick td:first-child{flex-basis:100%}
+  table.jobs.tune-pick td:nth-child(2)::before{content:'Kp ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:nth-child(3)::before{content:'Ti ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:nth-child(4)::before{content:'Td ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:last-child{margin-left:auto}
+}
 .answer label{display:flex;align-items:center;gap:6px;font-size:15px}
 .answer input.num{width:96px;padding:6px 8px}
 input.num[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-bg)}
@@ -449,7 +461,7 @@ table.jobs.tf-table td:first-child{min-width:0}
 }
 
 @media (max-width:700px){
-  table.stack{min-width:0;border:0;background:transparent;border-radius:0}
+  table.stack,table.jobs.stack{min-width:0;border:0;background:transparent;border-radius:0}
   table.stack thead{display:none}
   table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
   table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 0 8px}
@@ -966,6 +978,10 @@ const Loops = (() => {
     const K = Math.abs(mod.K), tau = mod.tau, L = Math.max(mod.L, 0.05), lam = lambda == null ? L : lambda;
     return {
       zn: { p: { Kp: tau / (K * L) }, pi: { Kp: 0.9 * tau / (K * L), Ti: 3.3 * L }, pid: { Kp: 1.2 * tau / (K * L), Ti: 2 * L, Td: 0.5 * L } },
+      // Broïda : PID « mixte » = forme standard du cours ; « série » donnée pour comparaison.
+      broida: { ratio: tau / L, p: { Kp: 0.8 * tau / (K * L) }, pi: { Kp: 0.8 * tau / (K * L), Ti: tau },
+        pid: { Kp: (tau / L + 0.4) / (1.2 * K), Ti: tau + 0.4 * L, Td: L * tau / (2.5 * tau + L) },
+        serie: { Kp: 0.85 * tau / (K * L), Ti: tau, Td: 0.4 * L } },
       simc: { type: 'pi', Kp: tau / (K * (lam + L)), Ti: Math.min(tau, 4 * (lam + L)) }
     };
   }
@@ -1128,6 +1144,10 @@ const Kit = (() => {
   }
 
   /* ---------- exercices et quiz (même fonctionnement que la partie 1) ---------- */
+  // Repère de réglabilité (τ ÷ L) qui accompagne les tableaux de Broïda.
+  function reglab(r) {
+    return !Number.isFinite(r) ? '' : r > 20 ? 'un tout ou rien peut suffire' : r > 10 ? 'un P suffit' : r > 5 ? 'un PI suffit' : r > 2 ? 'un PID est conseillé' : 'le retard domine, un PID seul atteint ses limites';
+  }
   function exercises(root) {
     $$('.exo', root).forEach(ex => {
       const btn = $('[data-check]', ex), fb = $('.fb', ex); if (!btn) return;
@@ -1174,7 +1194,7 @@ const Kit = (() => {
       form.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     });
   }
-  return { $, $$, RM, fmt, fmtP, fmtA, num, nb, esc, par, axis, chart, bodePlot, bodeText, exercises, quiz };
+  return { $, $$, RM, fmt, fmtP, fmtA, num, nb, esc, par, axis, chart, bodePlot, bodeText, reglab, exercises, quiz };
 })();
 
 /* ---- nav.js ---- */
@@ -1612,13 +1632,15 @@ const Kit = (() => {
       h += nb(`<p><b>Gain</b> : la mesure passe de ${fmt(res.yi, 2)} à ${fmt(res.yf, 2)} ${u} pour ${fmtP(du)} % de commande, donc K = ${fmt(res.dy, 2)} ÷ ${fmtP(du)} = <b>${fmt(res.K, 3)} ${u} par %</b>.</p>`);
       h += nb(`<p><b>Méthode de Broïda</b> : la mesure atteint 28 % de sa variation à t₂₈ = ${fmt(b.t28, 1)} s et 40 % à t₄₀ = ${fmt(b.t40, 1)} s après l’échelon. τ = 5,5 × (t₄₀ − t₂₈) = 5,5 × ${fmt(b.t40 - b.t28, 1)} = <b>${fmt(b.tau, 1)} s</b> ; L = 2,8 × t₂₈ − 1,8 × t₄₀ = <b>${fmt(b.L, 1)} s</b>.</p>`);
       h += nb(`<p><b>Méthode de la tangente</b> : la tangente au point d’inflexion donne L = <b>${fmt(tg.L, 1)} s</b> et τ = <b>${fmt(tg.tau, 1)} s</b>. Les deux méthodes diffèrent quand le procédé n’est pas un vrai premier ordre.</p>`);
-      h += nb(`<p>Avec le modèle de Broïda, τ ÷ L = ${fmt(b.tau / Math.max(b.L, 0.05), 1)} : ${b.tau / Math.max(b.L, 0.05) > 10 ? 'procédé facile à régler (retard faible)' : b.tau / Math.max(b.L, 0.05) > 3 ? 'procédé de difficulté moyenne' : 'procédé difficile, le retard domine'}.</p>`);
+      h += nb(`<p>Avec le modèle de Broïda, τ ÷ L = ${fmt(T.broida.ratio, 1)} : ${Kit.reglab(T.broida.ratio)} (repère : au-dessus de 20, un tout ou rien ; de 10 à 20, un P ; de 5 à 10, un PI ; de 2 à 5, un PID).</p>`);
       const ap = o => `<button type="button" class="btn sm" data-apply='${JSON.stringify(o)}'>Appliquer</button>`, r3 = v => +(+v).toPrecision(3);
-      h += `<table class="jobs zn-table"><thead><tr><th>Réglage proposé</th><th>Kp</th><th>Ti</th><th>Td</th><th></th></tr></thead><tbody>
+      h += `<table class="jobs zn-table tune-pick"><thead><tr><th>Réglage proposé</th><th>Kp</th><th>Ti</th><th>Td</th><th></th></tr></thead><tbody>
         <tr><td>PI, méthode SIMC (λ = L)</td><td>${fmtP(r3(T.simc.Kp))}</td><td>${fmtP(r3(T.simc.Ti))} s</td><td>—</td><td>${ap({ type: 'pi', Kp: r3(T.simc.Kp), Ti: r3(T.simc.Ti) })}</td></tr>
+        <tr><td>PI, Broïda</td><td>${fmtP(r3(T.broida.pi.Kp))}</td><td>${fmtP(r3(T.broida.pi.Ti))} s</td><td>—</td><td>${ap({ type: 'pi', Kp: r3(T.broida.pi.Kp), Ti: r3(T.broida.pi.Ti) })}</td></tr>
+        <tr><td>PID standard, Broïda</td><td>${fmtP(r3(T.broida.pid.Kp))}</td><td>${fmtP(r3(T.broida.pid.Ti))} s</td><td>${fmtP(r3(T.broida.pid.Td))} s</td><td>${ap({ type: 'pid', Kp: r3(T.broida.pid.Kp), Ti: r3(T.broida.pid.Ti), Td: r3(T.broida.pid.Td) })}</td></tr>
         <tr><td>PI, Ziegler-Nichols</td><td>${fmtP(r3(T.zn.pi.Kp))}</td><td>${fmtP(r3(T.zn.pi.Ti))} s</td><td>—</td><td>${ap({ type: 'pi', Kp: r3(T.zn.pi.Kp), Ti: r3(T.zn.pi.Ti) })}</td></tr>
         <tr><td>PID, Ziegler-Nichols</td><td>${fmtP(r3(T.zn.pid.Kp))}</td><td>${fmtP(r3(T.zn.pid.Ti))} s</td><td>${fmtP(r3(T.zn.pid.Td))} s</td><td>${ap({ type: 'pid', Kp: r3(T.zn.pid.Kp), Ti: r3(T.zn.pid.Ti), Td: r3(T.zn.pid.Td) })}</td></tr></tbody></table>`;
-      h += `<p class="hint">${nb('SIMC : Kp = τ ÷ (K × (λ + L)), Ti = min(τ ; 4 × (λ + L)). Ziegler-Nichols en boucle ouverte : PI Kp = 0,9 τ ÷ (K L), Ti = 3,3 L ; PID Kp = 1,2 τ ÷ (K L), Ti = 2 L, Td = 0,5 L. « Appliquer » passe le régulateur en automatique avec un changement de consigne.')}</p>`;
+      h += `<p class="hint">${nb('SIMC : Kp = τ ÷ (K × (λ + L)), Ti = min(τ ; 4 × (λ + L)). Broïda : PI Kp = 0,8 τ ÷ (K L), Ti = τ ; PID standard (forme mixte) Kp = (τ ÷ L + 0,4) ÷ (1,2 K), Ti = τ + 0,4 L, Td = τ L ÷ (2,5 τ + L). Ziegler-Nichols en boucle ouverte : PI Kp = 0,9 τ ÷ (K L), Ti = 3,3 L ; PID Kp = 1,2 τ ÷ (K L), Ti = 2 L, Td = 0,5 L. « Appliquer » passe le régulateur en automatique avec un changement de consigne.')}</p>`;
     }
     box.innerHTML = h; drawChart();
   }

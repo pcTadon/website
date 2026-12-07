@@ -243,6 +243,18 @@ table.effects{min-width:700px}
 table.jobs.zn-table{min-width:0;width:100%;margin:6px 0 10px}
 table.jobs.zn-table td{font-weight:400;min-width:0}
 table.jobs.zn-table td:first-child{font-weight:600}
+table.jobs.tune-pick td:not(:first-child){white-space:nowrap}
+@media (max-width:560px){
+  table.jobs.tune-pick thead{display:none}
+  table.jobs.tune-pick,table.jobs.tune-pick tbody{display:block;border:0;background:transparent;border-radius:0}
+  table.jobs.tune-pick tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:6px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  table.jobs.tune-pick td{display:block;padding:0;border:0}
+  table.jobs.tune-pick td:first-child{flex-basis:100%}
+  table.jobs.tune-pick td:nth-child(2)::before{content:'Kp ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:nth-child(3)::before{content:'Ti ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:nth-child(4)::before{content:'Td ';color:var(--ink-2);font-weight:600;font-size:13px}
+  table.jobs.tune-pick td:last-child{margin-left:auto}
+}
 .answer label{display:flex;align-items:center;gap:6px;font-size:15px}
 .answer input.num{width:96px;padding:6px 8px}
 input.num[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-bg)}
@@ -449,7 +461,7 @@ table.jobs.tf-table td:first-child{min-width:0}
 }
 
 @media (max-width:700px){
-  table.stack{min-width:0;border:0;background:transparent;border-radius:0}
+  table.stack,table.jobs.stack{min-width:0;border:0;background:transparent;border-radius:0}
   table.stack thead{display:none}
   table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
   table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 0 8px}
@@ -564,12 +576,18 @@ table.jobs.tf-table td:first-child{min-width:0}
         <tr><td>Ziegler-Nichols, boucle ouverte</td><td>P</td><td>τ ÷ (K L)</td><td>—</td><td>—</td></tr>
         <tr><td>Ziegler-Nichols, boucle ouverte</td><td>PI</td><td>0,9 τ ÷ (K L)</td><td>3,3 L</td><td>—</td></tr>
         <tr><td>Ziegler-Nichols, boucle ouverte</td><td>PID</td><td>1,2 τ ÷ (K L)</td><td>2 L</td><td>0,5 L</td></tr>
+        <tr><td>Broïda</td><td>P</td><td>0,8 τ ÷ (K L)</td><td>—</td><td>—</td></tr>
+        <tr><td>Broïda</td><td>PI</td><td>0,8 τ ÷ (K L)</td><td>τ</td><td>—</td></tr>
+        <tr><td>Broïda</td><td>PID standard (forme mixte)</td><td>(τ ÷ L + 0,4) ÷ (1,2 K)</td><td>τ + 0,4 L</td><td>τ L ÷ (2,5 τ + L)</td></tr>
+        <tr><td>Broïda</td><td>PID série</td><td>0,85 τ ÷ (K L)</td><td>τ</td><td>0,4 L</td></tr>
         <tr><td>SIMC (Skogestad)</td><td>PI</td><td>τ ÷ (K (λ + L))</td><td>min(τ&nbsp;; 4 (λ + L))</td><td>—</td></tr>
       </tbody>
     </table>
   </div>
   <p>λ est la rapidité voulue en boucle fermée&nbsp;: λ = L donne un bon compromis, un λ plus grand une boucle plus douce. Sur le four (K = 1, τ = 40&nbsp;s, L = 5&nbsp;s), Ziegler-Nichols donne un PID Kp = 1,2 × 40 ÷ 5 = 9,6, Ti = 10&nbsp;s, Td = 2,5&nbsp;s&nbsp;: rapide, 3&nbsp;% de dépassement. SIMC donne un PI Kp = 40 ÷ (5 + 5) = 4, Ti = 40&nbsp;s&nbsp;: plus lent, mais sans dépassement.</p>
-  <p class="note"><b>Repère pratique.</b> Le rapport τ ÷ L dit si le procédé est facile à régler. Au-dessus de 20, un tout ou rien peut suffire&nbsp;; entre 10 et 20, un P&nbsp;; entre 5 et 10, un PI&nbsp;; entre 2 et 5, un PID. En dessous de 2, le retard domine et un PID seul atteint ses limites.</p>
+  <p>Broïda a aussi publié des réglages, calculés à partir de son modèle. Sur le four&nbsp;: PI Kp = 0,8 × 40 ÷ 5 = 6,4, Ti = 40&nbsp;s&nbsp;; PID standard Kp = (40 ÷ 5 + 0,4) ÷ 1,2 = 7, Ti = 40 + 0,4 × 5 = 42&nbsp;s, Td = 40 × 5 ÷ (2,5 × 40 + 5) ≈ 1,9&nbsp;s. Dans le simulateur, aucun des deux ne dépasse la consigne. Ils se stabilisent à 5&nbsp;% près en 66&nbsp;s (PI) et 58&nbsp;s (PID)&nbsp;: plus vite que SIMC (75&nbsp;s), plus calmement que le PID de Ziegler-Nichols (31&nbsp;s, avec dépassement).</p>
+  <p class="note"><b>Quelle forme de PID&nbsp;?</b> Les tableaux de Broïda notent souvent le retard T (ici L) et donnent un réglage pour chaque forme de régulateur (chapitre 16). Leur forme mixte est la forme standard de ce cours. Leur forme série, une fois convertie, donne le même Ti et le même Td que la forme standard, avec un Kp 2&nbsp;% plus fort. Pour la forme parallèle, ils écrivent u = A × e + (1 ÷ Ti) ∫ e dt + Td × de/dt&nbsp;: avec les notations du cours, Kp = (τ ÷ L + 0,4) ÷ (1,2 K), Ki = 0,75 ÷ (K L) et Kd = 0,35 τ ÷ K. Converties, les trois formes ne donnent pas exactement le même régulateur&nbsp;: ce sont des valeurs de départ arrondies, à affiner sur l’installation.</p>
+  <p class="note"><b>Repère pratique.</b> Le rapport τ ÷ L, souvent appelé réglabilité, dit si le procédé est facile à régler et quel régulateur choisir&nbsp;; c’est le repère qui accompagne les tableaux de Broïda. Au-dessus de 20, un tout ou rien peut suffire&nbsp;; entre 10 et 20, un P&nbsp;; entre 5 et 10, un PI&nbsp;; entre 2 et 5, un PID. En dessous de 2, le retard domine et un PID seul atteint ses limites.</p>
   <div class="try"><a class="btn sm" href="composeur.html#p=identification">Faire l’essai dans le composeur</a></div>
 </section>
 
@@ -749,7 +767,7 @@ table.jobs.tf-table td:first-child{min-width:0}
     <figure class="fig"><div class="chart small" id="ex-broida" role="img" aria-label="Réponse de la couveuse à un échelon de commande"></div></figure>
     <div class="answer"><label>K <input class="num" data-ans="0.2" data-tol="0.01" inputmode="decimal" autocomplete="off"></label><span class="unit">°C par %</span><label>τ <input class="num" data-ans="161" data-tol="15" inputmode="decimal" autocomplete="off"></label><span class="unit">s</span><label>L <input class="num" data-ans="30" data-tol="6" inputmode="decimal" autocomplete="off"></label><span class="unit">s</span><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
     <p class="fb" aria-live="polite"></p>
-    <details class="sol"><summary>Voir la correction</summary><ol><li>K = (34 − 26) ÷ 40 = <b>0,2&nbsp;°C par %</b>.</li><li>La courbe croise 28,24&nbsp;°C (28&nbsp;%) vers t₂₈ ≈ 83&nbsp;s et 29,2&nbsp;°C (40&nbsp;%) vers t₄₀ ≈ 112&nbsp;s.</li><li>τ = 5,5 × (112 − 83) ≈ <b>160&nbsp;s</b>&nbsp;; L = 2,8 × 83 − 1,8 × 112 ≈ <b>31&nbsp;s</b>.</li><li>La vraie couveuse a deux inerties (150&nbsp;s et 30&nbsp;s) et 4&nbsp;s de retard&nbsp;: Broïda la résume par un seul premier ordre avec un retard apparent plus grand. SIMC donne alors un PI Kp ≈ 13, Ti ≈ 160&nbsp;s, sans dépassement.</li></ol><a class="btn sm" href="composeur.html#p=identification">Refaire l’essai</a></details>
+    <details class="sol"><summary>Voir la correction</summary><ol><li>K = (34 − 26) ÷ 40 = <b>0,2&nbsp;°C par %</b>.</li><li>La courbe croise 28,24&nbsp;°C (28&nbsp;%) vers t₂₈ ≈ 83&nbsp;s et 29,2&nbsp;°C (40&nbsp;%) vers t₄₀ ≈ 112&nbsp;s.</li><li>τ = 5,5 × (112 − 83) ≈ <b>160&nbsp;s</b>&nbsp;; L = 2,8 × 83 − 1,8 × 112 ≈ <b>31&nbsp;s</b>.</li><li>La vraie couveuse a deux inerties (150&nbsp;s et 30&nbsp;s) et 4&nbsp;s de retard&nbsp;: Broïda la résume par un seul premier ordre avec un retard apparent plus grand.</li><li>τ ÷ L ≈ 160 ÷ 31 ≈ 5,2&nbsp;: un PI suffit. Les formules de Broïda donnent Kp = 0,8 × 160 ÷ (0,2 × 31) ≈ 21, Ti = 160&nbsp;s&nbsp;; SIMC, plus prudent, donne Kp ≈ 13, Ti ≈ 160&nbsp;s. Dans le simulateur, aucun des deux réglages ne dépasse la consigne.</li></ol><a class="btn sm" href="composeur.html#p=identification">Refaire l’essai</a></details>
   </article>
 
   <article class="card exo" data-hint="Ti = Kp ÷ Ki et Td = Kd ÷ Kp.">
@@ -813,6 +831,14 @@ table.jobs.tf-table td:first-child{min-width:0}
     <p class="fb" aria-live="polite"></p>
     <details class="sol"><summary>Voir la correction</summary><p><b>L’esclave d’abord.</b> Le maître agit à travers l’esclave&nbsp;: tant que la boucle interne n’est pas réglée et en automatique, le maître ne voit pas le bon procédé. On règle donc la boucle rapide (débit), puis la lente (température).</p><a class="btn sm" href="composeur.html#p=cascade">Ouvrir la cascade</a></details>
   </article>
+
+  <article class="card exo" data-hint="Entre 2 et 5, le repère τ ÷ L conseille un PID. PID standard de Broïda : Kp = (τ ÷ L + 0,4) ÷ (1,2 K), Ti = τ + 0,4 L, Td = τ L ÷ (2,5 τ + L).">
+    <h3>Exercice 11. Régler avec les formules de Broïda</h3>
+    <p>L’essai en boucle ouverte d’une étuve a donné K = 0,5&nbsp;°C par %, τ = 120&nbsp;s et L = 40&nbsp;s. Calcule le rapport τ ÷ L, puis les réglages du PID de Broïda en forme standard.</p>
+    <div class="answer"><label>τ ÷ L <input class="num" data-ans="3" data-tol="0.05" inputmode="decimal" autocomplete="off"></label><label>Kp <input class="num" data-ans="5.67" data-tol="0.1" inputmode="decimal" autocomplete="off"></label><label>Ti <input class="num" data-ans="136" data-tol="1" inputmode="decimal" autocomplete="off"></label><span class="unit">s</span><label>Td <input class="num" data-ans="14.1" data-tol="0.3" inputmode="decimal" autocomplete="off"></label><span class="unit">s</span><button type="button" class="btn sm primary" data-check>Vérifier</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <details class="sol"><summary>Voir la correction</summary><ol><li>τ ÷ L = 120 ÷ 40 = <b>3</b>&nbsp;: entre 2 et 5, le repère conseille un PID.</li><li>Kp = (3 + 0,4) ÷ (1,2 × 0,5) = 3,4 ÷ 0,6 ≈ <b>5,7</b>.</li><li>Ti = 120 + 0,4 × 40 = <b>136&nbsp;s</b>.</li><li>Td = 120 × 40 ÷ (2,5 × 120 + 40) = 4 800 ÷ 340 ≈ <b>14,1&nbsp;s</b>.</li><li>Sur un régulateur en forme série, le tableau donne Kp = 0,85 × 120 ÷ (0,5 × 40) = 5,1, Ti = 120&nbsp;s, Td = 0,4 × 40 = 16&nbsp;s. Converti en forme standard (exercice 5), c’est presque le même PID&nbsp;: Kp ≈ 5,8, Ti = 136&nbsp;s, Td ≈ 14,1&nbsp;s.</li></ol><a class="btn sm" href="composeur.html#p=identification">Essayer les réglages de Broïda dans le composeur</a></details>
+  </article>
   </div>
 </section>
 
@@ -863,6 +889,7 @@ table.jobs.tf-table td:first-child{min-width:0}
     <ul class="src">
       <li>IEC 60601-1-10, <a href="https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60601-1-10%7Bed1.2%7Db.pdf">aperçu officiel (domaine d’application)</a>&nbsp;; IEC 60601-2-19, <a href="https://knowledge.bsigroup.com/products/medical-electrical-equipment-particular-requirements-for-the-basic-safety-and-essential-performance-of-infant-incubators">fiche de la norme sur les couveuses</a>.</li>
       <li>Méthode de Broïda (28&nbsp;% et 40&nbsp;%)&nbsp;: <a href="https://perso.crans.org/dandrimont/rapports/Montage-25-CorrectionSystemeBoucle.pdf">document de cours sur la correction des systèmes bouclés</a>.</li>
+      <li>Réglages de Broïda et choix du régulateur selon τ ÷ L&nbsp;: M. Bouakkaz, <a href="https://dspace.univ-annaba.dz//bitstreams/40be7e95-97c6-45fd-94ad-4be665faac73/download">support de cours «&nbsp;Régulation industrielle&nbsp;»</a>, université Badji Mokhtar d’Annaba, tableaux 3.5 et 3.6&nbsp;; I. Roudil, <a href="https://slidetodoc.com/http-stielec-acaixmarseille-fr-identification-par-modle-de/">«&nbsp;Identification par modèle de Broïda&nbsp;»</a>, séminaire BTS, académie d’Aix-Marseille, 2006.</li>
       <li>S. Skogestad, «&nbsp;Simple analytic rules for model reduction and PID controller tuning&nbsp;», <i>Journal of Process Control</i>, 2003 (méthode SIMC).</li>
       <li>J. G. Ziegler et N. B. Nichols, «&nbsp;Optimum settings for automatic controllers&nbsp;», 1942&nbsp;; K. J. Åström et T. Hägglund, <i>PID Controllers: Theory, Design, and Tuning</i>, 1995.</li>
     </ul>
@@ -1391,6 +1418,10 @@ const Loops = (() => {
     const K = Math.abs(mod.K), tau = mod.tau, L = Math.max(mod.L, 0.05), lam = lambda == null ? L : lambda;
     return {
       zn: { p: { Kp: tau / (K * L) }, pi: { Kp: 0.9 * tau / (K * L), Ti: 3.3 * L }, pid: { Kp: 1.2 * tau / (K * L), Ti: 2 * L, Td: 0.5 * L } },
+      // Broïda : PID « mixte » = forme standard du cours ; « série » donnée pour comparaison.
+      broida: { ratio: tau / L, p: { Kp: 0.8 * tau / (K * L) }, pi: { Kp: 0.8 * tau / (K * L), Ti: tau },
+        pid: { Kp: (tau / L + 0.4) / (1.2 * K), Ti: tau + 0.4 * L, Td: L * tau / (2.5 * tau + L) },
+        serie: { Kp: 0.85 * tau / (K * L), Ti: tau, Td: 0.4 * L } },
       simc: { type: 'pi', Kp: tau / (K * (lam + L)), Ti: Math.min(tau, 4 * (lam + L)) }
     };
   }
@@ -1553,6 +1584,10 @@ const Kit = (() => {
   }
 
   /* ---------- exercices et quiz (même fonctionnement que la partie 1) ---------- */
+  // Repère de réglabilité (τ ÷ L) qui accompagne les tableaux de Broïda.
+  function reglab(r) {
+    return !Number.isFinite(r) ? '' : r > 20 ? 'un tout ou rien peut suffire' : r > 10 ? 'un P suffit' : r > 5 ? 'un PI suffit' : r > 2 ? 'un PID est conseillé' : 'le retard domine, un PID seul atteint ses limites';
+  }
   function exercises(root) {
     $$('.exo', root).forEach(ex => {
       const btn = $('[data-check]', ex), fb = $('.fb', ex); if (!btn) return;
@@ -1599,7 +1634,7 @@ const Kit = (() => {
       form.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     });
   }
-  return { $, $$, RM, fmt, fmtP, fmtA, num, nb, esc, par, axis, chart, bodePlot, bodeText, exercises, quiz };
+  return { $, $$, RM, fmt, fmtP, fmtA, num, nb, esc, par, axis, chart, bodePlot, bodeText, reglab, exercises, quiz };
 })();
 
 /* ---- nav.js ---- */
@@ -1692,7 +1727,8 @@ const Kit = (() => {
       top.points.push({ t: t0 + b.t28, y: y28, label: '28 %' }, { t: t0 + b.t40, y: y40, label: '40 %', dy: -8 });
       const T = Loops.tune({ K: r.K, tau: b.tau, L: b.L });
       txt = `Échelon de ${M.du} % à t = ${t0} s. K = ${fmt(r.dy, 2)} ÷ ${M.du} = <b>${fmt(r.K, 3)} ${u} par %</b>. Broïda : t₂₈ = ${fmt(b.t28, 1)} s, t₄₀ = ${fmt(b.t40, 1)} s, donc τ = 5,5 × ${fmt(b.t40 - b.t28, 1)} = <b>${fmt(b.tau, 1)} s</b> et L = <b>${fmt(b.L, 1)} s</b>. Tangente (pointillés) : L = ${fmt(r.tg.L, 1)} s, τ = ${fmt(r.tg.tau, 1)} s. `
-        + `Réglages : PI SIMC Kp = ${fmtP(+T.simc.Kp.toPrecision(3))}, Ti = ${fmtP(+T.simc.Ti.toPrecision(3))} s ; PID Ziegler-Nichols Kp = ${fmtP(+T.zn.pid.Kp.toPrecision(3))}, Ti = ${fmtP(+T.zn.pid.Ti.toPrecision(3))} s, Td = ${fmtP(+T.zn.pid.Td.toPrecision(3))} s.`
+        + `τ ÷ L = ${fmt(T.broida.ratio, 1)} : ${Kit.reglab(T.broida.ratio)}. `
+        + `Réglages : PI SIMC Kp = ${fmtP(+T.simc.Kp.toPrecision(3))}, Ti = ${fmtP(+T.simc.Ti.toPrecision(3))} s ; PI Broïda Kp = ${fmtP(+T.broida.pi.Kp.toPrecision(3))}, Ti = ${fmtP(+T.broida.pi.Ti.toPrecision(3))} s ; PID Broïda (standard) Kp = ${fmtP(+T.broida.pid.Kp.toPrecision(3))}, Ti = ${fmtP(+T.broida.pid.Ti.toPrecision(3))} s, Td = ${fmtP(+T.broida.pid.Td.toPrecision(3))} s ; PID Ziegler-Nichols Kp = ${fmtP(+T.zn.pid.Kp.toPrecision(3))}, Ti = ${fmtP(+T.zn.pid.Ti.toPrecision(3))} s, Td = ${fmtP(+T.zn.pid.Td.toPrecision(3))} s.`
         + (key === 'four' ? ' Broïda retrouve exactement le modèle du four (K = 1, τ = 40 s, L = 5 s).' : key === 'couveuse' ? ' La couveuse a en réalité deux inerties (150 et 30 s) et 4 s de retard : le modèle de Broïda en donne un résumé à un seul premier ordre.' : '');
     } else if (r && r.integ) {
       const T = Loops.tune({ integ: true, Ki: r.Ki, L: r.L });
